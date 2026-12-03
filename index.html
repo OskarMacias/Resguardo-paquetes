@@ -147,7 +147,18 @@
     .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
     .btn-cancel { background-color: #64748b; }
 
-    #scannerVideo { width: 100%; max-height: 300px; background: #0f172a; border-radius: 8px; object-fit: cover; }
+    .scanner-box { position: relative; background: #0f172a; border-radius: 8px; overflow: hidden; }
+    #scannerVideo { width: 100%; max-height: 320px; background: #0f172a; display: block; object-fit: cover; }
+    .scanner-aim-line {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 2px;
+      background: rgba(239, 68, 68, 0.85);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+      pointer-events: none;
+    }
     
     .report-filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     @media (max-width: 600px) { .report-filters { grid-template-columns: 1fr; } }
@@ -426,10 +437,13 @@
   <!-- Modal Escáner de Guía con Cámara -->
   <div id="scannerModal" class="modal">
     <div class="modal-content" tabindex="-1">
-      <div class="modal-header">📷 Escanear Código de Guía</div>
-      <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">Apunta la cámara al código de barras o QR de la guía (JMX...).</p>
-      <video id="scannerVideo" playsinline muted></video>
-      <p id="scannerStatus" style="font-size: 0.8rem; color: #0f766e; font-weight: 600; margin-top: 8px; text-align: center;">Iniciando cámara...</p>
+      <div class="modal-header">📷 Escanear Código de Barras o QR</div>
+      <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.</p>
+      <div class="scanner-box">
+        <video id="scannerVideo" playsinline muted></video>
+        <div class="scanner-aim-line"></div>
+      </div>
+      <p id="scannerStatus" style="font-size: 0.8rem; color: #0f766e; font-weight: 600; margin-top: 8px; text-align: center;">Iniciando cámara en alta sensibilidad...</p>
       <div class="modal-actions">
         <button type="button" class="btn-cancel" onclick="closeBarcodeScanner()">Cerrar Cámara</button>
       </div>
@@ -541,6 +555,7 @@
     let codeReader = null;
     let scannerTarget = null;
     let activeDeliverPhotoInput = null;
+    let isScannerProcessing = false;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -626,12 +641,22 @@
       }
     }
 
+    function createFastReader() {
+      const hints = new Map();
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      if (ZXing.DecodeHintType.ALSO_INVERTED) {
+        hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
+      }
+      return new ZXing.BrowserMultiFormatReader(hints, 100);
+    }
+
     async function openBarcodeScanner(target) {
       scannerTarget = target;
+      isScannerProcessing = false;
       const modal = document.getElementById('scannerModal');
       const statusEl = document.getElementById('scannerStatus');
       modal.style.display = 'flex';
-      statusEl.textContent = 'Iniciando cámara...';
+      statusEl.textContent = 'Iniciando cámara en alta sensibilidad...';
 
       if (typeof ZXing === 'undefined') {
         statusEl.textContent = 'No se cargó el lector de códigos. Verifica tu conexión o escribe la guía manualmente.';
@@ -639,27 +664,37 @@
       }
 
       try {
-        if (!codeReader) {
-          codeReader = new ZXing.BrowserMultiFormatReader();
-        } else {
-          codeReader.reset();
+        if (codeReader) {
+          try { codeReader.reset(); } catch (e) {}
         }
+        codeReader = createFastReader();
+
+        const constraints = {
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            focusMode: { ideal: 'continuous' }
+          }
+        };
 
         await codeReader.decodeFromConstraints(
-          { video: { facingMode: { ideal: 'environment' } } },
+          constraints,
           'scannerVideo',
           (result, err) => {
+            if (isScannerProcessing) return;
             if (result && result.getText()) {
+              isScannerProcessing = true;
               const rawCode = result.getText().trim().toUpperCase();
               const match = rawCode.match(/JMX\d{12}/);
-              const detectedTracking = match ? match[0] : rawCode;
+              const detectedCode = match ? match[0] : rawCode;
 
-              applyScannedTracking(detectedTracking);
+              applyScannedTracking(detectedCode);
               closeBarcodeScanner();
             }
           }
         );
-        statusEl.textContent = 'Cámara activa — apunta al código de la guía';
+        statusEl.textContent = 'Listo — apunta a cualquier código de barras o QR';
       } catch (error) {
         statusEl.textContent = 'No se pudo acceder a la cámara. Revisa los permisos de cámara en el navegador.';
       }
@@ -683,6 +718,7 @@
     }
 
     function closeBarcodeScanner() {
+      isScannerProcessing = false;
       if (codeReader) {
         try {
           codeReader.reset();
