@@ -34,32 +34,47 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { 
-      background-color: var(--bg); 
-      color: var(--text); 
-      padding: 15px; 
-      max-width: 1350px; 
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 15px;
+      max-width: 1350px;
       margin: 0 auto;
-      padding-bottom: env(safe-area-inset-bottom, 30px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 70px);
     }
-    
-    .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 5px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    h1 { color: #0f172a; font-size: 1.6rem; }
-    .status-cloud { font-size: 0.85rem; text-align: center; margin-bottom: 20px; color: #16a34a; font-weight: bold; }
-    
-    .grid-container { display: grid; grid-template-columns: 1.1fr 2fr; gap: 20px; }
+
+    .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; justify-content: center; flex-wrap: wrap; }
+    .app-logo { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1 { color: #0f172a; font-size: 1.5rem; }
+    .status-cloud { font-size: 0.82rem; text-align: center; margin-bottom: 16px; color: #16a34a; font-weight: bold; }
+
+    .grid-container { display: grid; grid-template-columns: 1.05fr 2fr; gap: 18px; }
     @media (max-width: 950px) { .grid-container { grid-template-columns: 1fr; } }
 
-    .card { background: var(--card-bg); border-radius: 10px; padding: 18px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid var(--border); margin-bottom: 20px; }
-    .card h2 { font-size: 1.15rem; margin-bottom: 14px; color: #334155; border-bottom: 2px solid var(--bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-    
-    .form-group { margin-bottom: 12px; position: relative; }
-    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; }
-    input, select, textarea { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 16px; outline: none; }
-    textarea { resize: vertical; min-height: 50px; }
-    
-    button { background-color: var(--primary); color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; font-size: 0.95rem; }
+    .card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 3px 6px -1px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 16px; }
+    .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: #334155; border-bottom: 2px solid var(--bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+    details.section-collapse > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.section-collapse > summary::-webkit-details-marker { display: none; }
+    details.section-collapse[open] > summary { margin-bottom: 12px; border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+
+    .form-group { margin-bottom: 11px; position: relative; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.84rem; }
+    input, select, textarea { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 16px; outline: none; background: #fff; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 52px; }
+
+    button { background-color: var(--primary); color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; font-size: 0.94rem; }
     button:hover { background-color: var(--primary-hover); }
 
     .btn-scan { background-color: #0f766e; padding: 8px 12px; font-size: 0.82rem; width: auto; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
@@ -71,18 +86,20 @@
     .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.85rem; flex: 1; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-gallery-pick:hover { background-color: #6d28d9; }
     .photo-selected-status { font-size: 0.78rem; color: #15803d; font-weight: 600; margin-top: 6px; display: none; }
-    
+
     .btn-action { padding: 6px 10px; font-size: 0.8rem; width: auto; background-color: var(--success); }
+    .btn-action:hover { background-color: #15803d; }
     .btn-edit { background-color: #0284c7; padding: 6px 10px; font-size: 0.8rem; width: auto; margin-right: 4px; }
+    .btn-edit:hover { background-color: #0369a1; }
     .btn-delete { background-color: var(--danger); padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; cursor: pointer; border: none; margin-left: 4px; }
     .btn-delete:hover { background-color: #b91c1c; }
-    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; display: inline-block; cursor: pointer; text-decoration: none; margin-top: 2px; }
-    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; cursor: pointer; display: inline-block; margin-top: 2px; }
+    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; display: inline-block; cursor: pointer; text-decoration: none; margin-top: 2px; border: none; }
+    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; cursor: pointer; display: inline-block; margin-top: 2px; border: none; }
     .btn-restore { background-color: #0284c7; padding: 10px 14px; font-size: 0.9rem; }
 
     .stats-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .stat-box { padding: 8px; border-radius: 8px; text-align: center; font-size: 0.75rem; font-weight: 600; }
-    .stat-box.danger  { background: #fee2e2; color: #991b1b; }
+    .stat-box.danger { background: #fee2e2; color: #991b1b; }
     .stat-box.warning { background: #fef3c7; color: #78350f; }
     .stat-box.success { background: #dcfce7; color: #14532d; }
     .stat-number { font-size: 1.2rem; font-weight: bold; }
@@ -92,32 +109,32 @@
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
     th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
     th { background-color: #f8fafc; color: #64748b; white-space: nowrap; }
 
-    tr.status-green  { background-color: #dcfce7 !important; border-left: 6px solid #16a34a !important; }
+    tr.status-green { background-color: #dcfce7 !important; border-left: 6px solid #16a34a !important; }
     tr.status-yellow { background-color: #fef08a !important; border-left: 6px solid #ca8a04 !important; }
     tr.status-orange { background-color: #ffedd5 !important; border-left: 6px solid #ea580c !important; }
-    tr.status-red    { background-color: #fee2e2 !important; border-left: 6px solid #dc2626 !important; }
+    tr.status-red { background-color: #fee2e2 !important; border-left: 6px solid #dc2626 !important; }
 
     .day-badge { padding: 4px 8px; border-radius: 6px; font-weight: bold; font-size: 0.82rem; display: inline-block; text-align: center; white-space: nowrap; }
-    .day-badge.green  { background-color: #16a34a; color: white; }
+    .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
-    .day-badge.red    { background-color: #dc2626; color: white; }
+    .day-badge.red { background-color: #dc2626; color: white; }
 
     .badge { padding: 3px 7px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; display: inline-block; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
-    .badge-anomalia  { background: #fee2e2; color: #991b1b; }
+    .badge-anomalia { background: #fee2e2; color: #991b1b; }
     .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-left: 4px; }
 
-    .client-stats { font-size: 0.75rem; font-weight: bold; color: #475569; display: block; margin-top: 2px; }
+    .client-stats { font-size: 0.74rem; font-weight: 600; color: #475569; display: block; margin-top: 2px; }
     .empty-message { text-align: center; color: #94a3b8; padding: 15px; }
-    .section-subtitle { font-size: 0.95rem; font-weight: bold; margin-top: 15px; margin-bottom: 6px; color: #475569; border-left: 3px solid var(--primary); padding-left: 8px; }
-    
-    .pkg-number { display: inline-block; background: #e2e8f0; color: #334155; font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; margin-right: 5px; }
+    .section-subtitle { font-size: 0.92rem; font-weight: bold; margin-top: 12px; margin-bottom: 6px; color: #475569; border-left: 3px solid var(--primary); padding-left: 8px; }
+
+    .pkg-number { display: inline-block; background: #e2e8f0; color: #334155; font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
 
     .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin: 2px; }
     .inventory-chip .remove-chip { cursor: pointer; margin-left: 5px; color: #dc2626; font-weight: bold; }
@@ -143,7 +160,7 @@
 
     .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 15px; }
     .modal-content { background-color: white; padding: 20px; border-radius: 10px; width: 100%; max-width: 500px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; outline: none; }
-    .modal-header { font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .modal-header { font-size: 1.15rem; font-weight: bold; margin-bottom: 14px; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
     .btn-cancel { background-color: #64748b; }
 
@@ -159,14 +176,38 @@
       box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
       pointer-events: none;
     }
-    
+
     .report-filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     @media (max-width: 600px) { .report-filters { grid-template-columns: 1fr; } }
 
-    .preview-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; transition: transform 0.2s ease; }
+    .preview-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
 
     .lightbox-modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
     .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
+
+    /* Toast rápido no bloqueante */
+    #toastBanner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 4000;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+    #toastBanner.show { transform: translateX(-50%) translateY(0); }
+    #toastBanner.toast-success { background: #15803d; }
+    #toastBanner.toast-warn { background: #b45309; }
+    #toastBanner.toast-error { background: #b91c1c; }
 
     /* BANNER INSTALAR PWA */
     #installBanner {
@@ -177,61 +218,41 @@
       right: 0;
       background: #1e293b;
       color: white;
-      padding: 14px 16px;
+      padding: 12px 16px;
       z-index: 3000;
       box-shadow: 0 -4px 12px rgba(0,0,0,0.25);
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
       justify-content: space-between;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     }
     #installBanner.show { display: flex; }
     #installBanner p { margin: 0; font-size: 0.9rem; flex: 1 1 180px; }
-    #installBanner button {
-      width: auto;
-      padding: 8px 16px;
-      font-size: 0.85rem;
-      background: #16a34a;
-    }
-    #installBanner .btn-close-install {
-      background: transparent;
-      color: #94a3b8;
-      padding: 6px 10px;
-      font-size: 1.1rem;
-      width: auto;
-      line-height: 1;
-    }
+    #installBanner button { width: auto; padding: 8px 16px; font-size: 0.85rem; background: #16a34a; }
+    #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 6px 10px; font-size: 1.1rem; width: auto; line-height: 1; }
 
     @media (max-width: 700px) {
-      body { padding: 10px; }
-      h1 { font-size: 1.3rem; }
+      body { padding: 10px; padding-bottom: 76px; }
+      h1 { font-size: 1.28rem; }
       .card { padding: 14px; margin-bottom: 14px; }
-      .card h2 { font-size: 1rem; }
       .stat-box { padding: 6px; font-size: 0.7rem; }
       .stat-number { font-size: 1rem; }
 
-      .card > div[style*="overflow-x"] {
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-      }
+      .card > div[style*="overflow-x"] { -webkit-overflow-scrolling: touch; }
       table { font-size: 0.78rem; min-width: 620px; }
       th, td { padding: 6px 7px; }
-
-      td button, td .btn-photo, td .btn-upload-photo {
-        display: inline-block;
-        margin: 2px 0;
-      }
+      td button, td .btn-photo, td .btn-upload-photo { display: inline-block; margin: 2px 0; }
 
       .modal-actions { flex-direction: column; }
       .modal-actions button { width: 100%; }
-
-      .report-filters { gap: 8px; }
       input, select, textarea { padding: 11px; }
     }
   </style>
 </head>
 <body>
+
+  <div id="toastBanner"></div>
 
   <div class="app-header">
     <img src="./icon.png" alt="Logo" class="app-logo">
@@ -282,7 +303,7 @@
           </div>
 
           <div class="form-group">
-            <label>Teléfono (Original)</label>
+            <label>Teléfono 1 (Principal)</label>
             <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone')">
             <div id="phoneSuggestions" class="autocomplete-list"></div>
           </div>
@@ -295,14 +316,15 @@
 
           <div class="form-group" id="trackingGroup">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
-              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#2563eb; font-weight:normal;">(JMX + 12 números)</small></label>
+              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(JMX + 12 dígitos u otro código)</small></label>
               <button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button>
             </div>
             <textarea id="trackingNum" placeholder="Ej: JMX101853945903..." oninput="updateTrackingPreview()"></textarea>
             <div id="trackingPreview" style="margin-top: 4px;"></div>
           </div>
 
-          <div class="form-group"><label>Teléfono Alt. (Opcional)</label><input type="tel" id="altPhone"></div>
+          <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
+          <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
           <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
 
           <div class="form-group" id="indefiniteResguardoGroup">
@@ -329,11 +351,13 @@
         </form>
       </div>
 
-      <!-- Cargar Respaldo -->
+      <!-- Cargar Respaldo (Plegable para mantener limpia la vista diaria) -->
       <div class="card">
-        <h2>📤 Cargar Respaldo Guardado</h2>
-        <button type="button" class="btn-restore" onclick="document.getElementById('fileInput').click()">Subir archivo .json a la Nube</button>
-        <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importDataToFirebase(event)">
+        <details class="section-collapse">
+          <summary>📤 Cargar Respaldo Guardado <span>▾</span></summary>
+          <button type="button" class="btn-restore" onclick="document.getElementById('fileInput').click()">Subir archivo .json a la Nube</button>
+          <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importDataToFirebase(event)">
+        </details>
       </div>
     </div>
 
@@ -342,16 +366,15 @@
       <div class="card" style="border-left: 4px solid #0284c7;">
         <h2>🔍 Control de Inventario / Auditoría Física</h2>
         <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
-          Escanea o ingresa las guías (Formato: JMX + 12 números). Puedes respaldar o pegar tu lista completa para no perderla.
+          Escanea en modo continuo o ingresa guías. Puedes copiar tu lista o pegar un bloque completo.
         </p>
-        
+
         <div class="form-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
           <input type="text" id="inventoryScanInput" style="flex: 1 1 200px;" placeholder="Escanea o escribe guía (Ej: JMX101853945903)..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
           <button type="button" class="btn-scan" onclick="openBarcodeScanner('inventory')">📷 Escanear</button>
           <button type="button" onclick="addPhysicalItem()" style="width: 110px; background-color: #0284c7;">➕ Agregar</button>
         </div>
 
-        <!-- Opciones de Respaldo / Pegar en bloque -->
         <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
           <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.8rem; padding: 6px 10px; width: auto;">📋 Copiar Guías Escaneadas</button>
           <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.8rem; padding: 6px 10px; width: auto;">📥 Pegar Bloque de Guías</button>
@@ -406,39 +429,40 @@
         </h2>
         <div style="overflow-x: auto;">
           <table>
-            <thead><tr><th>#</th><th>Cliente / Tel.</th><th>Guía</th><th>Descripción</th><th>Estado</th><th>Fecha Ingreso</th><th>Días en Resguardo</th><th>Acciones</th></tr></thead>
+            <thead><tr><th>#</th><th>Cliente / Teléfonos</th><th>Guía</th><th>Descripción</th><th>Estado</th><th>Fecha Ingreso</th><th>Días en Resguardo</th><th>Acciones</th></tr></thead>
             <tbody id="generalTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Reporte e Histórico -->
+      <!-- Reporte e Histórico (Plegable) -->
       <div class="card">
-        <h2>📊 Reporte e Historial Entregados por Cliente</h2>
-        <div class="report-filters">
-          <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
-          <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
-          <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
-        </div>
-        <div id="reportSummary" style="font-weight: bold; margin-bottom: 10px; color: #1e3a8a;"></div>
-        <div style="overflow-x: auto;">
-          <table>
-            <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Ingreso</th><th>Fecha Entrega / Firma</th><th>Evidencia</th></tr></thead>
-            <tbody id="reportTableBody">
-              <tr><td colspan="5" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <details class="section-collapse">
+          <summary>📊 Reporte e Historial Entregados por Cliente <span>▾</span></summary>
+          <div class="report-filters">
+            <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
+            <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
+            <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
+          </div>
+          <div id="reportSummary" style="font-weight: bold; margin-bottom: 10px; color: #1e3a8a;"></div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Ingreso</th><th>Fecha Entrega / Firma</th><th>Evidencia</th></tr></thead>
+              <tbody id="reportTableBody">
+                <tr><td colspan="5" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
-
     </div>
   </div>
 
   <!-- Modal Escáner de Guía con Cámara -->
   <div id="scannerModal" class="modal">
     <div class="modal-content" tabindex="-1">
-      <div class="modal-header">📷 Escanear Código de Barras o QR</div>
-      <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.</p>
+      <div class="modal-header" id="scannerModalTitle">📷 Escanear Código de Barras o QR</div>
+      <p id="scannerHintText" style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.</p>
       <div class="scanner-box">
         <video id="scannerVideo" playsinline muted></video>
         <div class="scanner-aim-line"></div>
@@ -455,10 +479,23 @@
     <div class="modal-content" tabindex="-1">
       <div class="modal-header">✏️ Editar Registro de Paquete</div>
       <input type="hidden" id="editKey">
+      <div class="form-group">
+        <label>Estado</label>
+        <select id="editStatus" onchange="toggleEditAnomalyField()">
+          <option value="Resguardado">Resguardado</option>
+          <option value="Anomalía">Anomalía</option>
+          <option value="Entregado">Entregado</option>
+        </select>
+      </div>
+      <div class="form-group" id="editAnomalyGroup" style="display: none;">
+        <label>Motivo / Nota de Anomalía</label>
+        <input type="text" id="editAnomalyNote" placeholder="Motivo de anomalía...">
+      </div>
       <div class="form-group"><label>Número de Guía</label><input type="text" id="editTracking"></div>
       <div class="form-group"><label>Nombre del Propietario</label><input type="text" id="editPerson"></div>
-      <div class="form-group"><label>Teléfono Original</label><input type="tel" id="editPhone"></div>
-      <div class="form-group"><label>Teléfono Alternativo</label><input type="tel" id="editAltPhone"></div>
+      <div class="form-group"><label>Teléfono 1 (Principal)</label><input type="tel" id="editPhone"></div>
+      <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="editAltPhone"></div>
+      <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="editPhone3"></div>
       <div class="form-group"><label>Descripción</label><input type="text" id="editDescription"></div>
       <div class="form-group">
         <label class="checkbox-container">
@@ -500,7 +537,7 @@
   <div id="pasteModal" class="modal">
     <div class="modal-content" tabindex="-1">
       <div class="modal-header">📥 Pegar Bloque de Guías (Inventario)</div>
-      <p style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">Pega aquí tu lista de guías (separadas por comas, espacios o saltos de línea):</p>
+      <p style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">Pega tu lista de guías separadas por comas, espacios o saltos de línea:</p>
       <div class="form-group">
         <textarea id="pasteTrackingsText" rows="6" placeholder="JMX101853945903, JMX601086349658..."></textarea>
       </div>
@@ -515,7 +552,7 @@
   <div id="viewPhotoModal" class="modal">
     <div class="modal-content" tabindex="-1" style="text-align: center;">
       <div class="modal-header">📷 Evidencia de Entrega / Resguardo</div>
-      <p style="font-size:0.75rem; color:#64748b; margin-bottom:5px;">💡 Haz clic o toca la imagen para verla en pantalla completa / hacer zoom</p>
+      <p style="font-size:0.75rem; color:#64748b; margin-bottom:5px;">💡 Toca la imagen para verla en pantalla completa</p>
       <img id="modalPreviewImage" class="preview-img" src="" alt="Evidencia" onclick="openLightbox(this.src)">
       <div class="modal-actions" style="margin-top: 15px;">
         <button type="button" class="btn-cancel" onclick="closeViewPhotoModal()">Cerrar</button>
@@ -549,13 +586,18 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+
     let packages = [];
+    let clientMetricsMap = new Map();
     let scannedPhysicalTrackings = new Set();
     let searchTimeout = null;
+    let renderTimeout = null;
+    let toastTimeout = null;
     let codeReader = null;
     let scannerTarget = null;
     let activeDeliverPhotoInput = null;
-    let isScannerProcessing = false;
+    let lastScannedValue = '';
+    let lastScannedTime = 0;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -587,9 +629,8 @@
     });
 
     window.addEventListener('appinstalled', () => {
-      console.log('App instalada');
-      installBanner.classList.remove('show');
       sessionStorage.setItem('installBannerDismissed', '1');
+      installBanner.classList.remove('show');
     });
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -601,9 +642,9 @@
       if (savedInventory) {
         try {
           const arr = JSON.parse(savedInventory);
-          arr.forEach(t => scannedPhysicalTrackings.add(t));
+          arr.forEach(t => scannedPhysicalTrackings.add(String(t).toUpperCase()));
           renderScannedChips();
-        } catch(e) {}
+        } catch (e) {}
       }
 
       const deliverModal = document.getElementById('deliverModal');
@@ -618,11 +659,37 @@
         if (!e.target.closest('.form-group')) {
           const pSugg = document.getElementById('phoneSuggestions');
           const nSugg = document.getElementById('nameSuggestions');
-          if(pSugg) pSugg.style.display = 'none';
-          if(nSugg) nSugg.style.display = 'none';
+          if (pSugg) pSugg.style.display = 'none';
+          if (nSugg) nSugg.style.display = 'none';
         }
       });
     });
+
+    function showToast(message, type = 'info') {
+      const el = document.getElementById('toastBanner');
+      el.textContent = message;
+      el.className = '';
+      if (type === 'success') el.classList.add('toast-success');
+      else if (type === 'warn') el.classList.add('toast-warn');
+      else if (type === 'error') el.classList.add('toast-error');
+      void el.offsetWidth;
+      el.classList.add('show');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2400);
+    }
+
+    function normalizeCode(rawCode) {
+      const clean = String(rawCode || '').trim().toUpperCase();
+      const match = clean.match(/JMX\d{12}/);
+      return match ? match[0] : clean;
+    }
+
+    function isStandardJmx(code) {
+      return /^JMX\d{12}$/.test(String(code || '').trim().toUpperCase());
+    }
 
     function handleDeliverPhotoChange(input) {
       const statusEl = document.getElementById('deliverPhotoStatus');
@@ -652,14 +719,27 @@
 
     async function openBarcodeScanner(target) {
       scannerTarget = target;
-      isScannerProcessing = false;
+      lastScannedValue = '';
+      lastScannedTime = 0;
+
       const modal = document.getElementById('scannerModal');
       const statusEl = document.getElementById('scannerStatus');
+      const hintEl = document.getElementById('scannerHintText');
+      const titleEl = document.getElementById('scannerModalTitle');
+
+      if (target === 'inventory') {
+        titleEl.textContent = '📷 Escáner Continuo de Inventario';
+        hintEl.textContent = 'Escanea varios códigos seguidos sin cerrar la cámara. Pulsa "Cerrar Cámara" al terminar.';
+      } else {
+        titleEl.textContent = '📷 Escanear Código de Barras o QR';
+        hintEl.textContent = 'Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.';
+      }
+
       modal.style.display = 'flex';
       statusEl.textContent = 'Iniciando cámara en alta sensibilidad...';
 
       if (typeof ZXing === 'undefined') {
-        statusEl.textContent = 'No se cargó el lector de códigos. Verifica tu conexión o escribe la guía manualmente.';
+        statusEl.textContent = 'No se cargó el lector de códigos. Verifica tu conexión o escribe manualmente.';
         return;
       }
 
@@ -681,22 +761,30 @@
         await codeReader.decodeFromConstraints(
           constraints,
           'scannerVideo',
-          (result, err) => {
-            if (isScannerProcessing) return;
-            if (result && result.getText()) {
-              isScannerProcessing = true;
-              const rawCode = result.getText().trim().toUpperCase();
-              const match = rawCode.match(/JMX\d{12}/);
-              const detectedCode = match ? match[0] : rawCode;
+          (result) => {
+            if (!result || !result.getText()) return;
+            const detectedCode = normalizeCode(result.getText());
+            if (!detectedCode) return;
 
-              applyScannedTracking(detectedCode);
+            const now = Date.now();
+            if (detectedCode === lastScannedValue && (now - lastScannedTime) < 1200) {
+              return;
+            }
+            lastScannedValue = detectedCode;
+            lastScannedTime = now;
+
+            applyScannedTracking(detectedCode);
+
+            if (scannerTarget === 'inventory') {
+              statusEl.textContent = `✅ Leído: ${detectedCode} — listo para el siguiente`;
+            } else {
               closeBarcodeScanner();
             }
           }
         );
         statusEl.textContent = 'Listo — apunta a cualquier código de barras o QR';
       } catch (error) {
-        statusEl.textContent = 'No se pudo acceder a la cámara. Revisa los permisos de cámara en el navegador.';
+        statusEl.textContent = 'No se pudo acceder a la cámara. Revisa los permisos del navegador.';
       }
     }
 
@@ -705,24 +793,21 @@
         const searchInput = document.getElementById('searchInput');
         searchInput.value = tracking;
         executeSearch();
+        showToast(`🔍 Buscando: ${tracking}`, 'success');
       } else if (scannerTarget === 'register') {
         const ta = document.getElementById('trackingNum');
         const current = ta.value.trim();
         ta.value = current ? `${current}\n${tracking}` : tracking;
         updateTrackingPreview();
+        showToast(`➕ Guía agregada: ${tracking}`, 'success');
       } else if (scannerTarget === 'inventory') {
-        const invInput = document.getElementById('inventoryScanInput');
-        invInput.value = tracking;
-        addPhysicalItem();
+        addCodeToInventory(tracking, true);
       }
     }
 
     function closeBarcodeScanner() {
-      isScannerProcessing = false;
       if (codeReader) {
-        try {
-          codeReader.reset();
-        } catch (e) {}
+        try { codeReader.reset(); } catch (e) {}
       }
       document.getElementById('scannerModal').style.display = 'none';
       scannerTarget = null;
@@ -730,6 +815,86 @@
 
     function saveInventoryToLocalStorage() {
       localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+    }
+
+    function rebuildClientMetrics() {
+      clientMetricsMap.clear();
+      const grouped = new Map();
+
+      packages.forEach(p => {
+        const nameKey = (p.person || '').trim().toLowerCase();
+        const phoneKey = (p.phone || '').trim();
+        const key = nameKey || phoneKey || `pkg_${p.firebaseKey}`;
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(p);
+      });
+
+      grouped.forEach((list, key) => {
+        const phonesSet = new Set();
+        const altPhonesSet = new Set();
+        let deliveredCount = 0;
+        let anomalyCount = 0;
+        let activeResguardoCount = 0;
+        let maxDaysInStorage = 0;
+        let hasIndefinite = false;
+        const resguardoDates = new Set();
+
+        list.forEach(p => {
+          if (p.phone) phonesSet.add(String(p.phone).trim());
+          if (p.altPhone) altPhonesSet.add(String(p.altPhone).trim());
+          if (p.phone3) altPhonesSet.add(String(p.phone3).trim());
+
+          if (p.status === 'Entregado') deliveredCount++;
+          if (p.status === 'Anomalía' || p.anomalyDate) anomalyCount++;
+          if (p.status === 'Resguardado') {
+            activeResguardoCount++;
+            if (p.entryDate) resguardoDates.add(p.entryDate.slice(0, 10));
+            if (p.isIndefinite) {
+              hasIndefinite = true;
+            } else {
+              const d = getStorageDaysCount(p.entryDate, false);
+              if (d > maxDaysInStorage) maxDaysInStorage = d;
+            }
+          }
+        });
+
+        const primaryPhonesArr = Array.from(phonesSet);
+        const mainPhone = primaryPhonesArr[0] || list[0].phone || '---';
+        const extraPhones = primaryPhonesArr.slice(1);
+        const allSecondaryPhones = Array.from(altPhonesSet).filter(tp => tp && tp !== mainPhone);
+        extraPhones.forEach(ep => {
+          if (ep && ep !== mainPhone && !allSecondaryPhones.includes(ep)) {
+            allSecondaryPhones.push(ep);
+          }
+        });
+
+        clientMetricsMap.set(key, {
+          mainPhone,
+          secondaryPhones: allSecondaryPhones,
+          deliveredCount,
+          anomalyCount,
+          activeResguardoCount,
+          resguardoDaysCount: resguardoDates.size,
+          maxDaysInStorage,
+          hasIndefinite
+        });
+      });
+    }
+
+    function getMetricsForPkg(pkg) {
+      const nameKey = (pkg.person || '').trim().toLowerCase();
+      const phoneKey = (pkg.phone || '').trim();
+      const key = nameKey || phoneKey || `pkg_${pkg.firebaseKey}`;
+      return clientMetricsMap.get(key) || {
+        mainPhone: pkg.phone || '---',
+        secondaryPhones: [pkg.altPhone, pkg.phone3].filter(Boolean),
+        deliveredCount: 0,
+        anomalyCount: 0,
+        activeResguardoCount: 0,
+        resguardoDaysCount: 0,
+        maxDaysInStorage: 0,
+        hasIndefinite: false
+      };
     }
 
     function listenToFirebase() {
@@ -741,27 +906,28 @@
             packages.push({ firebaseKey: key, ...data[key] });
           });
         }
-        renderTables();
-        executeSearch();
-        generateClientReport();
-        
-        if (document.getElementById('auditResults').style.display === 'block') {
-          processInventoryAudit();
-        }
+        rebuildClientMetrics();
+        scheduleRenders();
       });
     }
 
-    function validateTrackingFormat(tracking) {
-      const clean = tracking.trim().toUpperCase();
-      const regex = /^JMX\d{12}$/;
-      return { isValid: regex.test(clean), cleaned: clean };
+    function scheduleRenders() {
+      clearTimeout(renderTimeout);
+      renderTimeout = setTimeout(() => {
+        renderGeneralTable();
+        executeSearch();
+        generateClientReport();
+        if (document.getElementById('auditResults').style.display === 'block') {
+          processInventoryAudit();
+        }
+      }, 60);
     }
 
     function searchPackages() {
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(() => {
         executeSearch();
-      }, 200);
+      }, 160);
     }
 
     function executeSearch() {
@@ -769,25 +935,24 @@
       const resultsContainer = document.getElementById('searchResults');
       const riskBanner = document.getElementById('riskBanner');
 
-      if (!query) { 
-        resultsContainer.style.display = 'none'; 
+      if (!query) {
+        resultsContainer.style.display = 'none';
         riskBanner.style.display = 'none';
-        return; 
+        return;
       }
 
-      const filtered = packages.filter(p => 
+      const filtered = packages.filter(p =>
         (p.person && p.person.toLowerCase().includes(query)) ||
-        (p.phone && p.phone.toLowerCase().includes(query)) ||
-        (p.altPhone && p.altPhone.toLowerCase().includes(query)) ||
+        (p.phone && String(p.phone).toLowerCase().includes(query)) ||
+        (p.altPhone && String(p.altPhone).toLowerCase().includes(query)) ||
+        (p.phone3 && String(p.phone3).toLowerCase().includes(query)) ||
         (p.tracking && p.tracking.toLowerCase().includes(query))
       );
 
       filtered.sort((a, b) => {
         const aIsDelivered = a.status === 'Entregado' ? 1 : 0;
         const bIsDelivered = b.status === 'Entregado' ? 1 : 0;
-        if (aIsDelivered !== bIsDelivered) {
-          return aIsDelivered - bIsDelivered; 
-        }
+        if (aIsDelivered !== bIsDelivered) return aIsDelivered - bIsDelivered;
         return new Date(b.entryDate || b.id) - new Date(a.entryDate || a.id);
       });
 
@@ -808,7 +973,7 @@
           riskBanner.innerHTML = `🚨 <strong>CLIENTE CRÍTICO EN ANOMALÍAS (${totalAnomalies} fallos)</strong><br>DENEGAR NUEVO SERVICIO / DEVOLVER PAQUETE A REMITENTE SI NO RECIBE DÍA 1.`;
         } else if (totalPending >= 4) {
           riskBanner.className = 'risk-banner risk-medium';
-          riskBanner.innerHTML = `⚠️ <strong>EXCESO DE RESGUARDOS ACUMULADOS (${totalPending} días)</strong><br>Cliente abusa de la opción de resguardo. Notificar que no se aceptarán más resguardos.`;
+          riskBanner.innerHTML = `⚠️ <strong>VARIOS PAQUETES EN RESGUARDO (${totalPending})</strong><br>Verificar si el cliente acumula resguardos pendientes.`;
         } else {
           riskBanner.className = 'risk-banner risk-low';
           riskBanner.innerHTML = `🟢 <strong>CLIENTE DENTRO DE LÍMITES PERMITIDOS</strong><br>Cuenta con historial aceptable de entregas.`;
@@ -819,51 +984,53 @@
 
       const body = document.getElementById('searchResultsBody');
       body.innerHTML = '';
-      if(filtered.length === 0) {
+      if (filtered.length === 0) {
         body.innerHTML = `<tr><td colspan="3" class="empty-message">No se encontraron coincidencias.</td></tr>`;
-      } else {
-        const limitedFiltered = filtered.slice(0, 50);
-        limitedFiltered.forEach(pkg => {
-          let badgeClass = pkg.status === 'Entregado' ? 'badge-entregado' : (pkg.status === 'Anomalía' ? 'badge-anomalia' : 'badge-resguardo');
-          
-          let actionBtn = '';
-          let photoBtnHtml = '';
-
-          if (pkg.status !== 'Entregado') {
-            actionBtn = `<button class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">Entregar</button>`;
-            if (pkg.evidencePhoto) {
-              photoBtnHtml = `<br><button class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button>`;
-            }
-          } else {
-            actionBtn = `<span style="color:#16a34a; font-weight:bold; font-size:0.75rem;">✅ Entregado</span>`;
-            if (pkg.evidencePhoto) {
-              photoBtnHtml = `<br><button class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>`;
-            } else {
-              photoBtnHtml = `<br><button class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
-            }
-          }
-
-          let datesHtml = `<small style="color:#475569;"><strong>Ingreso:</strong> ${formatDate(pkg.entryDate)}</small>`;
-          if (pkg.status === 'Entregado') {
-            datesHtml += `<br><small style="color:#16a34a; font-weight:bold;"><strong>Entregado:</strong> ${formatDate(pkg.signedDate)}</small>`;
-          } else {
-            datesHtml += `<br><small style="color:#b45309;"><strong>Resguardo:</strong> ${calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite)}</small>`;
-          }
-
-          body.innerHTML += `
-            <tr class="search-row-clickable" onclick="scrollToPackage('${pkg.firebaseKey}')">
-              <td><strong>${pkg.person}</strong><br><small style="color:#64748b">${pkg.tracking}</small>${photoBtnHtml}</td>
-              <td>${datesHtml}</td>
-              <td style="white-space: nowrap;">
-                <span class="badge ${badgeClass}" style="margin-bottom: 4px;">${pkg.status}</span><br>
-                <button class="btn-edit" onclick="event.stopPropagation(); openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
-                ${actionBtn}
-                <button class="btn-delete" onclick="event.stopPropagation(); deleteRecord('${pkg.firebaseKey}')">🗑️ Borrar</button>
-              </td>
-            </tr>
-          `;
-        });
+        return;
       }
+
+      const limitedFiltered = filtered.slice(0, 50);
+      limitedFiltered.forEach(pkg => {
+        const badgeClass = pkg.status === 'Entregado' ? 'badge-entregado' : (pkg.status === 'Anomalía' ? 'badge-anomalia' : 'badge-resguardo');
+        let actionBtn = '';
+        let photoBtnHtml = '';
+
+        if (pkg.status !== 'Entregado') {
+          actionBtn = `<button class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">Entregar</button>`;
+          if (pkg.evidencePhoto) {
+            photoBtnHtml = `<br><button class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button>`;
+          }
+        } else {
+          actionBtn = `<span style="color:#16a34a; font-weight:bold; font-size:0.75rem;">✅ Entregado</span>`;
+          if (pkg.evidencePhoto) {
+            photoBtnHtml = `<br><button class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>`;
+          } else {
+            photoBtnHtml = `<br><button class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
+          }
+        }
+
+        let datesHtml = `<small style="color:#475569;"><strong>Ingreso:</strong> ${formatDate(pkg.entryDate)}</small>`;
+        if (pkg.status === 'Entregado') {
+          datesHtml += `<br><small style="color:#16a34a; font-weight:bold;"><strong>Entregado:</strong> ${formatDate(pkg.signedDate)}</small>`;
+        } else {
+          datesHtml += `<br><small style="color:#b45309;"><strong>Resguardo:</strong> ${calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite)}</small>`;
+        }
+
+        const anomalyText = pkg.anomalyNote ? `<br><small style="color:#991b1b;">⚠️ ${pkg.anomalyNote}</small>` : '';
+
+        body.innerHTML += `
+          <tr class="search-row-clickable" onclick="scrollToPackage('${pkg.firebaseKey}')">
+            <td><strong>${pkg.person}</strong><br><small style="color:#64748b">${pkg.tracking}</small>${anomalyText}${photoBtnHtml}</td>
+            <td>${datesHtml}</td>
+            <td style="white-space: nowrap;">
+              <span class="badge ${badgeClass}" style="margin-bottom: 4px;">${pkg.status}</span><br>
+              <button class="btn-edit" onclick="event.stopPropagation(); openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
+              ${actionBtn}
+              <button class="btn-delete" onclick="event.stopPropagation(); deleteRecord('${pkg.firebaseKey}')">🗑️ Borrar</button>
+            </td>
+          </tr>
+        `;
+      });
     }
 
     function getParsedTrackings() {
@@ -886,10 +1053,28 @@
       } else {
         let chipsHtml = `<span style="font-size:0.75rem; color:#475569; display:block; margin-bottom:2px;">Guías a registrar de forma independiente (${trackings.length}):</span>`;
         trackings.forEach(t => {
-          chipsHtml += `<span class="tracking-chip">📦 ${t}</span>`;
+          chipsHtml += `<span class="tracking-chip">📦 ${normalizeCode(t)}</span>`;
         });
         previewDiv.innerHTML = chipsHtml;
         submitBtn.textContent = `Guardar ${trackings.length} Registros Independientes`;
+      }
+    }
+
+    function addCodeToInventory(rawVal, silentToast = false) {
+      const code = normalizeCode(rawVal);
+      if (!code) return;
+
+      if (scannedPhysicalTrackings.has(code)) {
+        if (!silentToast) showToast(`⚠️ ${code} ya está en la lista de inventario`, 'warn');
+        return;
+      }
+
+      scannedPhysicalTrackings.add(code);
+      saveInventoryToLocalStorage();
+      renderScannedChips();
+      if (!silentToast) {
+        const formatNote = isStandardJmx(code) ? '' : ' (formato no-JMX)';
+        showToast(`✅ Agregada: ${code}${formatNote}`, 'success');
       }
     }
 
@@ -897,25 +1082,8 @@
       const input = document.getElementById('inventoryScanInput');
       const rawVal = input.value.trim();
       if (!rawVal) return;
-
-      const validation = validateTrackingFormat(rawVal);
-      if (!validation.isValid) {
-        alert(`⚠️ Guía inválida ("${rawVal}").\nDebe iniciar estrictamente con "JMX" seguido exactamente de 12 números (Ej: JMX101853945903). Faltan números o caracteres.`);
-        input.value = '';
-        return;
-      }
-
-      const val = validation.cleaned;
-      if (scannedPhysicalTrackings.has(val)) {
-        alert(`⚠️ Esta guía (${val}) ya la agregaste a la revisión física.`);
-        input.value = '';
-        return;
-      }
-
-      scannedPhysicalTrackings.add(val);
-      saveInventoryToLocalStorage();
+      addCodeToInventory(rawVal, false);
       input.value = '';
-      renderScannedChips();
     }
 
     function removePhysicalItem(tracking) {
@@ -940,33 +1108,36 @@
     }
 
     function clearInventoryAudit() {
+      if (scannedPhysicalTrackings.size === 0) {
+        document.getElementById('auditResults').style.display = 'none';
+        return;
+      }
       if (confirm('¿Deseas limpiar todas las guías escaneadas del control de inventario?')) {
         scannedPhysicalTrackings.clear();
         localStorage.removeItem('scannedPhysicalTrackings');
         renderScannedChips();
         document.getElementById('auditResults').style.display = 'none';
+        showToast('Inventario físico limpiado', 'info');
       }
     }
 
     function copyInventoryBackup() {
       if (scannedPhysicalTrackings.size === 0) {
-        alert('No hay guías escaneadas para copiar.');
+        showToast('No hay guías escaneadas para copiar', 'warn');
         return;
       }
       const textToCopy = Array.from(scannedPhysicalTrackings).join('\n');
       navigator.clipboard.writeText(textToCopy).then(() => {
-        alert('¡Todas las guías escaneadas fueron copiadas al portapapeles con éxito!');
-      }).catch(err => {
-        alert('Error al copiar al portapapeles.');
+        showToast('📋 Guías copiadas al portapapeles', 'success');
+      }).catch(() => {
+        showToast('No se pudo copiar al portapapeles', 'error');
       });
     }
 
     function openPasteModal() {
       document.getElementById('pasteTrackingsText').value = '';
       document.getElementById('pasteModal').style.display = 'flex';
-      setTimeout(() => {
-        document.querySelector('#pasteModal .modal-content').focus();
-      }, 50);
+      setTimeout(() => document.querySelector('#pasteModal .modal-content').focus(), 50);
     }
 
     function closePasteModal() {
@@ -980,30 +1151,23 @@
         return;
       }
 
-      const items = rawText.split(/[\n,;\s]+/).map(t => t.trim()).filter(t => t.length > 0);
+      const items = rawText.split(/[\n,;\s]+/).map(t => normalizeCode(t)).filter(t => t.length > 0);
       let addedCount = 0;
-      let invalidCount = 0;
       let duplicateCount = 0;
 
-      items.forEach(item => {
-        const val = item.toUpperCase();
-        const validation = validateTrackingFormat(val);
-        if (!validation.isValid) {
-          invalidCount++;
-          return;
-        }
-        if (scannedPhysicalTrackings.has(validation.cleaned)) {
+      items.forEach(code => {
+        if (scannedPhysicalTrackings.has(code)) {
           duplicateCount++;
           return;
         }
-        scannedPhysicalTrackings.add(validation.cleaned);
+        scannedPhysicalTrackings.add(code);
         addedCount++;
       });
 
       saveInventoryToLocalStorage();
       renderScannedChips();
       closePasteModal();
-      alert(`Resultados de importación:\n✅ Agregadas: ${addedCount}\n⚠️ Duplicadas omitidas: ${duplicateCount}\n❌ Inválidas (no inician con JMX o faltan números): ${invalidCount}`);
+      showToast(`📥 Agregadas: ${addedCount} | Duplicadas: ${duplicateCount}`, 'success');
     }
 
     function processInventoryAudit() {
@@ -1023,7 +1187,7 @@
       const allRegisteredTrackingsSet = new Set(packages.map(p => (p.tracking || '').toUpperCase()));
 
       let matchedCount = 0;
-      let unregisteredTrackings = [];
+      const unregisteredTrackings = [];
 
       scannedPhysicalTrackings.forEach(scannedTrack => {
         if (systemTrackingsSet.has(scannedTrack)) {
@@ -1120,12 +1284,19 @@
 
     function handleAutoComplete(type) {
       const uniqueClients = [];
-      const map = new Map();
+      const seen = new Set();
 
       packages.forEach(p => {
-        if (p.phone && p.person && !map.has(p.phone)) {
-          map.set(p.phone, p.person);
-          uniqueClients.push({ phone: p.phone, person: p.person, altPhone: p.altPhone || '' });
+        if (!p.phone && !p.person) return;
+        const k = `${(p.phone || '').trim()}|${(p.person || '').trim().toLowerCase()}`;
+        if (!seen.has(k)) {
+          seen.add(k);
+          uniqueClients.push({
+            phone: p.phone || '',
+            person: p.person || '',
+            altPhone: p.altPhone || '',
+            phone3: p.phone3 || ''
+          });
         }
       });
 
@@ -1138,7 +1309,7 @@
         const matches = uniqueClients.filter(c => c.phone.toLowerCase().includes(query));
         if (matches.length > 0) {
           list.style.display = 'block';
-          matches.forEach(m => {
+          matches.slice(0, 12).forEach(m => {
             const item = document.createElement('div');
             item.className = 'autocomplete-item';
             item.innerHTML = `<strong>${m.phone}</strong> - ${m.person}`;
@@ -1157,7 +1328,7 @@
         const matches = uniqueClients.filter(c => c.person.toLowerCase().includes(query));
         if (matches.length > 0) {
           list.style.display = 'block';
-          matches.forEach(m => {
+          matches.slice(0, 12).forEach(m => {
             const item = document.createElement('div');
             item.className = 'autocomplete-item';
             item.innerHTML = `<strong>${m.person}</strong> - ${m.phone}`;
@@ -1174,14 +1345,17 @@
       document.getElementById('phone').value = client.phone;
       document.getElementById('personName').value = client.person;
       if (client.altPhone) document.getElementById('altPhone').value = client.altPhone;
-      
+      if (client.phone3) document.getElementById('phone3').value = client.phone3;
+
       const pSugg = document.getElementById('phoneSuggestions');
       const nSugg = document.getElementById('nameSuggestions');
-      if(pSugg) pSugg.style.display = 'none';
-      if(nSugg) nSugg.style.display = 'none';
+      if (pSugg) pSugg.style.display = 'none';
+      if (nSugg) nSugg.style.display = 'none';
 
-      const hasIndefiniteHistory = packages.some(p => 
-        (p.phone === client.phone || (client.person && p.person && p.person.toLowerCase() === client.person.toLowerCase())) && p.isIndefinite === true
+      const hasIndefiniteHistory = packages.some(p =>
+        ((client.phone && p.phone === client.phone) ||
+         (client.person && p.person && p.person.toLowerCase() === client.person.toLowerCase())) &&
+        p.isIndefinite === true
       );
 
       document.getElementById('isIndefinite').checked = hasIndefiniteHistory;
@@ -1194,8 +1368,7 @@
       const now = new Date();
       const entryMidnight = new Date(entryDate.getFullYear(), entryDate.getMonth(), entryDate.getDate());
       const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const diffTime = nowMidnight - entryMidnight;
-      return Math.round(diffTime / (1000 * 60 * 60 * 24));
+      return Math.round((nowMidnight - entryMidnight) / (1000 * 60 * 60 * 24));
     }
 
     function calculateDaysInStorage(entryDateStr, isIndefinite) {
@@ -1218,13 +1391,13 @@
           img.src = e.target.result;
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxWidth = 800;
+            const maxWidth = 720;
             const scaleSize = maxWidth / img.width;
             canvas.width = (img.width > maxWidth) ? maxWidth : img.width;
             canvas.height = (img.width > maxWidth) ? (img.height * scaleSize) : img.height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.6));
+            resolve(canvas.toDataURL('image/jpeg', 0.55));
           };
         };
       });
@@ -1236,21 +1409,13 @@
       const status = document.getElementById('status').value;
       const trackings = getParsedTrackings();
 
-      if (status !== 'Anomalía') {
-        if (trackings.length === 0) {
-          alert('Debes ingresar al menos un número de guía.');
-          return;
-        }
-        for (let t of trackings) {
-          const validation = validateTrackingFormat(t);
-          if (!validation.isValid) {
-            alert(`⚠️ La guía "${t}" no es válida.\nDebe iniciar estrictamente con "JMX" seguido de exactamente 12 números (Ej: JMX101853945903). Faltan números o caracteres.`);
-            return;
-          }
-        }
+      if (status !== 'Anomalía' && trackings.length === 0) {
+        showToast('Ingresa al menos un número de guía', 'warn');
+        return;
       }
 
-      const cleanTrackings = trackings.map(t => validateTrackingFormat(t).cleaned);
+      const cleanTrackings = trackings.map(t => normalizeCode(t));
+      const nonStandardCodes = cleanTrackings.filter(t => !isStandardJmx(t));
 
       const existingTrackings = [];
       cleanTrackings.forEach(t => {
@@ -1260,7 +1425,7 @@
       });
 
       if (existingTrackings.length > 0) {
-        alert(`⚠️ Las siguientes guías ya están registradas en el sistema:\n${existingTrackings.join(', ')}`);
+        showToast(`⚠️ Guía(s) ya registrada(s): ${existingTrackings.join(', ')}`, 'warn');
         return;
       }
 
@@ -1275,6 +1440,7 @@
       const person = document.getElementById('personName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const altPhone = document.getElementById('altPhone').value.trim() || '';
+      const phone3 = document.getElementById('phone3').value.trim() || '';
       const description = document.getElementById('description').value.trim() || '---';
       const isIndefinite = status === 'Resguardado' ? document.getElementById('isIndefinite').checked : false;
 
@@ -1284,15 +1450,16 @@
         const newPackage = {
           id: Date.now() + idx,
           tracking: t || 'S/N-' + Date.now().toString().slice(-4),
-          person: person,
-          phone: phone,
-          altPhone: altPhone,
-          description: description,
-          status: status,
-          isIndefinite: isIndefinite,
+          person,
+          phone,
+          altPhone,
+          phone3,
+          description,
+          status,
+          isIndefinite,
           anomalyNote: note,
           anomalyDate: status === 'Anomalía' ? entryDate : null,
-          entryDate: entryDate,
+          entryDate,
           signedDate: status === 'Entregado' ? entryDate : null,
           evidencePhoto: photoBase64 || null
         };
@@ -1303,6 +1470,7 @@
       document.getElementById('personName').value = '';
       document.getElementById('phone').value = '';
       document.getElementById('altPhone').value = '';
+      document.getElementById('phone3').value = '';
       document.getElementById('description').value = '';
       document.getElementById('anomalyNote').value = '';
       document.getElementById('evidencePhoto').value = '';
@@ -1311,7 +1479,12 @@
       updateTrackingPreview();
       toggleAnomalyMode();
       setCurrentDate();
-      alert('¡Registro(s) guardado(s) exitosamente!');
+
+      if (nonStandardCodes.length > 0) {
+        showToast(`✅ Guardado (formato distinto a JMX+12): ${nonStandardCodes.join(', ')}`, 'warn');
+      } else {
+        showToast('✅ Registro guardado en la nube', 'success');
+      }
     });
 
     function importDataToFirebase(event) {
@@ -1323,16 +1496,19 @@
         try {
           const importedPackages = JSON.parse(e.target.result);
           if (Array.isArray(importedPackages)) {
-            importedPackages.forEach(pkg => {
-              db.ref('packages').push(pkg);
-            });
-            alert('¡Todos tus datos han sido cargados a la Nube con éxito!');
+            importedPackages.forEach(pkg => db.ref('packages').push(pkg));
+            showToast(`✅ Respaldo cargado (${importedPackages.length} registros)`, 'success');
           }
         } catch (err) {
-          alert('Error al leer el archivo de respaldo.');
+          showToast('Error al leer el archivo .json', 'error');
         }
       };
       reader.readAsText(file);
+    }
+
+    function toggleEditAnomalyField() {
+      const st = document.getElementById('editStatus').value;
+      document.getElementById('editAnomalyGroup').style.display = st === 'Anomalía' ? 'block' : 'none';
     }
 
     function openEditModal(key) {
@@ -1340,18 +1516,21 @@
       if (!pkg) return;
 
       document.getElementById('editKey').value = key;
+      document.getElementById('editStatus').value = pkg.status || 'Resguardado';
+      document.getElementById('editAnomalyNote').value = pkg.anomalyNote || '';
+      toggleEditAnomalyField();
+
       document.getElementById('editTracking').value = pkg.tracking || '';
       document.getElementById('editPerson').value = pkg.person || '';
       document.getElementById('editPhone').value = pkg.phone || '';
       document.getElementById('editAltPhone').value = pkg.altPhone || '';
+      document.getElementById('editPhone3').value = pkg.phone3 || '';
       document.getElementById('editDescription').value = pkg.description !== '---' ? pkg.description : '';
       document.getElementById('editIsIndefinite').checked = pkg.isIndefinite || false;
       document.getElementById('editEntryDate').value = pkg.entryDate || '';
 
       document.getElementById('editModal').style.display = 'flex';
-      setTimeout(() => {
-        document.querySelector('#editModal .modal-content').focus();
-      }, 50);
+      setTimeout(() => document.querySelector('#editModal .modal-content').focus(), 50);
     }
 
     function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
@@ -1359,27 +1538,45 @@
     function savePackageEdit() {
       const key = document.getElementById('editKey').value;
       if (!key) return;
+      const existingPkg = packages.find(p => p.firebaseKey === key);
 
-      const trackingVal = document.getElementById('editTracking').value.trim();
-      const validation = validateTrackingFormat(trackingVal);
-      if (!validation.isValid && !trackingVal.startsWith('S/N-')) {
-        alert('⚠️ La guía editada debe iniciar con JMX seguido de 12 números.');
-        return;
-      }
+      const rawTracking = document.getElementById('editTracking').value.trim();
+      const trackingVal = rawTracking.startsWith('S/N-') ? rawTracking : normalizeCode(rawTracking);
+      const newStatus = document.getElementById('editStatus').value;
+      const anomalyNote = document.getElementById('editAnomalyNote').value.trim();
 
       const updatedData = {
-        tracking: validation.isValid ? validation.cleaned : trackingVal,
+        tracking: trackingVal,
         person: document.getElementById('editPerson').value.trim(),
         phone: document.getElementById('editPhone').value.trim(),
         altPhone: document.getElementById('editAltPhone').value.trim(),
+        phone3: document.getElementById('editPhone3').value.trim(),
         description: document.getElementById('editDescription').value.trim() || '---',
-        isIndefinite: document.getElementById('editIsIndefinite').checked,
-        entryDate: document.getElementById('editEntryDate').value
+        isIndefinite: newStatus === 'Resguardado' ? document.getElementById('editIsIndefinite').checked : false,
+        entryDate: document.getElementById('editEntryDate').value,
+        status: newStatus
       };
 
+      if (newStatus === 'Anomalía') {
+        updatedData.anomalyNote = anomalyNote || 'Marcado como anomalía';
+        if (!existingPkg || !existingPkg.anomalyDate) {
+          updatedData.anomalyDate = updatedData.entryDate || new Date().toISOString().slice(0, 16);
+        }
+      }
+
+      if (newStatus === 'Entregado' && (!existingPkg || !existingPkg.signedDate)) {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        updatedData.signedDate = now.toISOString().slice(0, 16);
+      }
+
       db.ref('packages/' + key).update(updatedData, (error) => {
-        if (!error) closeEditModal();
-        else alert('Error al actualizar los datos');
+        if (!error) {
+          closeEditModal();
+          showToast('✅ Cambios guardados', 'success');
+        } else {
+          showToast('Error al actualizar los datos', 'error');
+        }
       });
     }
 
@@ -1391,12 +1588,11 @@
       const statusEl = document.getElementById('deliverPhotoStatus');
       statusEl.textContent = '';
       statusEl.style.display = 'none';
-      document.getElementById('deliverModalTitle').textContent = isDeliveredUpdate ? "📷 Adjuntar / Actualizar Foto de Evidencia" : "📦 Entregar Paquete";
+      document.getElementById('deliverModalTitle').textContent = isDeliveredUpdate
+        ? "📷 Adjuntar / Actualizar Foto de Evidencia"
+        : "📦 Entregar Paquete";
       document.getElementById('deliverModal').style.display = 'flex';
-      
-      setTimeout(() => {
-        document.querySelector('#deliverModal .modal-content').focus();
-      }, 50);
+      setTimeout(() => document.querySelector('#deliverModal .modal-content').focus(), 50);
     }
 
     function closeDeliverModal() { document.getElementById('deliverModal').style.display = 'none'; }
@@ -1413,14 +1609,12 @@
       const pkg = packages.find(p => p.firebaseKey === key);
 
       const updatePayload = {};
-
       if (pkg && pkg.status !== 'Entregado') {
         const now = new Date();
         now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
         updatePayload.status = 'Entregado';
         updatePayload.signedDate = now.toISOString().slice(0, 16);
       }
-
       if (photoBase64) {
         updatePayload.evidencePhoto = photoBase64;
       }
@@ -1428,11 +1622,12 @@
       db.ref('packages/' + key).update(updatePayload, (err) => {
         if (!err) {
           closeDeliverModal();
+          showToast(photoBase64 ? '✅ Entregado con foto' : '✅ Marcado como entregado', 'success');
           if (document.getElementById('auditResults').style.display === 'block') {
             processInventoryAudit();
           }
         } else {
-          alert('Error al actualizar entrega.');
+          showToast('Error al actualizar entrega', 'error');
         }
       });
     }
@@ -1440,9 +1635,7 @@
     function showPhotoModal(photoBase64) {
       document.getElementById('modalPreviewImage').src = photoBase64;
       document.getElementById('viewPhotoModal').style.display = 'flex';
-      setTimeout(() => {
-        document.querySelector('#viewPhotoModal .modal-content').focus();
-      }, 50);
+      setTimeout(() => document.querySelector('#viewPhotoModal .modal-content').focus(), 50);
     }
 
     function closeViewPhotoModal() { document.getElementById('viewPhotoModal').style.display = 'none'; }
@@ -1452,76 +1645,40 @@
       document.getElementById('lightboxModal').style.display = 'flex';
     }
 
-    function closeLightbox() {
-      document.getElementById('lightboxModal').style.display = 'none';
-    }
+    function closeLightbox() { document.getElementById('lightboxModal').style.display = 'none'; }
 
     function deleteRecord(key) {
       if (confirm('⚠️ ¿Deseas eliminar este registro de la base de datos?')) {
         db.ref('packages/' + key).remove((error) => {
-          if (error) alert('Error al eliminar el registro.');
+          if (error) showToast('Error al eliminar registro', 'error');
+          else showToast('🗑️ Registro eliminado', 'info');
         });
       }
     }
 
     function formatDate(dateStr) {
       if (!dateStr) return '---';
-      return new Date(dateStr).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      return new Date(dateStr).toLocaleString('es-ES', {
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
     }
 
     function formatPhoneDisplay(pkg) {
-      const clientPkgs = packages.filter(p => 
-        (p.phone && pkg.phone && p.phone === pkg.phone) || 
-        (p.person && pkg.person && p.person.toLowerCase() === pkg.person.toLowerCase())
-      );
-
-      const phonesSet = new Set();
-      const altPhonesSet = new Set();
-      
-      clientPkgs.forEach(p => {
-        if (p.phone) phonesSet.add(p.phone);
-        if (p.altPhone) altPhonesSet.add(p.altPhone);
-      });
-      if (pkg.phone) phonesSet.add(pkg.phone);
-      if (pkg.altPhone) altPhonesSet.add(pkg.altPhone);
-
-      const primaryPhonesArr = Array.from(phonesSet);
-      const altPhonesArr = Array.from(altPhonesSet);
-
-      const mainPhone = primaryPhonesArr[0] || pkg.phone || '---';
-      const extraPhones = primaryPhonesArr.slice(1);
-      const allAlts = [...altPhonesArr, ...extraPhones].filter(tp => tp !== mainPhone);
-
-      const deliveredCount = packages.filter(p => p.person && pkg.person && p.person.toLowerCase() === pkg.person.toLowerCase() && p.status === 'Entregado').length;
-      const anomalyCount = packages.filter(p => p.person && pkg.person && p.person.toLowerCase() === pkg.person.toLowerCase() && (p.status === 'Anomalía' || p.anomalyDate)).length;
-
-      const resguardoDates = new Set();
-      packages.forEach(p => {
-        if (p.person && pkg.person && p.person.toLowerCase() === pkg.person.toLowerCase() && p.status === 'Resguardado' && p.entryDate) {
-          resguardoDates.add(p.entryDate.slice(0, 10));
-        }
-      });
-      const resguardoCount = resguardoDates.size;
-
-      let html = `<small style="color:#64748b">📱 Tel: ${mainPhone}</small>`;
-      if (allAlts.length > 0) {
-        html += `<br><small style="color:#2563eb; font-weight:bold;">📞 Otro(s): ${allAlts.join(', ')}</small>`;
+      const m = getMetricsForPkg(pkg);
+      let html = `<small style="color:#475569">📱 Tel 1: ${m.mainPhone}</small>`;
+      if (m.secondaryPhones.length > 0) {
+        html += `<br><small style="color:#2563eb; font-weight:600;">📞 Tel extra: ${m.secondaryPhones.join(', ')}</small>`;
       }
-      html += `<span class="client-stats">✅ ${deliveredCount} ent. | 📦 ${resguardoCount} día(s) resg. | 🚨 ${anomalyCount} anom.</span>`;
+      html += `<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) | ✅ ${m.deliveredCount} ent. | 🚨 ${m.anomalyCount} anom.</span>`;
       return html;
-    }
-
-    function renderTables() {
-      renderGeneralTable();
     }
 
     function renderGeneralTable() {
       const tbody = document.getElementById('generalTableBody');
       tbody.innerHTML = '';
-      
+
       const activePackages = packages.filter(p => p.status === 'Resguardado');
       const totalCount = activePackages.length;
-
       document.getElementById('activeResguardoCount').textContent = `Total: ${totalCount}`;
 
       if (totalCount === 0) {
@@ -1535,9 +1692,8 @@
         const pkgNum = totalCount - index;
         const tr = document.createElement('tr');
         tr.id = `pkg-row-${pkg.firebaseKey}`;
-        
+
         const diffDays = getStorageDaysCount(pkg.entryDate, pkg.isIndefinite);
-        
         let rowClass = '';
         let colorKey = '';
 
@@ -1552,8 +1708,7 @@
 
         const daysText = calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite);
         const daysDisplay = colorKey ? `<span class="day-badge ${colorKey}">${daysText}</span>` : daysText;
-
-        let badgeIndefinite = pkg.isIndefinite ? `<span class="badge-indefinido">♾️ Indefinido</span>` : '';
+        const badgeIndefinite = pkg.isIndefinite ? `<span class="badge-indefinido">♾️ Indefinido</span>` : '';
 
         tr.innerHTML = `
           <td><span class="pkg-number">#${pkgNum}</span></td>
@@ -1580,7 +1735,7 @@
         void targetRow.offsetWidth;
         targetRow.classList.add('highlight-row');
       } else {
-        alert('Este paquete fue entregado o se encuentra registrado en el historial de reportes.');
+        showToast('Este paquete ya fue entregado o no está en resguardo activo', 'info');
       }
     }
 
@@ -1601,11 +1756,10 @@
       const endDate = endDateStr ? new Date(endDateStr + 'T23:59:59') : new Date('2099-12-31');
 
       const clientDeliveredPackages = packages.filter(p => {
-        const matchesClient = p.person.toLowerCase().includes(clientName);
+        const matchesClient = p.person && p.person.toLowerCase().includes(clientName);
         const matchesStatus = p.status === 'Entregado';
         const signDate = p.signedDate ? new Date(p.signedDate) : new Date(p.entryDate);
-        const matchesDate = signDate >= startDate && signDate <= endDate;
-        return matchesClient && matchesStatus && matchesDate;
+        return matchesClient && matchesStatus && signDate >= startDate && signDate <= endDate;
       });
 
       summaryDiv.textContent = `📊 Paquetes Entregados / Firmados a "${document.getElementById('reportClientInput').value}": ${clientDeliveredPackages.length} paquete(s) en este período.`;
@@ -1617,8 +1771,8 @@
       }
 
       clientDeliveredPackages.forEach(pkg => {
-        let photoBtnHtml = pkg.evidencePhoto 
-          ? `<button class="btn-photo" onclick="showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>` 
+        const photoBtnHtml = pkg.evidencePhoto
+          ? `<button class="btn-photo" onclick="showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>`
           : `<button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
 
         tbody.innerHTML += `
