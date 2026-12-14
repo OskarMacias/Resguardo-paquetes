@@ -97,6 +97,33 @@
     .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; cursor: pointer; display: inline-block; margin-top: 2px; border: none; }
     .btn-restore { background-color: #0284c7; padding: 10px 14px; font-size: 0.9rem; }
 
+    /* Alerta SOLO cuando el paquete NO está registrado */
+    .scan-alert-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+    .scan-alert-box.show { display: flex; }
+    .btn-quick-register {
+      background-color: #dc2626;
+      color: #fff;
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .btn-quick-register:hover { background-color: #b91c1c; }
+
     .stats-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .stat-box { padding: 8px; border-radius: 8px; text-align: center; font-size: 0.75rem; font-weight: 600; }
     .stat-box.danger { background: #fee2e2; color: #991b1b; }
@@ -137,6 +164,7 @@
     .pkg-number { display: inline-block; background: #e2e8f0; color: #334155; font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
 
     .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin: 2px; }
+    .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .inventory-chip .remove-chip { cursor: pointer; margin-left: 5px; color: #dc2626; font-weight: bold; }
 
     .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; margin: 2px; border: 1px solid #bfdbfe; }
@@ -351,7 +379,7 @@
         </form>
       </div>
 
-      <!-- Cargar Respaldo (Plegable para mantener limpia la vista diaria) -->
+      <!-- Cargar Respaldo (Plegable) -->
       <div class="card">
         <details class="section-collapse">
           <summary>📤 Cargar Respaldo Guardado <span>▾</span></summary>
@@ -366,7 +394,7 @@
       <div class="card" style="border-left: 4px solid #0284c7;">
         <h2>🔍 Control de Inventario / Auditoría Física</h2>
         <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
-          Escanea en modo continuo o ingresa guías. Puedes copiar tu lista o pegar un bloque completo.
+          Escanea para armar tu lista física y pulsa <strong>Comparar con Sistema</strong>. Solo te alerta si un paquete <strong>no está registrado</strong>.
         </p>
 
         <div class="form-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -374,6 +402,9 @@
           <button type="button" class="btn-scan" onclick="openBarcodeScanner('inventory')">📷 Escanear</button>
           <button type="button" onclick="addPhysicalItem()" style="width: 110px; background-color: #0284c7;">➕ Agregar</button>
         </div>
+
+        <!-- Alerta SOLO si la guía NO está registrada -->
+        <div id="unregisteredScanAlert" class="scan-alert-box"></div>
 
         <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
           <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.8rem; padding: 6px 10px; width: auto;">📋 Copiar Guías Escaneadas</button>
@@ -455,6 +486,51 @@
           </div>
         </details>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Registro Rápido de Paquete No Registrado -->
+  <div id="quickRegisterModal" class="modal">
+    <div class="modal-content" tabindex="-1">
+      <div class="modal-header">🚨 Paquete No Registrado — Registrar Ahora</div>
+      <form id="quickRegisterForm" autocomplete="off">
+        <div class="form-group">
+          <label>Número de Guía Escaneado</label>
+          <input type="text" id="quickTracking" required readonly style="background:#f1f5f9; font-weight:bold;">
+        </div>
+        <div class="form-group">
+          <label>Nombre de la persona</label>
+          <input type="text" id="quickPerson" required placeholder="Ej: Juan Pérez">
+        </div>
+        <div class="form-group">
+          <label>Teléfono 1 (Principal)</label>
+          <input type="tel" id="quickPhone" required placeholder="Ej: 6671234567">
+        </div>
+        <div class="form-group">
+          <label>Teléfono 2 (Opcional)</label>
+          <input type="tel" id="quickPhone2" placeholder="Segundo número">
+        </div>
+        <div class="form-group">
+          <label>Teléfono 3 (Opcional)</label>
+          <input type="tel" id="quickPhone3" placeholder="Tercer número">
+        </div>
+        <div class="form-group">
+          <label>Descripción (Opcional)</label>
+          <input type="text" id="quickDesc" placeholder="Ej: Bolsa, caja chica...">
+        </div>
+        <div class="form-group">
+          <label>Estado inicial</label>
+          <select id="quickStatus">
+            <option value="Resguardado">En Resguardo</option>
+            <option value="Anomalía">Anomalía</option>
+            <option value="Entregado">Entregado</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="submit">Guardar y Continuar</button>
+          <button type="button" class="btn-cancel" onclick="closeQuickRegisterModal()">Cancelar</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -588,6 +664,7 @@
     const db = firebase.database();
 
     let packages = [];
+    let packageByTrackingMap = new Map();
     let clientMetricsMap = new Map();
     let scannedPhysicalTrackings = new Set();
     let searchTimeout = null;
@@ -647,6 +724,8 @@
         } catch (e) {}
       }
 
+      document.getElementById('quickRegisterForm').addEventListener('submit', handleQuickRegisterSubmit);
+
       const deliverModal = document.getElementById('deliverModal');
       deliverModal.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
@@ -678,17 +757,13 @@
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         el.classList.remove('show');
-      }, 2400);
+      }, 2200);
     }
 
     function normalizeCode(rawCode) {
       const clean = String(rawCode || '').trim().toUpperCase();
       const match = clean.match(/JMX\d{12}/);
       return match ? match[0] : clean;
-    }
-
-    function isStandardJmx(code) {
-      return /^JMX\d{12}$/.test(String(code || '').trim().toUpperCase());
     }
 
     function handleDeliverPhotoChange(input) {
@@ -729,7 +804,7 @@
 
       if (target === 'inventory') {
         titleEl.textContent = '📷 Escáner Continuo de Inventario';
-        hintEl.textContent = 'Escanea varios códigos seguidos sin cerrar la cámara. Pulsa "Cerrar Cámara" al terminar.';
+        hintEl.textContent = 'Escanea paquetes para auditar; solo te alertará si alguno no está registrado.';
       } else {
         titleEl.textContent = '📷 Escanear Código de Barras o QR';
         hintEl.textContent = 'Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.';
@@ -776,7 +851,13 @@
             applyScannedTracking(detectedCode);
 
             if (scannerTarget === 'inventory') {
-              statusEl.textContent = `✅ Leído: ${detectedCode} — listo para el siguiente`;
+              if (!packageByTrackingMap.has(detectedCode)) {
+                statusEl.textContent = `🚨 NO REGISTRADO: ${detectedCode}`;
+                closeBarcodeScanner();
+                openQuickRegisterModal(detectedCode);
+              } else {
+                statusEl.textContent = `✅ Agregado al escaneo: ${detectedCode}`;
+              }
             } else {
               closeBarcodeScanner();
             }
@@ -817,11 +898,17 @@
       localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
     }
 
-    function rebuildClientMetrics() {
+    function rebuildIndexes() {
+      packageByTrackingMap.clear();
       clientMetricsMap.clear();
       const grouped = new Map();
 
       packages.forEach(p => {
+        const tKey = String(p.tracking || '').trim().toUpperCase();
+        if (tKey && !packageByTrackingMap.has(tKey)) {
+          packageByTrackingMap.set(tKey, p);
+        }
+
         const nameKey = (p.person || '').trim().toLowerCase();
         const phoneKey = (p.phone || '').trim();
         const key = nameKey || phoneKey || `pkg_${p.firebaseKey}`;
@@ -835,8 +922,6 @@
         let deliveredCount = 0;
         let anomalyCount = 0;
         let activeResguardoCount = 0;
-        let maxDaysInStorage = 0;
-        let hasIndefinite = false;
         const resguardoDates = new Set();
 
         list.forEach(p => {
@@ -849,12 +934,6 @@
           if (p.status === 'Resguardado') {
             activeResguardoCount++;
             if (p.entryDate) resguardoDates.add(p.entryDate.slice(0, 10));
-            if (p.isIndefinite) {
-              hasIndefinite = true;
-            } else {
-              const d = getStorageDaysCount(p.entryDate, false);
-              if (d > maxDaysInStorage) maxDaysInStorage = d;
-            }
           }
         });
 
@@ -874,9 +953,7 @@
           deliveredCount,
           anomalyCount,
           activeResguardoCount,
-          resguardoDaysCount: resguardoDates.size,
-          maxDaysInStorage,
-          hasIndefinite
+          resguardoDaysCount: resguardoDates.size
         });
       });
     }
@@ -891,9 +968,7 @@
         deliveredCount: 0,
         anomalyCount: 0,
         activeResguardoCount: 0,
-        resguardoDaysCount: 0,
-        maxDaysInStorage: 0,
-        hasIndefinite: false
+        resguardoDaysCount: 0
       };
     }
 
@@ -906,7 +981,7 @@
             packages.push({ firebaseKey: key, ...data[key] });
           });
         }
-        rebuildClientMetrics();
+        rebuildIndexes();
         scheduleRenders();
       });
     }
@@ -915,12 +990,89 @@
       clearTimeout(renderTimeout);
       renderTimeout = setTimeout(() => {
         renderGeneralTable();
+        renderScannedChips();
         executeSearch();
         generateClientReport();
         if (document.getElementById('auditResults').style.display === 'block') {
           processInventoryAudit();
         }
       }, 60);
+    }
+
+    function checkUnregisteredAlert(code) {
+      const alertBox = document.getElementById('unregisteredScanAlert');
+      if (!packageByTrackingMap.has(code)) {
+        alertBox.className = 'scan-alert-box show';
+        alertBox.innerHTML = `
+          <div>🚨 <strong>Paquete NO registrado:</strong> <code>${code}</code></div>
+          <button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar ahora</button>
+        `;
+        showToast(`🚨 Paquete NO registrado: ${code}`, 'error');
+      } else {
+        alertBox.className = 'scan-alert-box';
+        alertBox.innerHTML = '';
+      }
+    }
+
+    function openQuickRegisterModal(code) {
+      document.getElementById('quickTracking').value = code;
+      document.getElementById('quickPerson').value = '';
+      document.getElementById('quickPhone').value = '';
+      document.getElementById('quickPhone2').value = '';
+      document.getElementById('quickPhone3').value = '';
+      document.getElementById('quickDesc').value = '';
+      document.getElementById('quickStatus').value = 'Resguardado';
+      document.getElementById('quickRegisterModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('quickPerson').focus(), 60);
+    }
+
+    function closeQuickRegisterModal() {
+      document.getElementById('quickRegisterModal').style.display = 'none';
+    }
+
+    function handleQuickRegisterSubmit(e) {
+      e.preventDefault();
+      const tracking = normalizeCode(document.getElementById('quickTracking').value);
+      const person = document.getElementById('quickPerson').value.trim();
+      const phone = document.getElementById('quickPhone').value.trim();
+      const altPhone = document.getElementById('quickPhone2').value.trim();
+      const phone3 = document.getElementById('quickPhone3').value.trim();
+      const description = document.getElementById('quickDesc').value.trim() || '---';
+      const status = document.getElementById('quickStatus').value;
+
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const nowStr = now.toISOString().slice(0, 16);
+
+      const newPackage = {
+        id: Date.now(),
+        tracking,
+        person,
+        phone,
+        altPhone,
+        phone3,
+        description,
+        status,
+        isIndefinite: false,
+        anomalyNote: status === 'Anomalía' ? 'Detectado sin registro en inventario' : '',
+        anomalyDate: status === 'Anomalía' ? nowStr : null,
+        entryDate: nowStr,
+        signedDate: status === 'Entregado' ? nowStr : null,
+        evidencePhoto: null
+      };
+
+      db.ref('packages').push(newPackage, (err) => {
+        if (!err) {
+          scannedPhysicalTrackings.add(tracking);
+          saveInventoryToLocalStorage();
+          closeQuickRegisterModal();
+          document.getElementById('unregisteredScanAlert').className = 'scan-alert-box';
+          document.getElementById('unregisteredScanAlert').innerHTML = '';
+          showToast(`✅ ${tracking} registrado`, 'success');
+        } else {
+          showToast('Error al guardar el paquete', 'error');
+        }
+      });
     }
 
     function searchPackages() {
@@ -1064,18 +1216,17 @@
       const code = normalizeCode(rawVal);
       if (!code) return;
 
-      if (scannedPhysicalTrackings.has(code)) {
-        if (!silentToast) showToast(`⚠️ ${code} ya está en la lista de inventario`, 'warn');
-        return;
+      const isNewToList = !scannedPhysicalTrackings.has(code);
+      if (isNewToList) {
+        scannedPhysicalTrackings.add(code);
+        saveInventoryToLocalStorage();
+        renderScannedChips();
+        if (!silentToast) showToast(`➕ Agregada a revisión: ${code}`, 'info');
+      } else if (!silentToast) {
+        showToast(`⚠️ ${code} ya está en la lista`, 'warn');
       }
 
-      scannedPhysicalTrackings.add(code);
-      saveInventoryToLocalStorage();
-      renderScannedChips();
-      if (!silentToast) {
-        const formatNote = isStandardJmx(code) ? '' : ' (formato no-JMX)';
-        showToast(`✅ Agregada: ${code}${formatNote}`, 'success');
-      }
+      checkUnregisteredAlert(code);
     }
 
     function addPhysicalItem() {
@@ -1100,9 +1251,11 @@
       }
       container.innerHTML = '';
       scannedPhysicalTrackings.forEach(track => {
+        const isRegistered = packageByTrackingMap.has(track);
         const chip = document.createElement('span');
-        chip.className = 'inventory-chip';
-        chip.innerHTML = `${track} <span class="remove-chip" onclick="removePhysicalItem('${track}')">✕</span>`;
+        chip.className = isRegistered ? 'inventory-chip' : 'inventory-chip chip-unregistered';
+        chip.title = isRegistered ? 'Registrado en sistema' : 'No registrado en sistema';
+        chip.innerHTML = `${isRegistered ? '📦' : '🚨'} ${track} <span class="remove-chip" onclick="removePhysicalItem('${track}')">✕</span>`;
         container.appendChild(chip);
       });
     }
@@ -1110,6 +1263,7 @@
     function clearInventoryAudit() {
       if (scannedPhysicalTrackings.size === 0) {
         document.getElementById('auditResults').style.display = 'none';
+        document.getElementById('unregisteredScanAlert').className = 'scan-alert-box';
         return;
       }
       if (confirm('¿Deseas limpiar todas las guías escaneadas del control de inventario?')) {
@@ -1117,6 +1271,7 @@
         localStorage.removeItem('scannedPhysicalTrackings');
         renderScannedChips();
         document.getElementById('auditResults').style.display = 'none';
+        document.getElementById('unregisteredScanAlert').className = 'scan-alert-box';
         showToast('Inventario físico limpiado', 'info');
       }
     }
@@ -1154,8 +1309,10 @@
       const items = rawText.split(/[\n,;\s]+/).map(t => normalizeCode(t)).filter(t => t.length > 0);
       let addedCount = 0;
       let duplicateCount = 0;
+      let unregisteredCount = 0;
 
       items.forEach(code => {
+        if (!packageByTrackingMap.has(code)) unregisteredCount++;
         if (scannedPhysicalTrackings.has(code)) {
           duplicateCount++;
           return;
@@ -1167,7 +1324,7 @@
       saveInventoryToLocalStorage();
       renderScannedChips();
       closePasteModal();
-      showToast(`📥 Agregadas: ${addedCount} | Duplicadas: ${duplicateCount}`, 'success');
+      showToast(`📥 Agregadas: ${addedCount} | Sin registrar: ${unregisteredCount}`, unregisteredCount > 0 ? 'warn' : 'success');
     }
 
     function processInventoryAudit() {
@@ -1184,7 +1341,6 @@
 
       const activeResguardoInSystem = packages.filter(p => p.status === 'Resguardado');
       const systemTrackingsSet = new Set(activeResguardoInSystem.map(p => (p.tracking || '').toUpperCase()));
-      const allRegisteredTrackingsSet = new Set(packages.map(p => (p.tracking || '').toUpperCase()));
 
       let matchedCount = 0;
       const unregisteredTrackings = [];
@@ -1192,7 +1348,7 @@
       scannedPhysicalTrackings.forEach(scannedTrack => {
         if (systemTrackingsSet.has(scannedTrack)) {
           matchedCount++;
-        } else if (!allRegisteredTrackingsSet.has(scannedTrack)) {
+        } else if (!packageByTrackingMap.has(scannedTrack)) {
           unregisteredTrackings.push(scannedTrack);
         }
       });
@@ -1214,7 +1370,7 @@
               <td><strong>${track}</strong></td>
               <td><span class="badge badge-anomalia">No registrado</span></td>
               <td>
-                <button class="btn-edit" onclick="prefillRegisterForm('${track}')">➕ Registrar en Sistema</button>
+                <button class="btn-quick-register" onclick="openQuickRegisterModal('${track}')">➕ Registrar aquí</button>
               </td>
             </tr>
           `;
@@ -1240,13 +1396,6 @@
       } else {
         missingContainer.style.display = 'none';
       }
-    }
-
-    function prefillRegisterForm(tracking) {
-      document.getElementById('trackingNum').value = tracking;
-      updateTrackingPreview();
-      document.getElementById('trackingNum').focus();
-      document.getElementById('packageForm').scrollIntoView({ behavior: 'smooth' });
     }
 
     function setCurrentDate() {
@@ -1415,11 +1564,9 @@
       }
 
       const cleanTrackings = trackings.map(t => normalizeCode(t));
-      const nonStandardCodes = cleanTrackings.filter(t => !isStandardJmx(t));
-
       const existingTrackings = [];
       cleanTrackings.forEach(t => {
-        if (t && packages.some(p => p.tracking && p.tracking.toUpperCase() === t)) {
+        if (t && packageByTrackingMap.has(t)) {
           existingTrackings.push(t);
         }
       });
@@ -1479,12 +1626,7 @@
       updateTrackingPreview();
       toggleAnomalyMode();
       setCurrentDate();
-
-      if (nonStandardCodes.length > 0) {
-        showToast(`✅ Guardado (formato distinto a JMX+12): ${nonStandardCodes.join(', ')}`, 'warn');
-      } else {
-        showToast('✅ Registro guardado en la nube', 'success');
-      }
+      showToast('✅ Registro guardado en la nube', 'success');
     });
 
     function importDataToFirebase(event) {
