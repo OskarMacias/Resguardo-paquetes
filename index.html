@@ -169,7 +169,7 @@
 
     .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; margin: 2px; border: 1px solid #bfdbfe; }
 
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 6px 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-height: 150px; overflow-y: auto; z-index: 99; display: none; }
+    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 6px 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-height: 150px; overflow-y: auto; z-index: 2000; display: none; }
     .autocomplete-item { padding: 10px 12px; cursor: pointer; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; }
     .autocomplete-item:hover { background-color: #f8fafc; color: var(--primary); font-weight: bold; }
 
@@ -332,19 +332,19 @@
 
           <div class="form-group">
             <label>Teléfono 1 (Principal)</label>
-            <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone')">
+            <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
             <div id="phoneSuggestions" class="autocomplete-list"></div>
           </div>
 
           <div class="form-group">
             <label>Nombre de la persona</label>
-            <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name')">
+            <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
             <div id="nameSuggestions" class="autocomplete-list"></div>
           </div>
 
           <div class="form-group" id="trackingGroup">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
-              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(JMX + 12 dígitos u otro código)</small></label>
+              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo guías que inician con JMX)</small></label>
               <button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button>
             </div>
             <textarea id="trackingNum" placeholder="Ej: JMX101853945903..." oninput="updateTrackingPreview()"></textarea>
@@ -394,11 +394,11 @@
       <div class="card" style="border-left: 4px solid #0284c7;">
         <h2>🔍 Control de Inventario / Auditoría Física</h2>
         <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
-          Escanea para armar tu lista física y pulsa <strong>Comparar con Sistema</strong>. Solo te alerta si un paquete <strong>no está registrado</strong>.
+          Solo se toman guías que inicien con <strong>JMX</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
         </p>
 
         <div class="form-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="text" id="inventoryScanInput" style="flex: 1 1 200px;" placeholder="Escanea o escribe guía (Ej: JMX101853945903)..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
+          <input type="text" id="inventoryScanInput" style="flex: 1 1 200px;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
           <button type="button" class="btn-scan" onclick="openBarcodeScanner('inventory')">📷 Escanear</button>
           <button type="button" onclick="addPhysicalItem()" style="width: 110px; background-color: #0284c7;">➕ Agregar</button>
         </div>
@@ -499,12 +499,14 @@
           <input type="text" id="quickTracking" required readonly style="background:#f1f5f9; font-weight:bold;">
         </div>
         <div class="form-group">
-          <label>Nombre de la persona</label>
-          <input type="text" id="quickPerson" required placeholder="Ej: Juan Pérez">
+          <label>Teléfono 1 (Principal)</label>
+          <input type="tel" id="quickPhone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'quick')">
+          <div id="quickPhoneSuggestions" class="autocomplete-list"></div>
         </div>
         <div class="form-group">
-          <label>Teléfono 1 (Principal)</label>
-          <input type="tel" id="quickPhone" required placeholder="Ej: 6671234567">
+          <label>Nombre de la persona</label>
+          <input type="text" id="quickPerson" required placeholder="Ej: Juan Pérez" oninput="handleAutoComplete('name', 'quick')">
+          <div id="quickPersonSuggestions" class="autocomplete-list"></div>
         </div>
         <div class="form-group">
           <label>Teléfono 2 (Opcional)</label>
@@ -517,6 +519,11 @@
         <div class="form-group">
           <label>Descripción (Opcional)</label>
           <input type="text" id="quickDesc" placeholder="Ej: Bolsa, caja chica...">
+        </div>
+        <div class="form-group">
+          <label class="checkbox-container">
+            <input type="checkbox" id="quickIsIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
+          </label>
         </div>
         <div class="form-group">
           <label>Estado inicial</label>
@@ -613,7 +620,7 @@
   <div id="pasteModal" class="modal">
     <div class="modal-content" tabindex="-1">
       <div class="modal-header">📥 Pegar Bloque de Guías (Inventario)</div>
-      <p style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">Pega tu lista de guías separadas por comas, espacios o saltos de línea:</p>
+      <p style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">Solo se agregarán las guías que inicien con <strong>JMX</strong>:</p>
       <div class="form-group">
         <textarea id="pasteTrackingsText" rows="6" placeholder="JMX101853945903, JMX601086349658..."></textarea>
       </div>
@@ -719,7 +726,12 @@
       if (savedInventory) {
         try {
           const arr = JSON.parse(savedInventory);
-          arr.forEach(t => scannedPhysicalTrackings.add(String(t).toUpperCase()));
+          // Filtra solo guías que inicien con JMX
+          arr.forEach(t => {
+            const norm = normalizeJmxCode(t);
+            if (norm) scannedPhysicalTrackings.add(norm);
+          });
+          saveInventoryToLocalStorage();
           renderScannedChips();
         } catch (e) {}
       }
@@ -736,10 +748,10 @@
 
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.form-group')) {
-          const pSugg = document.getElementById('phoneSuggestions');
-          const nSugg = document.getElementById('nameSuggestions');
-          if (pSugg) pSugg.style.display = 'none';
-          if (nSugg) nSugg.style.display = 'none';
+          ['phoneSuggestions', 'nameSuggestions', 'quickPhoneSuggestions', 'quickPersonSuggestions'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+          });
         }
       });
     });
@@ -760,10 +772,13 @@
       }, 2200);
     }
 
-    function normalizeCode(rawCode) {
+    // Devuelve el código JMX si inicia con JMX; de lo contrario devuelve null
+    function normalizeJmxCode(rawCode) {
       const clean = String(rawCode || '').trim().toUpperCase();
-      const match = clean.match(/JMX\d{12}/);
-      return match ? match[0] : clean;
+      const match = clean.match(/JMX[A-Z0-9]+/);
+      if (match) return match[0];
+      if (clean.startsWith('JMX')) return clean;
+      return null;
     }
 
     function handleDeliverPhotoChange(input) {
@@ -804,7 +819,7 @@
 
       if (target === 'inventory') {
         titleEl.textContent = '📷 Escáner Continuo de Inventario';
-        hintEl.textContent = 'Escanea paquetes para auditar; solo te alertará si alguno no está registrado.';
+        hintEl.textContent = 'Solo se aceptan guías que inicien con JMX. Te alertará si no está registrada.';
       } else {
         titleEl.textContent = '📷 Escanear Código de Barras o QR';
         hintEl.textContent = 'Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.';
@@ -838,51 +853,53 @@
           'scannerVideo',
           (result) => {
             if (!result || !result.getText()) return;
-            const detectedCode = normalizeCode(result.getText());
-            if (!detectedCode) return;
+            const rawText = String(result.getText()).trim().toUpperCase();
+            if (!rawText) return;
 
             const now = Date.now();
-            if (detectedCode === lastScannedValue && (now - lastScannedTime) < 1200) {
+            if (rawText === lastScannedValue && (now - lastScannedTime) < 1200) {
               return;
             }
-            lastScannedValue = detectedCode;
+            lastScannedValue = rawText;
             lastScannedTime = now;
 
-            applyScannedTracking(detectedCode);
-
-            if (scannerTarget === 'inventory') {
-              if (!packageByTrackingMap.has(detectedCode)) {
-                statusEl.textContent = `🚨 NO REGISTRADO: ${detectedCode}`;
-                closeBarcodeScanner();
-                openQuickRegisterModal(detectedCode);
-              } else {
-                statusEl.textContent = `✅ Agregado al escaneo: ${detectedCode}`;
-              }
-            } else {
+            if (scannerTarget === 'search') {
               closeBarcodeScanner();
+              document.getElementById('searchInput').value = rawText;
+              executeSearch();
+              showToast(`🔍 Buscando: ${rawText}`, 'success');
+              return;
+            }
+
+            const jmxCode = normalizeJmxCode(rawText);
+            if (!jmxCode) {
+              statusEl.textContent = `⛔ Ignorado (no inicia con JMX): ${rawText}`;
+              showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+              return;
+            }
+
+            if (scannerTarget === 'register') {
+              closeBarcodeScanner();
+              const ta = document.getElementById('trackingNum');
+              const current = ta.value.trim();
+              ta.value = current ? `${current}\n${jmxCode}` : jmxCode;
+              updateTrackingPreview();
+              showToast(`➕ Guía agregada: ${jmxCode}`, 'success');
+            } else if (scannerTarget === 'inventory') {
+              addCodeToInventory(jmxCode, true);
+              if (!packageByTrackingMap.has(jmxCode)) {
+                statusEl.textContent = `🚨 NO REGISTRADO: ${jmxCode}`;
+                closeBarcodeScanner();
+                openQuickRegisterModal(jmxCode);
+              } else {
+                statusEl.textContent = `✅ Agregado al escaneo: ${jmxCode}`;
+              }
             }
           }
         );
-        statusEl.textContent = 'Listo — apunta a cualquier código de barras o QR';
+        statusEl.textContent = 'Listo — apunta a una guía que inicie con JMX';
       } catch (error) {
         statusEl.textContent = 'No se pudo acceder a la cámara. Revisa los permisos del navegador.';
-      }
-    }
-
-    function applyScannedTracking(tracking) {
-      if (scannerTarget === 'search') {
-        const searchInput = document.getElementById('searchInput');
-        searchInput.value = tracking;
-        executeSearch();
-        showToast(`🔍 Buscando: ${tracking}`, 'success');
-      } else if (scannerTarget === 'register') {
-        const ta = document.getElementById('trackingNum');
-        const current = ta.value.trim();
-        ta.value = current ? `${current}\n${tracking}` : tracking;
-        updateTrackingPreview();
-        showToast(`➕ Guía agregada: ${tracking}`, 'success');
-      } else if (scannerTarget === 'inventory') {
-        addCodeToInventory(tracking, true);
       }
     }
 
@@ -1015,12 +1032,18 @@
     }
 
     function openQuickRegisterModal(code) {
-      document.getElementById('quickTracking').value = code;
+      const jmxCode = normalizeJmxCode(code);
+      if (!jmxCode) {
+        showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        return;
+      }
+      document.getElementById('quickTracking').value = jmxCode;
       document.getElementById('quickPerson').value = '';
       document.getElementById('quickPhone').value = '';
       document.getElementById('quickPhone2').value = '';
       document.getElementById('quickPhone3').value = '';
       document.getElementById('quickDesc').value = '';
+      document.getElementById('quickIsIndefinite').checked = false;
       document.getElementById('quickStatus').value = 'Resguardado';
       document.getElementById('quickRegisterModal').style.display = 'flex';
       setTimeout(() => document.getElementById('quickPerson').focus(), 60);
@@ -1032,12 +1055,17 @@
 
     function handleQuickRegisterSubmit(e) {
       e.preventDefault();
-      const tracking = normalizeCode(document.getElementById('quickTracking').value);
+      const tracking = normalizeJmxCode(document.getElementById('quickTracking').value);
+      if (!tracking) {
+        showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        return;
+      }
       const person = document.getElementById('quickPerson').value.trim();
       const phone = document.getElementById('quickPhone').value.trim();
       const altPhone = document.getElementById('quickPhone2').value.trim();
       const phone3 = document.getElementById('quickPhone3').value.trim();
       const description = document.getElementById('quickDesc').value.trim() || '---';
+      const isIndefinite = document.getElementById('quickIsIndefinite').checked;
       const status = document.getElementById('quickStatus').value;
 
       const now = new Date();
@@ -1053,7 +1081,7 @@
         phone3,
         description,
         status,
-        isIndefinite: false,
+        isIndefinite,
         anomalyNote: status === 'Anomalía' ? 'Detectado sin registro en inventario' : '',
         anomalyDate: status === 'Anomalía' ? nowStr : null,
         entryDate: nowStr,
@@ -1189,32 +1217,39 @@
       const rawText = document.getElementById('trackingNum').value;
       if (!rawText) return [];
       return rawText
-        .split(/[\n,]+/)
+        .split(/[\n,;\s]+/)
         .map(t => t.trim())
         .filter(t => t.length > 0);
     }
 
     function updateTrackingPreview() {
-      const trackings = getParsedTrackings();
+      const rawItems = getParsedTrackings();
+      const validJmx = rawItems.map(t => normalizeJmxCode(t)).filter(Boolean);
       const previewDiv = document.getElementById('trackingPreview');
       const submitBtn = document.getElementById('saveSubmitBtn');
 
-      if (trackings.length <= 1) {
+      if (validJmx.length === 0) {
         previewDiv.innerHTML = '';
         submitBtn.textContent = "Guardar Registro";
-      } else {
-        let chipsHtml = `<span style="font-size:0.75rem; color:#475569; display:block; margin-bottom:2px;">Guías a registrar de forma independiente (${trackings.length}):</span>`;
-        trackings.forEach(t => {
-          chipsHtml += `<span class="tracking-chip">📦 ${normalizeCode(t)}</span>`;
-        });
-        previewDiv.innerHTML = chipsHtml;
-        submitBtn.textContent = `Guardar ${trackings.length} Registros Independientes`;
+        return;
       }
+
+      let chipsHtml = `<span style="font-size:0.75rem; color:#475569; display:block; margin-bottom:2px;">Guías JMX válidas (${validJmx.length}):</span>`;
+      validJmx.forEach(t => {
+        chipsHtml += `<span class="tracking-chip">📦 ${t}</span>`;
+      });
+      previewDiv.innerHTML = chipsHtml;
+      submitBtn.textContent = validJmx.length > 1
+        ? `Guardar ${validJmx.length} Registros Independientes`
+        : "Guardar Registro";
     }
 
     function addCodeToInventory(rawVal, silentToast = false) {
-      const code = normalizeCode(rawVal);
-      if (!code) return;
+      const code = normalizeJmxCode(rawVal);
+      if (!code) {
+        if (!silentToast) showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        return;
+      }
 
       const isNewToList = !scannedPhysicalTrackings.has(code);
       if (isNewToList) {
@@ -1306,25 +1341,31 @@
         return;
       }
 
-      const items = rawText.split(/[\n,;\s]+/).map(t => normalizeCode(t)).filter(t => t.length > 0);
+      const items = rawText.split(/[\n,;\s]+/).filter(t => t.trim().length > 0);
       let addedCount = 0;
-      let duplicateCount = 0;
+      let rejectedCount = 0;
       let unregisteredCount = 0;
 
-      items.forEach(code => {
-        if (!packageByTrackingMap.has(code)) unregisteredCount++;
-        if (scannedPhysicalTrackings.has(code)) {
-          duplicateCount++;
+      items.forEach(raw => {
+        const code = normalizeJmxCode(raw);
+        if (!code) {
+          rejectedCount++;
           return;
         }
-        scannedPhysicalTrackings.add(code);
-        addedCount++;
+        if (!packageByTrackingMap.has(code)) unregisteredCount++;
+        if (!scannedPhysicalTrackings.has(code)) {
+          scannedPhysicalTrackings.add(code);
+          addedCount++;
+        }
       });
 
       saveInventoryToLocalStorage();
       renderScannedChips();
       closePasteModal();
-      showToast(`📥 Agregadas: ${addedCount} | Sin registrar: ${unregisteredCount}`, unregisteredCount > 0 ? 'warn' : 'success');
+      showToast(
+        `📥 JMX agregadas: ${addedCount} | Rechazadas: ${rejectedCount} | Sin registrar: ${unregisteredCount}`,
+        (unregisteredCount > 0 || rejectedCount > 0) ? 'warn' : 'success'
+      );
     }
 
     function processInventoryAudit() {
@@ -1346,6 +1387,7 @@
       const unregisteredTrackings = [];
 
       scannedPhysicalTrackings.forEach(scannedTrack => {
+        if (!normalizeJmxCode(scannedTrack)) return;
         if (systemTrackingsSet.has(scannedTrack)) {
           matchedCount++;
         } else if (!packageByTrackingMap.has(scannedTrack)) {
@@ -1431,10 +1473,9 @@
       }
     }
 
-    function handleAutoComplete(type) {
+    function getUniqueClientsList() {
       const uniqueClients = [];
       const seen = new Set();
-
       packages.forEach(p => {
         if (!p.phone && !p.person) return;
         const k = `${(p.phone || '').trim()}|${(p.person || '').trim().toLowerCase()}`;
@@ -1448,10 +1489,21 @@
           });
         }
       });
+      return uniqueClients;
+    }
+
+    function handleAutoComplete(type, mode = 'main') {
+      const uniqueClients = getUniqueClientsList();
+      const isQuick = mode === 'quick';
+
+      const phoneInputId = isQuick ? 'quickPhone' : 'phone';
+      const personInputId = isQuick ? 'quickPerson' : 'personName';
+      const phoneListId = isQuick ? 'quickPhoneSuggestions' : 'phoneSuggestions';
+      const personListId = isQuick ? 'quickPersonSuggestions' : 'nameSuggestions';
 
       if (type === 'phone') {
-        const query = document.getElementById('phone').value.trim().toLowerCase();
-        const list = document.getElementById('phoneSuggestions');
+        const query = document.getElementById(phoneInputId).value.trim().toLowerCase();
+        const list = document.getElementById(phoneListId);
         list.innerHTML = '';
         if (!query) { list.style.display = 'none'; return; }
 
@@ -1462,15 +1514,15 @@
             const item = document.createElement('div');
             item.className = 'autocomplete-item';
             item.innerHTML = `<strong>${m.phone}</strong> - ${m.person}`;
-            item.onclick = () => selectClient(m);
+            item.onclick = () => selectClient(m, mode);
             list.appendChild(item);
           });
         } else {
           list.style.display = 'none';
         }
       } else if (type === 'name') {
-        const query = document.getElementById('personName').value.trim().toLowerCase();
-        const list = document.getElementById('nameSuggestions');
+        const query = document.getElementById(personInputId).value.trim().toLowerCase();
+        const list = document.getElementById(personListId);
         list.innerHTML = '';
         if (!query) { list.style.display = 'none'; return; }
 
@@ -1481,7 +1533,7 @@
             const item = document.createElement('div');
             item.className = 'autocomplete-item';
             item.innerHTML = `<strong>${m.person}</strong> - ${m.phone}`;
-            item.onclick = () => selectClient(m);
+            item.onclick = () => selectClient(m, mode);
             list.appendChild(item);
           });
         } else {
@@ -1490,16 +1542,18 @@
       }
     }
 
-    function selectClient(client) {
-      document.getElementById('phone').value = client.phone;
-      document.getElementById('personName').value = client.person;
-      if (client.altPhone) document.getElementById('altPhone').value = client.altPhone;
-      if (client.phone3) document.getElementById('phone3').value = client.phone3;
+    function selectClient(client, mode = 'main') {
+      const isQuick = mode === 'quick';
 
-      const pSugg = document.getElementById('phoneSuggestions');
-      const nSugg = document.getElementById('nameSuggestions');
-      if (pSugg) pSugg.style.display = 'none';
-      if (nSugg) nSugg.style.display = 'none';
+      document.getElementById(isQuick ? 'quickPhone' : 'phone').value = client.phone;
+      document.getElementById(isQuick ? 'quickPerson' : 'personName').value = client.person;
+      document.getElementById(isQuick ? 'quickPhone2' : 'altPhone').value = client.altPhone || '';
+      document.getElementById(isQuick ? 'quickPhone3' : 'phone3').value = client.phone3 || '';
+
+      ['phoneSuggestions', 'nameSuggestions', 'quickPhoneSuggestions', 'quickPersonSuggestions'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
 
       const hasIndefiniteHistory = packages.some(p =>
         ((client.phone && p.phone === client.phone) ||
@@ -1507,7 +1561,7 @@
         p.isIndefinite === true
       );
 
-      document.getElementById('isIndefinite').checked = hasIndefiniteHistory;
+      document.getElementById(isQuick ? 'quickIsIndefinite' : 'isIndefinite').checked = hasIndefiniteHistory;
     }
 
     function getStorageDaysCount(entryDateStr, isIndefinite) {
@@ -1556,14 +1610,20 @@
       e.preventDefault();
       const entryDate = document.getElementById('entryDate').value;
       const status = document.getElementById('status').value;
-      const trackings = getParsedTrackings();
+      const rawTrackings = getParsedTrackings();
 
-      if (status !== 'Anomalía' && trackings.length === 0) {
-        showToast('Ingresa al menos un número de guía', 'warn');
+      const invalidTrackings = rawTrackings.filter(t => !normalizeJmxCode(t));
+      if (invalidTrackings.length > 0) {
+        showToast(`⛔ Solo se permiten guías que inicien con JMX (inválida: ${invalidTrackings.join(', ')})`, 'error');
         return;
       }
 
-      const cleanTrackings = trackings.map(t => normalizeCode(t));
+      const cleanTrackings = rawTrackings.map(t => normalizeJmxCode(t));
+      if (status !== 'Anomalía' && cleanTrackings.length === 0) {
+        showToast('Ingresa al menos una guía que inicie con JMX', 'warn');
+        return;
+      }
+
       const existingTrackings = [];
       cleanTrackings.forEach(t => {
         if (t && packageByTrackingMap.has(t)) {
@@ -1596,7 +1656,7 @@
       itemsToRegister.forEach((t, idx) => {
         const newPackage = {
           id: Date.now() + idx,
-          tracking: t || 'S/N-' + Date.now().toString().slice(-4),
+          tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4),
           person,
           phone,
           altPhone,
@@ -1638,8 +1698,15 @@
         try {
           const importedPackages = JSON.parse(e.target.result);
           if (Array.isArray(importedPackages)) {
-            importedPackages.forEach(pkg => db.ref('packages').push(pkg));
-            showToast(`✅ Respaldo cargado (${importedPackages.length} registros)`, 'success');
+            let count = 0;
+            importedPackages.forEach(pkg => {
+              const jmx = normalizeJmxCode(pkg.tracking);
+              if (jmx) {
+                db.ref('packages').push({ ...pkg, tracking: jmx });
+                count++;
+              }
+            });
+            showToast(`✅ Respaldo cargado (${count} registros JMX)`, 'success');
           }
         } catch (err) {
           showToast('Error al leer el archivo .json', 'error');
@@ -1683,7 +1750,12 @@
       const existingPkg = packages.find(p => p.firebaseKey === key);
 
       const rawTracking = document.getElementById('editTracking').value.trim();
-      const trackingVal = rawTracking.startsWith('S/N-') ? rawTracking : normalizeCode(rawTracking);
+      const trackingVal = normalizeJmxCode(rawTracking);
+      if (!trackingVal) {
+        showToast('⛔ La guía debe iniciar con JMX', 'error');
+        return;
+      }
+
       const newStatus = document.getElementById('editStatus').value;
       const anomalyNote = document.getElementById('editAnomalyNote').value.trim();
 
