@@ -258,11 +258,12 @@
       font-size: 0.78rem;
     }
     .pkg-tracking-pill {
+      display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #0f172a;
-      background: rgba(255,255,255,0.85);
+      background: #f8fafc;
       border: 1px solid #cbd5e1;
       padding: 2px 8px;
       border-radius: 6px;
@@ -1965,10 +1966,11 @@
         }
 
         const anomalyText = pkg.anomalyNote ? `<br><small style="color:#991b1b;">⚠️ ${pkg.anomalyNote}</small>` : '';
+        const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
 
         body.innerHTML += `
           <tr class="search-row-clickable" onclick="scrollToPackage('${pkg.firebaseKey}')">
-            <td><strong>${pkg.person}</strong><br><small style="color:#64748b">${pkg.tracking}</small>${anomalyText}${photoBtnHtml}</td>
+            <td><strong>${pkg.person}</strong><br><span class="pkg-tracking-pill" style="margin-top:3px;" title="Toca para copiar guía" onclick="copyTrackingNumber('${safeTracking}', event)">${pkg.tracking}</span>${anomalyText}${photoBtnHtml}</td>
             <td>${datesHtml}</td>
             <td style="white-space: nowrap;">
               <span class="badge ${badgeClass}" style="margin-bottom: 4px;">${pkg.status}</span><br>
@@ -2692,12 +2694,13 @@
           : `<span class="badge badge-resguardo">${daysText}</span>`;
         const badgeIndefinite = pkg.isIndefinite ? `<span class="badge-indefinido">♾️ Indefinido</span>` : '';
         const descText = (pkg.description && pkg.description !== '---') ? ` · 📝 ${pkg.description}` : '';
+        const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
 
         card.innerHTML = `
           <div class="pkg-card-top">
             <div class="pkg-card-id-group">
               <span class="pkg-number">#${pkgNum}</span>
-              <span class="pkg-tracking-pill" title="Toca para copiar guía" onclick="copyTrackingNumber('${pkg.tracking}', event)">${pkg.tracking}</span>
+              <span class="pkg-tracking-pill" title="Toca para copiar guía" onclick="copyTrackingNumber('${safeTracking}', event)">${pkg.tracking}</span>
               ${badgeIndefinite}
             </div>
             ${daysDisplay}
