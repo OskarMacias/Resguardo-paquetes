@@ -185,97 +185,6 @@
     .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.78rem; width: auto; color: white; border-radius: 6px; cursor: pointer; display: inline-block; margin-top: 4px; border: none; }
     .btn-restore { background-color: #0284c7; padding: 10px 14px; font-size: 0.9rem; }
 
-    /* Módulo Control y Cuadre de Paquetes */
-    .cuadre-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    @media (min-width: 600px) {
-      .cuadre-grid-2 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    .cuadre-grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    @media (min-width: 640px) {
-      .cuadre-grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-    .cuadre-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px;
-    }
-    .cuadre-box label {
-      font-size: 0.8rem;
-      margin-bottom: 5px;
-      color: #0f172a;
-    }
-    .cuadre-box small {
-      display: block;
-      font-size: 0.72rem;
-      color: #64748b;
-      margin-top: 4px;
-    }
-    .cuadre-subcard {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 11px;
-      margin-bottom: 10px;
-    }
-    .cuadre-subcard-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 8px;
-    }
-    .cuadre-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    @media (min-width: 640px) {
-      .cuadre-summary-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    .cuadre-kpi {
-      border-radius: 9px;
-      padding: 9px;
-      text-align: center;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-    }
-    .cuadre-kpi-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #475569;
-    }
-    .cuadre-kpi-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-top: 2px;
-    }
-    .cuadre-kpi.kpi-total { background: #eff6ff; border-color: #bfdbfe; }
-    .cuadre-kpi.kpi-total .cuadre-kpi-val { color: #1d4ed8; }
-    .cuadre-kpi.kpi-ent { background: #f0fdf4; border-color: #bbf7d0; }
-    .cuadre-kpi.kpi-ent .cuadre-kpi-val { color: #15803d; }
-    .cuadre-kpi.kpi-dev { background: #fef2f2; border-color: #fecaca; }
-    .cuadre-kpi.kpi-dev .cuadre-kpi-val { color: #b91c1c; }
-    .cuadre-kpi.kpi-disp { background: #fefce8; border-color: #fde047; }
-    .cuadre-kpi.kpi-disp .cuadre-kpi-val { color: #a16207; }
-
     .scan-alert-box {
       display: none;
       padding: 10px 12px;
@@ -843,72 +752,9 @@
       </div>
     </div>
 
-    <!-- PARTE DERECHA: Cuadre Diario, Inventario/Auditoría, Paquetes Activos y Reporte -->
+    <!-- PARTE DERECHA: Inventario/Auditoría, Paquetes Activos y Reporte -->
     <div class="col-stack">
-      <!-- 4. Control y Cuadre de Paquetes -->
-      <div class="card" id="cuadreCard" style="border-left: 5px solid #16a34a;">
-        <h2>
-          <span>📊 Control y Cuadre de Paquetes</span>
-          <span style="font-size: 0.76rem; font-weight: 700; color: #15803d; background: #dcfce7; padding: 3px 9px; border-radius: 999px;" id="cuadreSyncBadge">En línea</span>
-        </h2>
-
-        <div class="cuadre-grid-2">
-          <div class="cuadre-box">
-            <label for="cuadreDate">📅 Fecha del Registro</label>
-            <input type="date" id="cuadreDate" onchange="onCuadreDateChange()">
-            <small id="cuadrePrevHint">Rezago del día anterior: 0</small>
-          </div>
-          <div class="cuadre-box">
-            <label for="cuadreLlegaron">🚚 Llegaron Hoy</label>
-            <input type="number" id="cuadreLlegaron" min="0" value="0" oninput="recalcCuadre()">
-            <small>Total bruto = Llegaron hoy + Rezago anterior</small>
-          </div>
-        </div>
-
-        <div class="cuadre-subcard">
-          <div class="cuadre-subcard-title">📦 No Entregados / Salidas Separadas (No cuentan como entregados y se descuentan del total)</div>
-          <div class="cuadre-grid-3">
-            <div class="cuadre-box">
-              <label for="cuadreMalClas">❌ Mal Clasificado</label>
-              <input type="number" id="cuadreMalClas" min="0" value="0" oninput="recalcCuadre()">
-              <small>Se separa y resta del total</small>
-            </div>
-            <div class="cuadre-box">
-              <label for="cuadreRechazado">🚫 Rechazado Cliente</label>
-              <input type="number" id="cuadreRechazado" min="0" value="0" oninput="recalcCuadre()">
-              <small>Se separa y resta del total</small>
-            </div>
-            <div class="cuadre-box">
-              <label for="cuadreAnomalias">⚠️ Anomalías / No Entregados</label>
-              <input type="number" id="cuadreAnomalias" min="0" value="0" oninput="recalcCuadre()">
-              <small>3 visitas / no localizado / no firmado</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="cuadre-summary-grid">
-          <div class="cuadre-kpi kpi-total">
-            <div class="cuadre-kpi-label">Total del Día</div>
-            <div class="cuadre-kpi-val" id="cuadreTotalDia">0</div>
-          </div>
-          <div class="cuadre-kpi kpi-ent">
-            <div class="cuadre-kpi-label">Entregados</div>
-            <div class="cuadre-kpi-val" id="cuadreEntregadosCount">0</div>
-          </div>
-          <div class="cuadre-kpi kpi-dev">
-            <div class="cuadre-kpi-label">Devueltos / No Ent.</div>
-            <div class="cuadre-kpi-val" id="cuadreDevueltosTotal">0</div>
-          </div>
-          <div class="cuadre-kpi kpi-disp">
-            <div class="cuadre-kpi-label">Total Sistema (Restante)</div>
-            <div class="cuadre-kpi-val" id="cuadreRestanteSistema">0</div>
-          </div>
-        </div>
-
-        <button type="button" onclick="saveCuadreToFirebase()" style="background-color: #16a34a;">💾 Guardar Cuadre en la Nube</button>
-      </div>
-
-      <!-- 5. Control de Inventario / Auditoría Física -->
+      <!-- 4. Control de Inventario / Auditoría Física -->
       <div class="card" style="border-left: 5px solid #0284c7;">
         <h2>🔍 Control de Inventario / Auditoría Física</h2>
         <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
@@ -969,7 +815,7 @@
         </div>
       </div>
 
-      <!-- 6. Paquetes Activos en Resguardo (Vista de Tarjetas) -->
+      <!-- 5. Paquetes Activos en Resguardo (Vista de Tarjetas) -->
       <div class="card">
         <h2>
           <span>📋 Paquetes Activos en Resguardo</span>
@@ -981,7 +827,7 @@
         <div id="generalCardsContainer" class="pkg-cards-list"></div>
       </div>
 
-      <!-- 7. Reporte e Histórico (Plegable) -->
+      <!-- 6. Reporte e Histórico (Plegable) -->
       <div class="card">
         <details class="section-collapse">
           <summary>📊 Reporte e Histórico Entregados por Cliente <span>▾</span></summary>
@@ -1217,10 +1063,8 @@
     const db = firebase.database();
 
     const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
-    const CUADRE_CACHE_KEY = 'cuadreDiarioCacheV1';
 
     let packages = [];
-    let cuadreRecords = {};
     let lastPackagesSnapshotHash = '';
     let packageByTrackingMap = new Map();
     let clientMetricsMap = new Map();
@@ -1276,123 +1120,6 @@
       installBanner.classList.remove('show');
     });
 
-    function getTodayIsoDate() {
-      const now = new Date();
-      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      return now.toISOString().slice(0, 10);
-    }
-
-    function getPreviousIsoDate(dateStr) {
-      if (!dateStr) return '';
-      const parts = dateStr.split('-').map(Number);
-      if (parts.length !== 3) return '';
-      const d = new Date(parts[0], parts[1] - 1, parts[2] - 1);
-      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-      return d.toISOString().slice(0, 10);
-    }
-
-    function loadCuadreCache() {
-      try {
-        const raw = localStorage.getItem(CUADRE_CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') cuadreRecords = parsed;
-        }
-      } catch (e) {}
-    }
-
-    function saveCuadreCache() {
-      try {
-        localStorage.setItem(CUADRE_CACHE_KEY, JSON.stringify(cuadreRecords));
-      } catch (e) {}
-    }
-
-    function getNonDeliveredCountForDate(dateStr) {
-      const rec = cuadreRecords[dateStr];
-      if (!rec) return 0;
-      return (Number(rec.malClasificado) || 0)
-        + (Number(rec.rechazadoCliente) || 0)
-        + (Number(rec.anomaliasNoEntregados) || 0);
-    }
-
-    function loadCuadreFormForDate(dateStr) {
-      const prevDate = getPreviousIsoDate(dateStr);
-      const prevNonDelivered = getNonDeliveredCountForDate(prevDate);
-      const rec = cuadreRecords[dateStr] || {};
-
-      document.getElementById('cuadrePrevHint').textContent =
-        `Rezago no entregado de ayer (${prevDate || '—'}): ${prevNonDelivered}`;
-      document.getElementById('cuadreLlegaron').value = Number(rec.llegaronHoy) || 0;
-      document.getElementById('cuadreMalClas').value = Number(rec.malClasificado) || 0;
-      document.getElementById('cuadreRechazado').value = Number(rec.rechazadoCliente) || 0;
-      document.getElementById('cuadreAnomalias').value = Number(rec.anomaliasNoEntregados) || 0;
-      recalcCuadre();
-    }
-
-    function onCuadreDateChange() {
-      const dateStr = document.getElementById('cuadreDate').value || getTodayIsoDate();
-      loadCuadreFormForDate(dateStr);
-    }
-
-    function recalcCuadre() {
-      const dateStr = document.getElementById('cuadreDate').value || getTodayIsoDate();
-      const prevDate = getPreviousIsoDate(dateStr);
-      const rezagoAyer = getNonDeliveredCountForDate(prevDate);
-
-      const llegaronHoy = Math.max(0, parseInt(document.getElementById('cuadreLlegaron').value, 10) || 0);
-      const malClas = Math.max(0, parseInt(document.getElementById('cuadreMalClas').value, 10) || 0);
-      const rechazado = Math.max(0, parseInt(document.getElementById('cuadreRechazado').value, 10) || 0);
-      const anomalias = Math.max(0, parseInt(document.getElementById('cuadreAnomalias').value, 10) || 0);
-
-      const totalDia = llegaronHoy + rezagoAyer;
-      const devueltosNoEnt = malClas + rechazado + anomalias;
-      const entregadosCount = packages.filter(p => p.status === 'Entregado').length;
-      const restanteSistema = Math.max(0, totalDia - devueltosNoEnt);
-
-      document.getElementById('cuadrePrevHint').textContent =
-        `Rezago no entregado de ayer (${prevDate || '—'}): ${rezagoAyer}`;
-      document.getElementById('cuadreTotalDia').textContent = totalDia;
-      document.getElementById('cuadreEntregadosCount').textContent = entregadosCount;
-      document.getElementById('cuadreDevueltosTotal').textContent = devueltosNoEnt;
-      document.getElementById('cuadreRestanteSistema').textContent = restanteSistema;
-    }
-
-    function saveCuadreToFirebase() {
-      const dateStr = document.getElementById('cuadreDate').value || getTodayIsoDate();
-      const payload = {
-        fecha: dateStr,
-        llegaronHoy: Math.max(0, parseInt(document.getElementById('cuadreLlegaron').value, 10) || 0),
-        malClasificado: Math.max(0, parseInt(document.getElementById('cuadreMalClas').value, 10) || 0),
-        rechazadoCliente: Math.max(0, parseInt(document.getElementById('cuadreRechazado').value, 10) || 0),
-        anomaliasNoEntregados: Math.max(0, parseInt(document.getElementById('cuadreAnomalias').value, 10) || 0),
-        updatedAt: Date.now()
-      };
-
-      cuadreRecords[dateStr] = payload;
-      saveCuadreCache();
-      recalcCuadre();
-
-      db.ref('cuadreDiario/' + dateStr).set(payload, (err) => {
-        if (err) {
-          showToast('Guardado local; error al sincronizar cuadre', 'warn');
-        } else {
-          showToast(`✅ Cuadre del ${dateStr} guardado en la nube`, 'success');
-        }
-      });
-    }
-
-    function listenToCuadreFirebase() {
-      db.ref('cuadreDiario').on('value', (snapshot) => {
-        const val = snapshot.val();
-        if (val && typeof val === 'object') {
-          cuadreRecords = val;
-          saveCuadreCache();
-          const currentDate = document.getElementById('cuadreDate').value || getTodayIsoDate();
-          loadCuadreFormForDate(currentDate);
-        }
-      });
-    }
-
     function loadCachedPackagesInstantly() {
       try {
         const rawCache = localStorage.getItem(PACKAGES_CACHE_KEY);
@@ -1403,7 +1130,6 @@
           rebuildIndexes();
           renderGeneralCards();
           renderScannedChips();
-          recalcCuadre();
         }
       } catch (e) {}
     }
@@ -1418,13 +1144,8 @@
     document.addEventListener('DOMContentLoaded', () => {
       setCurrentDate();
       setDefaultReportDates();
-      const todayIso = getTodayIsoDate();
-      document.getElementById('cuadreDate').value = todayIso;
-      loadCuadreCache();
-      loadCuadreFormForDate(todayIso);
       loadCachedPackagesInstantly();
       listenToFirebase();
-      listenToCuadreFirebase();
 
       const savedInventory = localStorage.getItem('scannedPhysicalTrackings');
       if (savedInventory) {
@@ -2057,7 +1778,6 @@
         renderScannedChips();
         executeSearch();
         generateClientReport();
-        recalcCuadre();
         if (document.getElementById('auditResults').style.display === 'block') {
           processInventoryAudit();
         }
