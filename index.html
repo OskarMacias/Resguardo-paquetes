@@ -24,7 +24,7 @@
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card-bg: #ffffff;
       --text: #1e293b;
       --border: #e2e8f0;
@@ -37,64 +37,115 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 15px;
-      max-width: 1350px;
+      padding: 12px;
+      max-width: 780px;
       margin: 0 auto;
-      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 70px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 76px);
     }
 
-    .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    h1 { color: #0f172a; font-size: 1.5rem; }
-    .status-cloud { font-size: 0.82rem; text-align: center; margin-bottom: 16px; color: #16a34a; font-weight: bold; }
+    .app-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; justify-content: center; flex-wrap: wrap; }
+    .app-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1 { color: #0f172a; font-size: 1.32rem; }
+    .status-cloud { font-size: 0.78rem; text-align: center; margin-bottom: 14px; color: #16a34a; font-weight: 700; }
 
-    .grid-container { display: grid; grid-template-columns: 1.05fr 2fr; gap: 18px; }
-    @media (max-width: 950px) { .grid-container { grid-template-columns: 1fr; } }
+    /* Una sola columna vertical */
+    .single-column { display: flex; flex-direction: column; gap: 14px; }
 
-    .card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 3px 6px -1px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 16px; }
-    .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: #334155; border-bottom: 2px solid var(--bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     details.section-collapse > summary {
       list-style: none;
       cursor: pointer;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      color: #334155;
+      color: #0f172a;
       display: flex;
       justify-content: space-between;
       align-items: center;
       user-select: none;
     }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
-    details.section-collapse[open] > summary { margin-bottom: 12px; border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+    details.section-collapse[open] > summary {
+      margin-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
 
     .form-group { margin-bottom: 11px; position: relative; }
-    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.84rem; }
-    input, select, textarea { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 16px; outline: none; background: #fff; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      background: #fff;
+      color: #0f172a;
+    }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 52px; }
+    textarea { resize: vertical; min-height: 54px; }
 
-    button { background-color: var(--primary); color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; font-size: 0.94rem; }
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      font-size: 0.94rem;
+    }
     button:hover { background-color: var(--primary-hover); }
 
-    .btn-scan { background-color: #0f766e; padding: 8px 12px; font-size: 0.82rem; width: auto; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+    .btn-scan {
+      background-color: #0f766e;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      width: auto;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
     .btn-scan:hover { background-color: #115e59; }
 
     .photo-picker-row { display: flex; gap: 8px; margin-top: 6px; }
-    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.85rem; flex: 1; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.85rem; flex: 1; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-camera-pick:hover { background-color: #0369a1; }
-    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.85rem; flex: 1; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.85rem; flex: 1; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-gallery-pick:hover { background-color: #6d28d9; }
     .photo-selected-status { font-size: 0.78rem; color: #15803d; font-weight: 600; margin-top: 6px; display: none; }
 
-    .btn-action { padding: 6px 10px; font-size: 0.8rem; width: auto; background-color: var(--success); }
+    .btn-action { padding: 8px 12px; font-size: 0.84rem; width: auto; background-color: var(--success); border-radius: 7px; }
     .btn-action:hover { background-color: #15803d; }
-    .btn-edit { background-color: #0284c7; padding: 6px 10px; font-size: 0.8rem; width: auto; margin-right: 4px; }
+    .btn-edit { background-color: #0284c7; padding: 8px 12px; font-size: 0.84rem; width: auto; border-radius: 7px; }
     .btn-edit:hover { background-color: #0369a1; }
-    .btn-delete { background-color: var(--danger); padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; cursor: pointer; border: none; margin-left: 4px; }
+    .btn-delete { background-color: var(--danger); padding: 7px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 7px; cursor: pointer; border: none; }
     .btn-delete:hover { background-color: #b91c1c; }
-    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; display: inline-block; cursor: pointer; text-decoration: none; margin-top: 2px; border: none; }
-    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 4px; cursor: pointer; display: inline-block; margin-top: 2px; border: none; }
+    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.78rem; width: auto; color: white; border-radius: 6px; display: inline-block; cursor: pointer; text-decoration: none; margin-top: 4px; border: none; }
+    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.78rem; width: auto; color: white; border-radius: 6px; cursor: pointer; display: inline-block; margin-top: 4px; border: none; }
     .btn-restore { background-color: #0284c7; padding: 10px 14px; font-size: 0.9rem; }
 
     /* Alerta SOLO cuando el paquete NO está registrado */
@@ -119,76 +170,128 @@
       width: auto;
       padding: 7px 12px;
       font-size: 0.8rem;
-      border-radius: 6px;
+      border-radius: 7px;
       white-space: nowrap;
     }
     .btn-quick-register:hover { background-color: #b91c1c; }
 
     .stats-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .stat-box { padding: 8px; border-radius: 8px; text-align: center; font-size: 0.75rem; font-weight: 600; }
+    .stat-box { padding: 8px; border-radius: 8px; text-align: center; font-size: 0.76rem; font-weight: 600; }
     .stat-box.danger { background: #fee2e2; color: #991b1b; }
     .stat-box.warning { background: #fef3c7; color: #78350f; }
     .stat-box.success { background: #dcfce7; color: #14532d; }
-    .stat-number { font-size: 1.2rem; font-weight: bold; }
+    .stat-number { font-size: 1.15rem; font-weight: 700; }
 
-    .risk-banner { padding: 8px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; margin-bottom: 12px; text-align: center; }
+    .risk-banner { padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; text-align: center; }
     .risk-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
+    /* Tarjetas visuales para paquetes en resguardo */
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 10px; }
+    .pkg-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 6px solid #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .pkg-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #bbf7d0; }
+    .pkg-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fef08a; }
+    .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fed7aa; }
+    .pkg-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fecaca; }
+
+    .pkg-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pkg-number {
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+    .pkg-tracking-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #0f172a;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .pkg-client-name { font-size: 0.98rem; font-weight: 700; color: #0f172a; }
+    .pkg-meta-line { font-size: 0.8rem; color: #475569; line-height: 1.35; }
+    .pkg-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.25);
+    }
+    .pkg-card-actions { display: flex; gap: 8px; align-items: center; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
     th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
     th { background-color: #f8fafc; color: #64748b; white-space: nowrap; }
 
-    tr.status-green { background-color: #dcfce7 !important; border-left: 6px solid #16a34a !important; }
-    tr.status-yellow { background-color: #fef08a !important; border-left: 6px solid #ca8a04 !important; }
-    tr.status-orange { background-color: #ffedd5 !important; border-left: 6px solid #ea580c !important; }
-    tr.status-red { background-color: #fee2e2 !important; border-left: 6px solid #dc2626 !important; }
-
-    .day-badge { padding: 4px 8px; border-radius: 6px; font-weight: bold; font-size: 0.82rem; display: inline-block; text-align: center; white-space: nowrap; }
+    .day-badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; display: inline-block; white-space: nowrap; }
     .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
 
-    .badge { padding: 3px 7px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; display: inline-block; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; display: inline-block; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
     .badge-anomalia { background: #fee2e2; color: #991b1b; }
-    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-left: 4px; }
+    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 
-    .client-stats { font-size: 0.74rem; font-weight: 600; color: #475569; display: block; margin-top: 2px; }
-    .empty-message { text-align: center; color: #94a3b8; padding: 15px; }
-    .section-subtitle { font-size: 0.92rem; font-weight: bold; margin-top: 12px; margin-bottom: 6px; color: #475569; border-left: 3px solid var(--primary); padding-left: 8px; }
+    .client-stats { font-size: 0.76rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; }
+    .empty-message { text-align: center; color: #94a3b8; padding: 16px; font-size: 0.88rem; }
+    .section-subtitle { font-size: 0.9rem; font-weight: 700; margin-top: 10px; margin-bottom: 6px; color: #334155; border-left: 3px solid var(--primary); padding-left: 8px; }
 
-    .pkg-number { display: inline-block; background: #e2e8f0; color: #334155; font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
-
-    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; margin: 2px; }
+    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; margin: 2px; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .inventory-chip .remove-chip { cursor: pointer; margin-left: 5px; color: #dc2626; font-weight: bold; }
+    .inventory-chip .remove-chip { cursor: pointer; margin-left: 5px; color: #dc2626; font-weight: 700; }
 
-    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; margin: 2px; border: 1px solid #bfdbfe; }
+    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; }
 
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 6px 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-height: 150px; overflow-y: auto; z-index: 2000; display: none; }
-    .autocomplete-item { padding: 10px 12px; cursor: pointer; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; }
-    .autocomplete-item:hover { background-color: #f8fafc; color: var(--primary); font-weight: bold; }
+    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 8px 8px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 160px; overflow-y: auto; z-index: 2000; display: none; }
+    .autocomplete-item { padding: 10px 12px; cursor: pointer; font-size: 0.88rem; border-bottom: 1px solid #f1f5f9; }
+    .autocomplete-item:hover { background-color: #f8fafc; color: var(--primary); font-weight: 700; }
 
-    .checkbox-container { display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px; font-size: 0.85rem; font-weight: bold; color: #1e3a8a; }
+    .checkbox-container { display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #1e3a8a; }
     .checkbox-container input { width: auto; cursor: pointer; }
 
-    .highlight-row { animation: highlightAnim 2.5s ease-out; }
+    .highlight-card { animation: highlightAnim 2.2s ease-out; }
     @keyframes highlightAnim {
-      0% { background-color: #fef08a; }
-      50% { background-color: #fef08a; }
-      100% { background-color: transparent; }
+      0% { box-shadow: 0 0 0 4px #facc15; }
+      60% { box-shadow: 0 0 0 4px #facc15; }
+      100% { box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     }
 
     .search-row-clickable { cursor: pointer; }
     .search-row-clickable:hover { background-color: #f1f5f9; }
 
     .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 15px; }
-    .modal-content { background-color: white; padding: 20px; border-radius: 10px; width: 100%; max-width: 500px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; outline: none; }
-    .modal-header { font-size: 1.15rem; font-weight: bold; margin-bottom: 14px; color: #1e293b; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .modal-content { background-color: white; padding: 20px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; outline: none; }
+    .modal-header { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
     .btn-cancel { background-color: #64748b; }
 
@@ -205,15 +308,13 @@
       pointer-events: none;
     }
 
-    .report-filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    @media (max-width: 600px) { .report-filters { grid-template-columns: 1fr; } }
+    .report-filters { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
 
     .preview-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
 
     .lightbox-modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
     .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
 
-    /* Toast rápido no bloqueante */
     #toastBanner {
       position: fixed;
       top: 14px;
@@ -223,7 +324,7 @@
       color: #ffffff;
       padding: 10px 16px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       z-index: 4000;
       box-shadow: 0 6px 16px rgba(0,0,0,0.25);
@@ -237,7 +338,6 @@
     #toastBanner.toast-warn { background: #b45309; }
     #toastBanner.toast-error { background: #b91c1c; }
 
-    /* BANNER INSTALAR PWA */
     #installBanner {
       display: none;
       position: fixed;
@@ -259,23 +359,6 @@
     #installBanner p { margin: 0; font-size: 0.9rem; flex: 1 1 180px; }
     #installBanner button { width: auto; padding: 8px 16px; font-size: 0.85rem; background: #16a34a; }
     #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 6px 10px; font-size: 1.1rem; width: auto; line-height: 1; }
-
-    @media (max-width: 700px) {
-      body { padding: 10px; padding-bottom: 76px; }
-      h1 { font-size: 1.28rem; }
-      .card { padding: 14px; margin-bottom: 14px; }
-      .stat-box { padding: 6px; font-size: 0.7rem; }
-      .stat-number { font-size: 1rem; }
-
-      .card > div[style*="overflow-x"] { -webkit-overflow-scrolling: touch; }
-      table { font-size: 0.78rem; min-width: 620px; }
-      th, td { padding: 6px 7px; }
-      td button, td .btn-photo, td .btn-upload-photo { display: inline-block; margin: 2px 0; }
-
-      .modal-actions { flex-direction: column; }
-      .modal-actions button { width: 100%; }
-      input, select, textarea { padding: 11px; }
-    }
   </style>
 </head>
 <body>
@@ -288,204 +371,195 @@
   </div>
   <div class="status-cloud">☁️ Sincronización en Tiempo Real Activa</div>
 
-  <div class="grid-container">
-    <div>
-      <!-- Buscador General -->
-      <div class="card">
-        <h2>🔍 Buscador General</h2>
-        <div class="form-group" style="display: flex; gap: 8px; align-items: center;">
-          <input type="text" id="searchInput" style="flex: 1;" placeholder="Escribe nombre, teléfono o # guía..." oninput="searchPackages()">
-          <button type="button" class="btn-scan" onclick="openBarcodeScanner('search')">📷 Escanear</button>
-        </div>
-
-        <div id="searchResults" style="display: none;">
-          <div class="stats-container">
-            <div class="stat-box danger"><div>🚨 Anomalías</div><div class="stat-number" id="statAnomalies">0</div></div>
-            <div class="stat-box warning"><div>📦 Resguardos</div><div class="stat-number" id="statPending">0</div></div>
-            <div class="stat-box success"><div>✅ Entregados</div><div class="stat-number" id="statSigned">0</div></div>
-          </div>
-
-          <div id="riskBanner" class="risk-banner" style="display: none;"></div>
-
-          <div class="section-subtitle">📦 Registros Encontrados:</div>
-          <div style="overflow-x: auto; max-height: 450px; overflow-y: auto;">
-            <table>
-              <thead><tr><th>Cliente / Guía</th><th>Fechas</th><th>Estado / Acciones</th></tr></thead>
-              <tbody id="searchResultsBody"></tbody>
-            </table>
-          </div>
-        </div>
+  <div class="single-column">
+    <!-- 1. Buscador General -->
+    <div class="card">
+      <h2>🔍 Buscador General</h2>
+      <div class="form-group" style="display: flex; gap: 8px; align-items: center; margin-bottom: 0;">
+        <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
+        <button type="button" class="btn-scan" onclick="openBarcodeScanner('search')">📷 Escanear</button>
       </div>
 
-      <!-- Formulario Unificado -->
-      <div class="card">
-        <h2>Registrar Paquete(s) / Anomalía</h2>
-        <form id="packageForm" autocomplete="off">
-          <div class="form-group">
-            <label>Estado del Registro</label>
-            <select id="status" onchange="toggleAnomalyMode()">
-              <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
-              <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
-              <option value="Entregado">Entregado / Firmado</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Teléfono 1 (Principal)</label>
-            <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
-            <div id="phoneSuggestions" class="autocomplete-list"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Nombre de la persona</label>
-            <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
-            <div id="nameSuggestions" class="autocomplete-list"></div>
-          </div>
-
-          <div class="form-group" id="trackingGroup">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
-              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo guías que inician con JMX)</small></label>
-              <button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button>
-            </div>
-            <textarea id="trackingNum" placeholder="Ej: JMX101853945903..." oninput="updateTrackingPreview()"></textarea>
-            <div id="trackingPreview" style="margin-top: 4px;"></div>
-          </div>
-
-          <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
-          <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
-          <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
-
-          <div class="form-group" id="indefiniteResguardoGroup">
-            <label class="checkbox-container">
-              <input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
-            </label>
-          </div>
-
-          <div class="form-group" id="anomalyGroup" style="display: none;">
-            <label>Motivo de Anomalía</label>
-            <select id="anomalyReasonSelect" onchange="checkCustomReason()" style="margin-bottom: 5px;">
-              <option value="No pasó a recoger el primer día">No pasó a recoger el primer día</option>
-              <option value="Prometió pasar mañana">Prometió pasar mañana</option>
-              <option value="Fuera de la ciudad">Fuera de la ciudad</option>
-              <option value="No contesta llamadas / WhatsApp">No contesta llamadas / WhatsApp</option>
-              <option value="OTRO">Otro motivo (Escribir abajo)</option>
-            </select>
-            <input type="text" id="anomalyNote" placeholder="Escribe el motivo..." style="display: none;">
-          </div>
-
-          <div class="form-group"><label>Foto de Evidencia (Galería o Cámara)</label><input type="file" id="evidencePhoto" accept="image/*"></div>
-          <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
-          <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
-        </form>
-      </div>
-
-      <!-- Cargar Respaldo (Plegable) -->
-      <div class="card">
-        <details class="section-collapse">
-          <summary>📤 Cargar Respaldo Guardado <span>▾</span></summary>
-          <button type="button" class="btn-restore" onclick="document.getElementById('fileInput').click()">Subir archivo .json a la Nube</button>
-          <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importDataToFirebase(event)">
-        </details>
-      </div>
-    </div>
-
-    <div>
-      <!-- Control de Inventario -->
-      <div class="card" style="border-left: 4px solid #0284c7;">
-        <h2>🔍 Control de Inventario / Auditoría Física</h2>
-        <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
-          Solo se toman guías que inicien con <strong>JMX</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
-        </p>
-
-        <div class="form-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="text" id="inventoryScanInput" style="flex: 1 1 200px;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
-          <button type="button" class="btn-scan" onclick="openBarcodeScanner('inventory')">📷 Escanear</button>
-          <button type="button" onclick="addPhysicalItem()" style="width: 110px; background-color: #0284c7;">➕ Agregar</button>
+      <div id="searchResults" style="display: none; margin-top: 12px;">
+        <div class="stats-container">
+          <div class="stat-box danger"><div>🚨 Anomalías</div><div class="stat-number" id="statAnomalies">0</div></div>
+          <div class="stat-box warning"><div>📦 Resguardos</div><div class="stat-number" id="statPending">0</div></div>
+          <div class="stat-box success"><div>✅ Entregados</div><div class="stat-number" id="statSigned">0</div></div>
         </div>
 
-        <!-- Alerta SOLO si la guía NO está registrada -->
-        <div id="unregisteredScanAlert" class="scan-alert-box"></div>
+        <div id="riskBanner" class="risk-banner" style="display: none;"></div>
 
-        <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
-          <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.8rem; padding: 6px 10px; width: auto;">📋 Copiar Guías Escaneadas</button>
-          <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.8rem; padding: 6px 10px; width: auto;">📥 Pegar Bloque de Guías</button>
-        </div>
-
-        <div id="scannedChipsContainer" style="margin-bottom: 10px; min-height: 35px; border: 1px dashed var(--border); padding: 6px; border-radius: 6px;">
-          <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
-        </div>
-
-        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
-          <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary);">📋 Comparar con Sistema</button>
-          <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: 130px;">Limpiar</button>
-        </div>
-
-        <div id="auditResults" style="display: none;">
-          <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 6px; margin-bottom: 10px;">
-            <strong style="color: #166534; font-size: 0.9rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
-          </div>
-
-          <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 15px;">
-            <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">
-              ❓ Escaneados en Físico pero NO Registrados en Sistema:
-            </div>
-            <div style="overflow-x: auto; max-height: 180px; overflow-y: auto;">
-              <table>
-                <thead><tr><th>Guía Escaneada</th><th>Estado</th><th>Acción Rápida</th></tr></thead>
-                <tbody id="unregisteredAuditTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="missingAuditContainer" style="display: none; margin-bottom: 10px;">
-            <div class="section-subtitle" style="border-left-color: #dc2626; color: #991b1b; display: flex; justify-content: space-between; align-items: center;">
-              <span>⚠️ Paquetes Faltantes en Físico (Entregados sin marcar salida):</span>
-              <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">0</span>
-            </div>
-            <div style="overflow-x: auto; max-height: 200px; overflow-y: auto;">
-              <table>
-                <thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción Rápida</th></tr></thead>
-                <tbody id="missingAuditTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabla Principal -->
-      <div class="card">
-        <h2>
-          <span>📋 Paquetes Activos en Resguardo</span>
-          <span style="background: #2563eb; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.9rem;" id="activeResguardoCount">Total: 0</span>
-        </h2>
-        <div style="overflow-x: auto;">
+        <div class="section-subtitle">📦 Registros Encontrados:</div>
+        <div style="overflow-x: auto; max-height: 420px; overflow-y: auto;">
           <table>
-            <thead><tr><th>#</th><th>Cliente / Teléfonos</th><th>Guía</th><th>Descripción</th><th>Estado</th><th>Fecha Ingreso</th><th>Días en Resguardo</th><th>Acciones</th></tr></thead>
-            <tbody id="generalTableBody"></tbody>
+            <thead><tr><th>Cliente / Guía</th><th>Fechas</th><th>Estado / Acciones</th></tr></thead>
+            <tbody id="searchResultsBody"></tbody>
           </table>
         </div>
       </div>
+    </div>
 
-      <!-- Reporte e Histórico (Plegable) -->
-      <div class="card">
-        <details class="section-collapse">
-          <summary>📊 Reporte e Historial Entregados por Cliente <span>▾</span></summary>
-          <div class="report-filters">
-            <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
-            <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
-            <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
+    <!-- 2. Control de Inventario / Auditoría Física -->
+    <div class="card" style="border-left: 5px solid #0284c7;">
+      <h2>🔍 Control de Inventario / Auditoría Física</h2>
+      <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
+        Solo se toman guías que inicien con <strong>JMX</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
+      </p>
+
+      <div class="form-group" style="display: flex; gap: 8px; align-items: center;">
+        <input type="text" id="inventoryScanInput" style="flex: 1; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
+        <button type="button" class="btn-scan" onclick="openBarcodeScanner('inventory')">📷 Escanear</button>
+        <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.84rem; white-space: nowrap;">➕ Agregar</button>
+      </div>
+
+      <!-- Alerta SOLO si la guía NO está registrada -->
+      <div id="unregisteredScanAlert" class="scan-alert-box"></div>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+        <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1;">📋 Copiar Guías</button>
+        <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1;">📥 Pegar Bloque</button>
+      </div>
+
+      <div id="scannedChipsContainer" style="margin-bottom: 10px; min-height: 36px; border: 1px dashed #cbd5e1; padding: 7px; border-radius: 8px; background: #f8fafc;">
+        <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary); flex: 1;">📋 Comparar con Sistema</button>
+        <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 10px 14px;">Limpiar</button>
+      </div>
+
+      <div id="auditResults" style="display: none; margin-top: 12px;">
+        <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+          <strong style="color: #166534; font-size: 0.9rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
+        </div>
+
+        <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 12px;">
+          <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">
+            ❓ Escaneados en Físico pero NO Registrados en Sistema:
           </div>
-          <div id="reportSummary" style="font-weight: bold; margin-bottom: 10px; color: #1e3a8a;"></div>
-          <div style="overflow-x: auto;">
+          <div style="overflow-x: auto; max-height: 180px; overflow-y: auto;">
             <table>
-              <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Ingreso</th><th>Fecha Entrega / Firma</th><th>Evidencia</th></tr></thead>
-              <tbody id="reportTableBody">
-                <tr><td colspan="5" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>
-              </tbody>
+              <thead><tr><th>Guía Escaneada</th><th>Estado</th><th>Acción Rápida</th></tr></thead>
+              <tbody id="unregisteredAuditTableBody"></tbody>
             </table>
           </div>
-        </details>
+        </div>
+
+        <div id="missingAuditContainer" style="display: none;">
+          <div class="section-subtitle" style="border-left-color: #dc2626; color: #991b1b; display: flex; justify-content: space-between; align-items: center;">
+            <span>⚠️ Paquetes Faltantes en Físico:</span>
+            <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">0</span>
+          </div>
+          <div style="overflow-x: auto; max-height: 200px; overflow-y: auto;">
+            <table>
+              <thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead>
+              <tbody id="missingAuditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <!-- 3. Paquetes Activos en Resguardo (Vista de Tarjetas) -->
+    <div class="card">
+      <h2>
+        <span>📋 Paquetes Activos en Resguardo</span>
+        <span style="background: #2563eb; color: white; padding: 3px 10px; border-radius: 999px; font-size: 0.85rem;" id="activeResguardoCount">Total: 0</span>
+      </h2>
+      <div id="generalCardsContainer" class="pkg-cards-list"></div>
+    </div>
+
+    <!-- 4. Registrar Paquete(s) / Anomalía -->
+    <div class="card">
+      <h2>➕ Registrar Paquete(s) / Anomalía</h2>
+      <form id="packageForm" autocomplete="off">
+        <div class="form-group">
+          <label>Estado del Registro</label>
+          <select id="status" onchange="toggleAnomalyMode()">
+            <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
+            <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
+            <option value="Entregado">Entregado / Firmado</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono 1 (Principal)</label>
+          <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
+          <div id="phoneSuggestions" class="autocomplete-list"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Nombre de la persona</label>
+          <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
+          <div id="nameSuggestions" class="autocomplete-list"></div>
+        </div>
+
+        <div class="form-group" id="trackingGroup">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
+            <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX)</small></label>
+            <button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button>
+          </div>
+          <textarea id="trackingNum" placeholder="Ej: JMX101853945903..." oninput="updateTrackingPreview()"></textarea>
+          <div id="trackingPreview" style="margin-top: 4px;"></div>
+        </div>
+
+        <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
+        <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
+        <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
+
+        <div class="form-group" id="indefiniteResguardoGroup">
+          <label class="checkbox-container">
+            <input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
+          </label>
+        </div>
+
+        <div class="form-group" id="anomalyGroup" style="display: none;">
+          <label>Motivo de Anomalía</label>
+          <select id="anomalyReasonSelect" onchange="checkCustomReason()" style="margin-bottom: 5px;">
+            <option value="No pasó a recoger el primer día">No pasó a recoger el primer día</option>
+            <option value="Prometió pasar mañana">Prometió pasar mañana</option>
+            <option value="Fuera de la ciudad">Fuera de la ciudad</option>
+            <option value="No contesta llamadas / WhatsApp">No contesta llamadas / WhatsApp</option>
+            <option value="OTRO">Otro motivo (Escribir abajo)</option>
+          </select>
+          <input type="text" id="anomalyNote" placeholder="Escribe el motivo..." style="display: none;">
+        </div>
+
+        <div class="form-group"><label>Foto de Evidencia (Galería o Cámara)</label><input type="file" id="evidencePhoto" accept="image/*"></div>
+        <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
+        <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
+      </form>
+    </div>
+
+    <!-- 5. Reporte e Histórico (Plegable) -->
+    <div class="card">
+      <details class="section-collapse">
+        <summary>📊 Reporte e Historial Entregados por Cliente <span>▾</span></summary>
+        <div class="report-filters">
+          <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
+          <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
+          <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
+        </div>
+        <div id="reportSummary" style="font-weight: 700; margin-bottom: 10px; color: #1e3a8a; font-size: 0.85rem;"></div>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Entrega</th><th>Evidencia</th></tr></thead>
+            <tbody id="reportTableBody">
+              <tr><td colspan="4" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <!-- 6. Cargar Respaldo (Plegable) -->
+    <div class="card">
+      <details class="section-collapse">
+        <summary>📤 Cargar Respaldo Guardado <span>▾</span></summary>
+        <button type="button" class="btn-restore" onclick="document.getElementById('fileInput').click()">Subir archivo .json a la Nube</button>
+        <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importDataToFirebase(event)">
+      </details>
     </div>
   </div>
 
@@ -726,7 +800,6 @@
       if (savedInventory) {
         try {
           const arr = JSON.parse(savedInventory);
-          // Filtra solo guías que inicien con JMX
           arr.forEach(t => {
             const norm = normalizeJmxCode(t);
             if (norm) scannedPhysicalTrackings.add(norm);
@@ -772,7 +845,6 @@
       }, 2200);
     }
 
-    // Devuelve el código JMX si inicia con JMX; de lo contrario devuelve null
     function normalizeJmxCode(rawCode) {
       const clean = String(rawCode || '').trim().toUpperCase();
       const match = clean.match(/JMX[A-Z0-9]+/);
@@ -1006,7 +1078,7 @@
     function scheduleRenders() {
       clearTimeout(renderTimeout);
       renderTimeout = setTimeout(() => {
-        renderGeneralTable();
+        renderGeneralCards();
         renderScannedChips();
         executeSearch();
         generateClientReport();
@@ -1879,24 +1951,24 @@
 
     function formatPhoneDisplay(pkg) {
       const m = getMetricsForPkg(pkg);
-      let html = `<small style="color:#475569">📱 Tel 1: ${m.mainPhone}</small>`;
+      let html = `📱 Tel 1: ${m.mainPhone}`;
       if (m.secondaryPhones.length > 0) {
-        html += `<br><small style="color:#2563eb; font-weight:600;">📞 Tel extra: ${m.secondaryPhones.join(', ')}</small>`;
+        html += ` · 📞 Extra: ${m.secondaryPhones.join(', ')}`;
       }
-      html += `<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) | ✅ ${m.deliveredCount} ent. | 🚨 ${m.anomalyCount} anom.</span>`;
+      html += `<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) · ✅ ${m.deliveredCount} ent. · 🚨 ${m.anomalyCount} anom.</span>`;
       return html;
     }
 
-    function renderGeneralTable() {
-      const tbody = document.getElementById('generalTableBody');
-      tbody.innerHTML = '';
+    function renderGeneralCards() {
+      const container = document.getElementById('generalCardsContainer');
+      container.innerHTML = '';
 
       const activePackages = packages.filter(p => p.status === 'Resguardado');
       const totalCount = activePackages.length;
       document.getElementById('activeResguardoCount').textContent = `Total: ${totalCount}`;
 
       if (totalCount === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="empty-message">No hay paquetes activos en resguardo.</td></tr>`;
+        container.innerHTML = `<div class="empty-message">No hay paquetes activos en resguardo.</div>`;
         return;
       }
 
@@ -1904,50 +1976,57 @@
 
       activePackages.forEach((pkg, index) => {
         const pkgNum = totalCount - index;
-        const tr = document.createElement('tr');
-        tr.id = `pkg-row-${pkg.firebaseKey}`;
+        const card = document.createElement('div');
+        card.id = `pkg-card-${pkg.firebaseKey}`;
+        card.className = 'pkg-card';
 
         const diffDays = getStorageDaysCount(pkg.entryDate, pkg.isIndefinite);
-        let rowClass = '';
         let colorKey = '';
 
         if (!pkg.isIndefinite) {
-          if (diffDays >= 10) { rowClass = 'status-red'; colorKey = 'red'; }
-          else if (diffDays >= 7) { rowClass = 'status-orange'; colorKey = 'orange'; }
-          else if (diffDays >= 2) { rowClass = 'status-yellow'; colorKey = 'yellow'; }
-          else if (diffDays === 1) { rowClass = 'status-green'; colorKey = 'green'; }
+          if (diffDays >= 10) { card.classList.add('status-red'); colorKey = 'red'; }
+          else if (diffDays >= 7) { card.classList.add('status-orange'); colorKey = 'orange'; }
+          else if (diffDays >= 2) { card.classList.add('status-yellow'); colorKey = 'yellow'; }
+          else if (diffDays === 1) { card.classList.add('status-green'); colorKey = 'green'; }
         }
 
-        if (rowClass) tr.classList.add(rowClass);
-
         const daysText = calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite);
-        const daysDisplay = colorKey ? `<span class="day-badge ${colorKey}">${daysText}</span>` : daysText;
+        const daysDisplay = colorKey
+          ? `<span class="day-badge ${colorKey}">${daysText}</span>`
+          : `<span class="badge badge-resguardo">${daysText}</span>`;
         const badgeIndefinite = pkg.isIndefinite ? `<span class="badge-indefinido">♾️ Indefinido</span>` : '';
+        const descText = (pkg.description && pkg.description !== '---') ? ` · 📝 ${pkg.description}` : '';
 
-        tr.innerHTML = `
-          <td><span class="pkg-number">#${pkgNum}</span></td>
-          <td><strong>${pkg.person}</strong><br>${formatPhoneDisplay(pkg)}</td>
-          <td><small>${pkg.tracking}</small></td>
-          <td>${pkg.description || '---'}</td>
-          <td><span class="badge badge-resguardo">${pkg.status}</span>${badgeIndefinite}</td>
-          <td>${formatDate(pkg.entryDate)}</td>
-          <td>${daysDisplay}</td>
-          <td style="white-space: nowrap;">
-            <button class="btn-edit" onclick="openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
-            <button class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">Entregar</button>
-          </td>
+        card.innerHTML = `
+          <div class="pkg-card-top">
+            <div class="pkg-card-id-group">
+              <span class="pkg-number">#${pkgNum}</span>
+              <span class="pkg-tracking-pill">${pkg.tracking}</span>
+              ${badgeIndefinite}
+            </div>
+            ${daysDisplay}
+          </div>
+          <div class="pkg-client-name">${pkg.person}</div>
+          <div class="pkg-meta-line">${formatPhoneDisplay(pkg)}</div>
+          <div class="pkg-card-bottom">
+            <span class="pkg-meta-line">🕒 Ingreso: ${formatDate(pkg.entryDate)}${descText}</span>
+            <div class="pkg-card-actions">
+              <button class="btn-edit" onclick="openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
+              <button class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">Entregar</button>
+            </div>
+          </div>
         `;
-        tbody.appendChild(tr);
+        container.appendChild(card);
       });
     }
 
     function scrollToPackage(key) {
-      const targetRow = document.getElementById(`pkg-row-${key}`);
-      if (targetRow) {
-        targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        targetRow.classList.remove('highlight-row');
-        void targetRow.offsetWidth;
-        targetRow.classList.add('highlight-row');
+      const targetCard = document.getElementById(`pkg-card-${key}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.remove('highlight-card');
+        void targetCard.offsetWidth;
+        targetCard.classList.add('highlight-card');
       } else {
         showToast('Este paquete ya fue entregado o no está en resguardo activo', 'info');
       }
@@ -1961,7 +2040,7 @@
       const summaryDiv = document.getElementById('reportSummary');
 
       if (!clientName) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>`;
         summaryDiv.textContent = '';
         return;
       }
@@ -1976,24 +2055,23 @@
         return matchesClient && matchesStatus && signDate >= startDate && signDate <= endDate;
       });
 
-      summaryDiv.textContent = `📊 Paquetes Entregados / Firmados a "${document.getElementById('reportClientInput').value}": ${clientDeliveredPackages.length} paquete(s) en este período.`;
+      summaryDiv.textContent = `📊 Entregados a "${document.getElementById('reportClientInput').value}": ${clientDeliveredPackages.length} paquete(s).`;
 
       tbody.innerHTML = '';
       if (clientDeliveredPackages.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-message">No hay paquetes entregados a este cliente en el rango de fechas seleccionado.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-message">No hay paquetes entregados a este cliente en el rango seleccionado.</td></tr>`;
         return;
       }
 
       clientDeliveredPackages.forEach(pkg => {
         const photoBtnHtml = pkg.evidencePhoto
-          ? `<button class="btn-photo" onclick="showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>`
+          ? `<button class="btn-photo" onclick="showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar</button>`
           : `<button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
 
         tbody.innerHTML += `
           <tr>
             <td><small>${pkg.tracking}</small></td>
             <td><strong>${pkg.person}</strong></td>
-            <td>${formatDate(pkg.entryDate)}</td>
             <td><span style="color:#16a34a; font-weight:bold;">${formatDate(pkg.signedDate)}</span></td>
             <td>${photoBtnHtml}</td>
           </tr>
