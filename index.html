@@ -315,7 +315,7 @@
     .btn-cancel { background-color: #64748b; }
 
     /* ============================================================
-       ESCÁNER ESTILO J&T EXPRESS EN PANTALLA COMPLETA
+       ESCÁNER ESTILO J&T EN PANTALLA COMPLETA (SOLO EXPLORADOR)
        ============================================================ */
     .jt-scanner-screen {
       display: none;
@@ -332,6 +332,20 @@
     }
     .jt-scanner-screen.active { display: flex; }
 
+    /* Modo normal dentro de la app instalada */
+    .jt-scanner-screen:not(.browser-fullscreen) {
+      inset: auto;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 94%;
+      max-width: 500px;
+      height: 82vh;
+      max-height: 760px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
     .jt-scanner-video {
       position: absolute;
       inset: 0;
@@ -341,7 +355,6 @@
       background: #000000;
     }
 
-    /* Barra superior estilo J&T */
     .jt-top-bar {
       position: relative;
       z-index: 3;
@@ -401,7 +414,6 @@
       box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
     }
 
-    /* Zona central con marco de esquinas rojas */
     .jt-scan-area-wrap {
       position: relative;
       z-index: 2;
@@ -471,7 +483,6 @@
       border-color: #ef4444;
     }
 
-    /* Panel inferior: estado + entrada manual + pestañas Individual / Lote */
     .jt-bottom-panel {
       position: relative;
       z-index: 3;
@@ -619,7 +630,7 @@
       <h2>🔍 Buscador General</h2>
       <div class="form-group" style="display: flex; gap: 8px; align-items: center; margin-bottom: 0;">
         <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
-        <button type="button" class="btn-scan" onclick="openBarcodeScanner('search')">📷 Escanear</button>
+        <button type="button" class="btn-scan" onclick="handleScanButtonClick('search')">📷 Escanear</button>
       </div>
 
       <div id="searchResults" style="display: none; margin-top: 12px;">
@@ -650,7 +661,7 @@
 
       <div class="form-group" style="display: flex; gap: 8px; align-items: center;">
         <input type="text" id="inventoryScanInput" style="flex: 1; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
-        <button type="button" class="btn-scan" onclick="openBarcodeScanner('inventory')">📷 Escanear</button>
+        <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
         <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.84rem; white-space: nowrap;">➕ Agregar</button>
       </div>
 
@@ -742,7 +753,7 @@
         <div class="form-group" id="trackingGroup">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
             <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX)</small></label>
-            <button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button>
+            <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
           </div>
           <textarea id="trackingNum" placeholder="Ej: JMX101853945903..." oninput="updateTrackingPreview()"></textarea>
           <div id="trackingPreview" style="margin-top: 4px;"></div>
@@ -807,9 +818,7 @@
     </div>
   </div>
 
-  <!-- ============================================================
-       ESCÁNER ESTILO J&T EXPRESS EN PANTALLA COMPLETA
-       ============================================================ -->
+  <!-- Escáner Estilo J&T -->
   <div id="scannerModal" class="jt-scanner-screen">
     <video id="scannerVideo" class="jt-scanner-video" playsinline muted></video>
     <canvas id="scannerWorkCanvas" style="display: none;"></canvas>
@@ -1036,6 +1045,7 @@
     let torchEnabled = false;
     let scannerTarget = null;
     let scannerBatchMode = false;
+    let browserFullScreenMode = false;
     let activeDeliverPhotoInput = null;
     let lastScannedValue = '';
     let lastScannedTime = 0;
@@ -1112,6 +1122,25 @@
         }
       });
     });
+
+    /* ============================================================
+       DETECCIÓN: EXPLORADOR (CHROME / EDGE) VS APP INSTALADA
+       ============================================================ */
+    function isRunningAsInstalledApp() {
+      return (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function handleScanButtonClick(target) {
+      if (isRunningAsInstalledApp()) {
+        openBarcodeScanner(target, { fullScreenBrowserMode: false });
+      } else {
+        openBarcodeScanner(target, { fullScreenBrowserMode: true });
+      }
+    }
 
     function playScanFeedback(isError = false) {
       try {
@@ -1349,7 +1378,6 @@
         frameToggle++;
 
         try {
-          // 1. Detección nativa directa sobre el video completo
           if (nativeBarcodeDetector) {
             const fullHits = await nativeBarcodeDetector.detect(videoEl);
             if (fullHits && fullHits.length > 0 && fullHits[0].rawValue) {
@@ -1359,7 +1387,6 @@
             }
           }
 
-          // 2. Recorte centrado en la zona del visor con mayor nitidez y escala
           if (canvas && ctx) {
             const cropW = Math.round(vw * 0.90);
             const cropH = Math.round(vh * 0.46);
@@ -1390,7 +1417,6 @@
             }
           }
         } catch (e) {
-          // Ignorar frames sin código detectado
         } finally {
           busy = false;
         }
@@ -1434,8 +1460,9 @@
       } catch (e) {}
     }
 
-    async function openBarcodeScanner(target) {
+    async function openBarcodeScanner(target, options = {}) {
       scannerTarget = target;
+      browserFullScreenMode = !!options.fullScreenBrowserMode;
       lastScannedValue = '';
       lastScannedTime = 0;
       torchEnabled = false;
@@ -1462,8 +1489,11 @@
         setScannerBatchMode(false);
       }
 
+      modal.classList.toggle('browser-fullscreen', browserFullScreenMode);
       modal.classList.add('active');
-      await requestFullScreenView(modal);
+      if (browserFullScreenMode) {
+        await requestFullScreenView(modal);
+      }
       statusEl.textContent = 'Iniciando cámara de alta velocidad...';
 
       nativeBarcodeDetector = await initNativeDetectorIfAvailable();
@@ -1539,10 +1569,13 @@
       }
       activeVideoTrack = null;
       torchEnabled = false;
-      document.getElementById('scannerModal').classList.remove('active');
-      if (document.fullscreenElement && document.exitFullscreen) {
+      const modal = document.getElementById('scannerModal');
+      modal.classList.remove('active');
+      modal.classList.remove('browser-fullscreen');
+      if (browserFullScreenMode && document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
+      browserFullScreenMode = false;
       scannerTarget = null;
     }
 
