@@ -71,6 +71,27 @@
       gap: 8px;
     }
 
+    .section-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-jump-register {
+      background-color: #16a34a;
+      color: #ffffff;
+      width: auto;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .btn-jump-register:hover { background-color: #15803d; }
+
     details.section-collapse > summary {
       list-style: none;
       cursor: pointer;
@@ -148,7 +169,6 @@
     .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.78rem; width: auto; color: white; border-radius: 6px; cursor: pointer; display: inline-block; margin-top: 4px; border: none; }
     .btn-restore { background-color: #0284c7; padding: 10px 14px; font-size: 0.9rem; }
 
-    /* Alerta SOLO cuando el paquete NO está registrado */
     .scan-alert-box {
       display: none;
       padding: 10px 12px;
@@ -187,7 +207,6 @@
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    /* Tarjetas visuales para paquetes en resguardo */
     .pkg-cards-list { display: flex; flex-direction: column; gap: 10px; }
     .pkg-card {
       background: #ffffff;
@@ -295,24 +314,247 @@
     .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
     .btn-cancel { background-color: #64748b; }
 
-    .scanner-box { position: relative; background: #0f172a; border-radius: 8px; overflow: hidden; }
-    #scannerVideo { width: 100%; max-height: 320px; background: #0f172a; display: block; object-fit: cover; }
-    .scanner-aim-line {
+    /* ============================================================
+       ESCÁNER ESTILO J&T EXPRESS EN PANTALLA COMPLETA
+       ============================================================ */
+    .jt-scanner-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #000000;
+      z-index: 3600;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .jt-scanner-screen.active { display: flex; }
+
+    .jt-scanner-video {
       position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 50%;
-      height: 2px;
-      background: rgba(239, 68, 68, 0.85);
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000000;
+    }
+
+    /* Barra superior estilo J&T */
+    .jt-top-bar {
+      position: relative;
+      z-index: 3;
+      padding: calc(env(safe-area-inset-top, 10px) + 10px) 16px 12px;
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+    }
+    .jt-top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .jt-back-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.55rem;
+      line-height: 1;
+      padding: 4px 6px;
+      width: auto;
+      cursor: pointer;
+    }
+    .jt-back-btn:hover { background: transparent; opacity: 0.8; }
+    .jt-top-title {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .jt-flash-btn {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #cbd5e1;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .jt-flash-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .jt-flash-btn.flash-on {
+      background: #facc15;
+      color: #0f172a;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+    }
+
+    /* Zona central con marco de esquinas rojas */
+    .jt-scan-area-wrap {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
       pointer-events: none;
+    }
+    .jt-viewfinder {
+      position: relative;
+      width: 92%;
+      max-width: 520px;
+      height: 230px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.46);
+      background: transparent;
+    }
+    .jt-corner {
+      position: absolute;
+      width: 34px;
+      height: 28px;
+      border-color: #ef4444;
+      border-style: solid;
+    }
+    .jt-corner.tl { top: 0; left: 0; border-width: 4px 0 0 4px; }
+    .jt-corner.tr { top: 0; right: 0; border-width: 4px 4px 0 0; }
+    .jt-corner.bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; }
+    .jt-corner.br { bottom: 0; right: 0; border-width: 0 4px 4px 0; }
+
+    .jt-scan-beam {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ef4444, transparent);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+      animation: jtSweep 2s ease-in-out infinite alternate;
+    }
+    @keyframes jtSweep {
+      0% { top: 12%; }
+      100% { top: 86%; }
+    }
+
+    .jt-zoom-row {
+      pointer-events: auto;
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .jt-zoom-pill {
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: auto;
+    }
+    .jt-zoom-pill.active-zoom {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    /* Panel inferior: estado + entrada manual + pestañas Individual / Lote */
+    .jt-bottom-panel {
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 65%, rgba(0, 0, 0, 0.65));
+      padding: 12px 20px calc(env(safe-area-inset-bottom, 12px) + 12px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .jt-status-line {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #fde047;
+      font-weight: 600;
+      min-height: 18px;
+    }
+    .jt-manual-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .jt-manual-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-radius: 0;
+      color: #ffffff;
+      font-size: 0.98rem;
+      padding: 8px 4px;
+      outline: none;
+    }
+    .jt-manual-input::placeholder { color: rgba(255, 255, 255, 0.55); }
+    .jt-manual-input:focus { border-bottom-color: #ef4444; }
+    .jt-manual-ok {
+      width: auto;
+      background: #ef4444;
+      color: #ffffff;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+
+    .jt-mode-tabs {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .jt-mode-tab {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 12px 10px;
+      width: auto;
+      position: relative;
+      border-radius: 0;
+    }
+    .jt-mode-tab:hover { background: transparent; }
+    .jt-mode-tab.active {
+      color: #ffffff;
+    }
+    .jt-mode-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 3px;
+      border-radius: 2px;
+      background: #ffffff;
     }
 
     .report-filters { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
-
     .preview-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
 
-    .lightbox-modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
+    .lightbox-modal { display: none; position: fixed; z-index: 4000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
     .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
 
     #toastBanner {
@@ -326,7 +568,7 @@
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 600;
-      z-index: 4000;
+      z-index: 4500;
       box-shadow: 0 6px 16px rgba(0,0,0,0.25);
       transition: transform 0.25s ease;
       max-width: 92vw;
@@ -412,7 +654,6 @@
         <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.84rem; white-space: nowrap;">➕ Agregar</button>
       </div>
 
-      <!-- Alerta SOLO si la guía NO está registrada -->
       <div id="unregisteredScanAlert" class="scan-alert-box"></div>
 
       <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
@@ -465,13 +706,16 @@
     <div class="card">
       <h2>
         <span>📋 Paquetes Activos en Resguardo</span>
-        <span style="background: #2563eb; color: white; padding: 3px 10px; border-radius: 999px; font-size: 0.85rem;" id="activeResguardoCount">Total: 0</span>
+        <div class="section-header-right">
+          <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
+          <span style="background: #2563eb; color: white; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem;" id="activeResguardoCount">Total: 0</span>
+        </div>
       </h2>
       <div id="generalCardsContainer" class="pkg-cards-list"></div>
     </div>
 
     <!-- 4. Registrar Paquete(s) / Anomalía -->
-    <div class="card">
+    <div class="card" id="registerPackageCard">
       <h2>➕ Registrar Paquete(s) / Anomalía</h2>
       <form id="packageForm" autocomplete="off">
         <div class="form-group">
@@ -535,7 +779,7 @@
     <!-- 5. Reporte e Histórico (Plegable) -->
     <div class="card">
       <details class="section-collapse">
-        <summary>📊 Reporte e Historial Entregados por Cliente <span>▾</span></summary>
+        <summary>📊 Reporte e Histórico Entregados por Cliente <span>▾</span></summary>
         <div class="report-filters">
           <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
           <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
@@ -560,6 +804,55 @@
         <button type="button" class="btn-restore" onclick="document.getElementById('fileInput').click()">Subir archivo .json a la Nube</button>
         <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importDataToFirebase(event)">
       </details>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ESCÁNER ESTILO J&T EXPRESS EN PANTALLA COMPLETA
+       ============================================================ -->
+  <div id="scannerModal" class="jt-scanner-screen">
+    <video id="scannerVideo" class="jt-scanner-video" playsinline muted></video>
+    <canvas id="scannerWorkCanvas" style="display: none;"></canvas>
+
+    <!-- Barra Superior -->
+    <div class="jt-top-bar">
+      <div class="jt-top-left">
+        <button type="button" class="jt-back-btn" onclick="closeBarcodeScanner()" aria-label="Volver">←</button>
+        <span class="jt-top-title" id="scannerModalTitle">Escaneo del número de guía</span>
+      </div>
+      <button type="button" id="torchBtn" class="jt-flash-btn" onclick="toggleTorch()" aria-label="Linterna">⚡</button>
+    </div>
+
+    <!-- Marco Rojo Central + Control de Zoom -->
+    <div class="jt-scan-area-wrap">
+      <div class="jt-viewfinder" id="jtViewfinder">
+        <div class="jt-corner tl"></div>
+        <div class="jt-corner tr"></div>
+        <div class="jt-corner bl"></div>
+        <div class="jt-corner br"></div>
+        <div class="jt-scan-beam"></div>
+      </div>
+
+      <div class="jt-zoom-row" id="jtZoomRow">
+        <button type="button" class="jt-zoom-pill" data-zoom="1" onclick="setCameraZoom(1)">1.0x</button>
+        <button type="button" class="jt-zoom-pill active-zoom" data-zoom="1.6" onclick="setCameraZoom(1.6)">1.6x (Lejos)</button>
+        <button type="button" class="jt-zoom-pill" data-zoom="2.2" onclick="setCameraZoom(2.2)">2.2x</button>
+      </div>
+    </div>
+
+    <!-- Panel Inferior -->
+    <div class="jt-bottom-panel">
+      <div id="scannerStatus" class="jt-status-line">Enfocando código de barras / QR...</div>
+
+      <div class="jt-manual-row">
+        <input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de número de guía" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}">
+        <button type="button" class="jt-manual-ok" onclick="submitManualScannerCode()">OK</button>
+      </div>
+
+      <div class="jt-mode-tabs">
+        <button type="button" id="tabScanSingle" class="jt-mode-tab active" onclick="setScannerBatchMode(false)">Escaneo individual</button>
+        <button type="button" id="tabScanBatch" class="jt-mode-tab" onclick="setScannerBatchMode(true)">Escaneo por lote</button>
+      </div>
     </div>
   </div>
 
@@ -612,22 +905,6 @@
           <button type="button" class="btn-cancel" onclick="closeQuickRegisterModal()">Cancelar</button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- Modal Escáner de Guía con Cámara -->
-  <div id="scannerModal" class="modal">
-    <div class="modal-content" tabindex="-1">
-      <div class="modal-header" id="scannerModalTitle">📷 Escanear Código de Barras o QR</div>
-      <p id="scannerHintText" style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.</p>
-      <div class="scanner-box">
-        <video id="scannerVideo" playsinline muted></video>
-        <div class="scanner-aim-line"></div>
-      </div>
-      <p id="scannerStatus" style="font-size: 0.8rem; color: #0f766e; font-weight: 600; margin-top: 8px; text-align: center;">Iniciando cámara en alta sensibilidad...</p>
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" onclick="closeBarcodeScanner()">Cerrar Cámara</button>
-      </div>
     </div>
   </div>
 
@@ -752,10 +1029,17 @@
     let renderTimeout = null;
     let toastTimeout = null;
     let codeReader = null;
+    let zxingCanvasReader = null;
+    let nativeBarcodeDetector = null;
+    let fastScanLoopId = null;
+    let activeVideoTrack = null;
+    let torchEnabled = false;
     let scannerTarget = null;
+    let scannerBatchMode = false;
     let activeDeliverPhotoInput = null;
     let lastScannedValue = '';
     let lastScannedTime = 0;
+    let audioCtx = null;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -829,6 +1113,37 @@
       });
     });
 
+    function playScanFeedback(isError = false) {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate(isError ? [90, 50, 90] : 55);
+        }
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = isError ? 320 : 1280;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
+      } catch (e) {}
+    }
+
+    function jumpToRegisterForm() {
+      const card = document.getElementById('registerPackageCard');
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const phoneInput = document.getElementById('phone');
+      if (phoneInput) {
+        setTimeout(() => phoneInput.focus({ preventScroll: true }), 350);
+      }
+    }
+
     function showToast(message, type = 'info') {
       const el = document.getElementById('toastBanner');
       el.textContent = message;
@@ -870,38 +1185,295 @@
       }
     }
 
-    function createFastReader() {
+    function buildZxingHints() {
       const hints = new Map();
       hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
       if (ZXing.DecodeHintType.ALSO_INVERTED) {
         hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
       }
-      return new ZXing.BrowserMultiFormatReader(hints, 100);
+      if (ZXing.BarcodeFormat) {
+        hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [
+          ZXing.BarcodeFormat.CODE_128,
+          ZXing.BarcodeFormat.CODE_39,
+          ZXing.BarcodeFormat.CODE_93,
+          ZXing.BarcodeFormat.QR_CODE,
+          ZXing.BarcodeFormat.DATA_MATRIX,
+          ZXing.BarcodeFormat.EAN_13,
+          ZXing.BarcodeFormat.EAN_8,
+          ZXing.BarcodeFormat.ITF
+        ]);
+      }
+      return hints;
+    }
+
+    function createFastReader() {
+      return new ZXing.BrowserMultiFormatReader(buildZxingHints(), 50);
+    }
+
+    async function initNativeDetectorIfAvailable() {
+      if (!('BarcodeDetector' in window)) return null;
+      try {
+        const formats = [
+          'code_128',
+          'code_39',
+          'code_93',
+          'qr_code',
+          'data_matrix',
+          'ean_13',
+          'ean_8',
+          'itf'
+        ];
+        if (typeof BarcodeDetector.getSupportedFormats === 'function') {
+          const supported = await BarcodeDetector.getSupportedFormats();
+          const filtered = formats.filter(f => supported.includes(f));
+          return new BarcodeDetector({ formats: filtered.length ? filtered : ['qr_code', 'code_128'] });
+        }
+        return new BarcodeDetector({ formats });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setScannerBatchMode(isBatch) {
+      scannerBatchMode = !!isBatch;
+      document.getElementById('tabScanSingle').classList.toggle('active', !scannerBatchMode);
+      document.getElementById('tabScanBatch').classList.toggle('active', scannerBatchMode);
+      const statusEl = document.getElementById('scannerStatus');
+      if (statusEl) {
+        statusEl.textContent = scannerBatchMode
+          ? 'Modo lote activo — escanea varias guías seguidas'
+          : 'Modo individual — se cerrará al leer una guía';
+      }
+    }
+
+    function submitManualScannerCode() {
+      const input = document.getElementById('jtManualCodeInput');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      lastScannedValue = '';
+      handleDetectedBarcodeText(val);
+    }
+
+    function handleDetectedBarcodeText(rawText) {
+      const cleanRaw = String(rawText || '').trim().toUpperCase();
+      if (!cleanRaw) return;
+
+      const now = Date.now();
+      if (cleanRaw === lastScannedValue && (now - lastScannedTime) < 1100) {
+        return;
+      }
+      lastScannedValue = cleanRaw;
+      lastScannedTime = now;
+
+      if (scannerTarget === 'search') {
+        playScanFeedback(false);
+        closeBarcodeScanner();
+        document.getElementById('searchInput').value = cleanRaw;
+        executeSearch();
+        showToast(`🔍 Buscando: ${cleanRaw}`, 'success');
+        return;
+      }
+
+      const jmxCode = normalizeJmxCode(cleanRaw);
+      if (!jmxCode) {
+        playScanFeedback(true);
+        const statusEl = document.getElementById('scannerStatus');
+        if (statusEl) statusEl.textContent = `⛔ Ignorado (no inicia con JMX): ${cleanRaw}`;
+        showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        return;
+      }
+
+      playScanFeedback(false);
+
+      if (scannerTarget === 'register') {
+        const ta = document.getElementById('trackingNum');
+        const current = ta.value.trim();
+        const existingLines = current.split(/[\n,;\s]+/).map(x => x.trim().toUpperCase());
+        if (!existingLines.includes(jmxCode)) {
+          ta.value = current ? `${current}\n${jmxCode}` : jmxCode;
+          updateTrackingPreview();
+        }
+        if (!scannerBatchMode) {
+          closeBarcodeScanner();
+          showToast(`➕ Guía agregada: ${jmxCode}`, 'success');
+        } else {
+          const statusEl = document.getElementById('scannerStatus');
+          if (statusEl) statusEl.textContent = `✅ Agregada (${existingLines.filter(Boolean).length + 1}): ${jmxCode}`;
+          showToast(`➕ Lote: ${jmxCode}`, 'success');
+        }
+      } else if (scannerTarget === 'inventory') {
+        addCodeToInventory(jmxCode, true);
+        if (!packageByTrackingMap.has(jmxCode)) {
+          closeBarcodeScanner();
+          openQuickRegisterModal(jmxCode);
+        } else if (!scannerBatchMode) {
+          closeBarcodeScanner();
+          showToast(`✅ Guía verificada: ${jmxCode}`, 'success');
+        } else {
+          const statusEl = document.getElementById('scannerStatus');
+          if (statusEl) statusEl.textContent = `✅ Escaneado (${scannedPhysicalTrackings.size}): ${jmxCode}`;
+          showToast(`✅ Escaneado: ${jmxCode}`, 'success');
+        }
+      }
+    }
+
+    async function setCameraZoom(zoomFactor) {
+      document.querySelectorAll('.jt-zoom-pill').forEach(btn => {
+        btn.classList.toggle('active-zoom', parseFloat(btn.dataset.zoom) === zoomFactor);
+      });
+      if (!activeVideoTrack || !activeVideoTrack.getCapabilities) return;
+      try {
+        const caps = activeVideoTrack.getCapabilities();
+        if (caps.zoom) {
+          const clamped = Math.min(caps.zoom.max, Math.max(caps.zoom.min, zoomFactor));
+          await activeVideoTrack.applyConstraints({ advanced: [{ zoom: clamped }] });
+        }
+      } catch (e) {}
+    }
+
+    function startHighSensitivityLoop(videoEl) {
+      stopHighSensitivityLoop();
+      const canvas = document.getElementById('scannerWorkCanvas');
+      const ctx = canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+      let busy = false;
+      let frameToggle = 0;
+
+      fastScanLoopId = setInterval(async () => {
+        if (busy || !videoEl || videoEl.readyState < 2 || videoEl.paused || videoEl.ended) return;
+        const vw = videoEl.videoWidth;
+        const vh = videoEl.videoHeight;
+        if (!vw || !vh) return;
+
+        busy = true;
+        frameToggle++;
+
+        try {
+          // 1. Detección nativa directa sobre el video completo
+          if (nativeBarcodeDetector) {
+            const fullHits = await nativeBarcodeDetector.detect(videoEl);
+            if (fullHits && fullHits.length > 0 && fullHits[0].rawValue) {
+              handleDetectedBarcodeText(fullHits[0].rawValue);
+              busy = false;
+              return;
+            }
+          }
+
+          // 2. Recorte centrado en la zona del visor con mayor nitidez y escala
+          if (canvas && ctx) {
+            const cropW = Math.round(vw * 0.90);
+            const cropH = Math.round(vh * 0.46);
+            const sx = Math.round((vw - cropW) / 2);
+            const sy = Math.round((vh - cropH) / 2);
+
+            canvas.width = cropW;
+            canvas.height = cropH;
+            ctx.filter = frameToggle % 2 === 0 ? 'contrast(1.45) grayscale(1)' : 'none';
+            ctx.drawImage(videoEl, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
+
+            if (nativeBarcodeDetector) {
+              const cropHits = await nativeBarcodeDetector.detect(canvas);
+              if (cropHits && cropHits.length > 0 && cropHits[0].rawValue) {
+                handleDetectedBarcodeText(cropHits[0].rawValue);
+                busy = false;
+                return;
+              }
+            }
+
+            if (zxingCanvasReader && typeof ZXing !== 'undefined') {
+              const luminance = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
+              const binaryBitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(luminance));
+              const res = zxingCanvasReader.decodeBitmap(binaryBitmap);
+              if (res && res.getText()) {
+                handleDetectedBarcodeText(res.getText());
+              }
+            }
+          }
+        } catch (e) {
+          // Ignorar frames sin código detectado
+        } finally {
+          busy = false;
+        }
+      }, 75);
+    }
+
+    function stopHighSensitivityLoop() {
+      if (fastScanLoopId) {
+        clearInterval(fastScanLoopId);
+        fastScanLoopId = null;
+      }
+    }
+
+    async function toggleTorch() {
+      const torchBtn = document.getElementById('torchBtn');
+      if (!activeVideoTrack) {
+        showToast('Cámara no activa', 'warn');
+        return;
+      }
+      try {
+        const caps = activeVideoTrack.getCapabilities ? activeVideoTrack.getCapabilities() : {};
+        if (!caps.torch) {
+          showToast('Este lente no permite encender linterna desde el navegador', 'warn');
+          return;
+        }
+        torchEnabled = !torchEnabled;
+        await activeVideoTrack.applyConstraints({ advanced: [{ torch: torchEnabled }] });
+        torchBtn.classList.toggle('flash-on', torchEnabled);
+      } catch (e) {
+        torchEnabled = false;
+        torchBtn.classList.remove('flash-on');
+        showToast('No se pudo controlar la linterna', 'warn');
+      }
+    }
+
+    async function requestFullScreenView(el) {
+      try {
+        if (el.requestFullscreen && !document.fullscreenElement) {
+          await el.requestFullscreen();
+        }
+      } catch (e) {}
     }
 
     async function openBarcodeScanner(target) {
       scannerTarget = target;
       lastScannedValue = '';
       lastScannedTime = 0;
+      torchEnabled = false;
+      activeVideoTrack = null;
 
       const modal = document.getElementById('scannerModal');
       const statusEl = document.getElementById('scannerStatus');
-      const hintEl = document.getElementById('scannerHintText');
       const titleEl = document.getElementById('scannerModalTitle');
+      const torchBtn = document.getElementById('torchBtn');
+      const manualInput = document.getElementById('jtManualCodeInput');
+      const videoEl = document.getElementById('scannerVideo');
+
+      torchBtn.classList.remove('flash-on');
+      manualInput.value = '';
 
       if (target === 'inventory') {
-        titleEl.textContent = '📷 Escáner Continuo de Inventario';
-        hintEl.textContent = 'Solo se aceptan guías que inicien con JMX. Te alertará si no está registrada.';
+        titleEl.textContent = 'Escaneo del número de guía';
+        setScannerBatchMode(true);
+      } else if (target === 'register') {
+        titleEl.textContent = 'Escaneo del número de guía';
+        setScannerBatchMode(false);
       } else {
-        titleEl.textContent = '📷 Escanear Código de Barras o QR';
-        hintEl.textContent = 'Alinea cualquier código de barras o QR con la línea roja para leerlo al instante.';
+        titleEl.textContent = 'Buscar guía por escáner';
+        setScannerBatchMode(false);
       }
 
-      modal.style.display = 'flex';
-      statusEl.textContent = 'Iniciando cámara en alta sensibilidad...';
+      modal.classList.add('active');
+      await requestFullScreenView(modal);
+      statusEl.textContent = 'Iniciando cámara de alta velocidad...';
 
-      if (typeof ZXing === 'undefined') {
-        statusEl.textContent = 'No se cargó el lector de códigos. Verifica tu conexión o escribe manualmente.';
+      nativeBarcodeDetector = await initNativeDetectorIfAvailable();
+      if (typeof ZXing !== 'undefined') {
+        zxingCanvasReader = new ZXing.MultiFormatReader();
+        zxingCanvasReader.setHints(buildZxingHints());
+      }
+
+      if (typeof ZXing === 'undefined' && !nativeBarcodeDetector) {
+        statusEl.textContent = 'Lector no disponible. Escribe la guía abajo.';
         return;
       }
 
@@ -909,77 +1481,68 @@
         if (codeReader) {
           try { codeReader.reset(); } catch (e) {}
         }
-        codeReader = createFastReader();
+        if (typeof ZXing !== 'undefined') {
+          codeReader = createFastReader();
+        }
 
         const constraints = {
           video: {
             facingMode: { ideal: 'environment' },
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
             focusMode: { ideal: 'continuous' }
           }
         };
 
-        await codeReader.decodeFromConstraints(
-          constraints,
-          'scannerVideo',
-          (result) => {
-            if (!result || !result.getText()) return;
-            const rawText = String(result.getText()).trim().toUpperCase();
-            if (!rawText) return;
-
-            const now = Date.now();
-            if (rawText === lastScannedValue && (now - lastScannedTime) < 1200) {
-              return;
-            }
-            lastScannedValue = rawText;
-            lastScannedTime = now;
-
-            if (scannerTarget === 'search') {
-              closeBarcodeScanner();
-              document.getElementById('searchInput').value = rawText;
-              executeSearch();
-              showToast(`🔍 Buscando: ${rawText}`, 'success');
-              return;
-            }
-
-            const jmxCode = normalizeJmxCode(rawText);
-            if (!jmxCode) {
-              statusEl.textContent = `⛔ Ignorado (no inicia con JMX): ${rawText}`;
-              showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
-              return;
-            }
-
-            if (scannerTarget === 'register') {
-              closeBarcodeScanner();
-              const ta = document.getElementById('trackingNum');
-              const current = ta.value.trim();
-              ta.value = current ? `${current}\n${jmxCode}` : jmxCode;
-              updateTrackingPreview();
-              showToast(`➕ Guía agregada: ${jmxCode}`, 'success');
-            } else if (scannerTarget === 'inventory') {
-              addCodeToInventory(jmxCode, true);
-              if (!packageByTrackingMap.has(jmxCode)) {
-                statusEl.textContent = `🚨 NO REGISTRADO: ${jmxCode}`;
-                closeBarcodeScanner();
-                openQuickRegisterModal(jmxCode);
-              } else {
-                statusEl.textContent = `✅ Agregado al escaneo: ${jmxCode}`;
+        if (codeReader) {
+          await codeReader.decodeFromConstraints(
+            constraints,
+            'scannerVideo',
+            (result) => {
+              if (result && result.getText()) {
+                handleDetectedBarcodeText(result.getText());
               }
             }
+          );
+        } else if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia(constraints);
+          videoEl.srcObject = stream;
+          await videoEl.play();
+        }
+
+        if (videoEl && videoEl.srcObject) {
+          const tracks = videoEl.srcObject.getVideoTracks();
+          if (tracks && tracks.length > 0) {
+            activeVideoTrack = tracks[0];
+            await setCameraZoom(1.6);
           }
-        );
-        statusEl.textContent = 'Listo — apunta a una guía que inicie con JMX';
+        }
+
+        startHighSensitivityLoop(videoEl);
+        statusEl.textContent = 'Coloca el código de barras o QR dentro del cuadro rojo';
       } catch (error) {
-        statusEl.textContent = 'No se pudo acceder a la cámara. Revisa los permisos del navegador.';
+        statusEl.textContent = 'No se pudo acceder a la cámara. Revisa permisos o escribe abajo.';
       }
     }
 
     function closeBarcodeScanner() {
+      stopHighSensitivityLoop();
       if (codeReader) {
         try { codeReader.reset(); } catch (e) {}
       }
-      document.getElementById('scannerModal').style.display = 'none';
+      const videoEl = document.getElementById('scannerVideo');
+      if (videoEl && videoEl.srcObject) {
+        try {
+          videoEl.srcObject.getTracks().forEach(t => t.stop());
+        } catch (e) {}
+        videoEl.srcObject = null;
+      }
+      activeVideoTrack = null;
+      torchEnabled = false;
+      document.getElementById('scannerModal').classList.remove('active');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
       scannerTarget = null;
     }
 
