@@ -266,6 +266,16 @@
       border: 1px solid #cbd5e1;
       padding: 2px 8px;
       border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .pkg-tracking-pill:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .pkg-tracking-pill:active {
+      transform: scale(0.96);
     }
 
     .pkg-client-name { font-size: 0.98rem; font-weight: 700; color: #0f172a; }
@@ -1052,7 +1062,10 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
+    const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
+
     let packages = [];
+    let lastPackagesSnapshotHash = '';
     let packageByTrackingMap = new Map();
     let clientMetricsMap = new Map();
     let scannedPhysicalTrackings = new Set();
@@ -1107,9 +1120,31 @@
       installBanner.classList.remove('show');
     });
 
+    function loadCachedPackagesInstantly() {
+      try {
+        const rawCache = localStorage.getItem(PACKAGES_CACHE_KEY);
+        if (!rawCache) return;
+        const parsed = JSON.parse(rawCache);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          packages = parsed;
+          rebuildIndexes();
+          renderGeneralCards();
+          renderScannedChips();
+        }
+      } catch (e) {}
+    }
+
+    function savePackagesCache(list) {
+      try {
+        const lightList = list.map(({ evidencePhoto, ...rest }) => rest);
+        localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(lightList));
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       setCurrentDate();
       setDefaultReportDates();
+      loadCachedPackagesInstantly();
       listenToFirebase();
 
       const savedInventory = localStorage.getItem('scannedPhysicalTrackings');
@@ -1158,6 +1193,46 @@
         openBarcodeScanner(target, { fullScreenBrowserMode: false });
       } else {
         openBarcodeScanner(target, { fullScreenBrowserMode: true });
+      }
+    }
+
+    function fallbackCopyText(text, onSuccess) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (ok) {
+          onSuccess();
+        } else {
+          showToast('No se pudo copiar la guía', 'error');
+        }
+      } catch (e) {
+        showToast('No se pudo copiar la guía', 'error');
+      }
+    }
+
+    function copyTrackingNumber(tracking, event) {
+      if (event) event.stopPropagation();
+      const cleanCode = String(tracking || '').trim();
+      if (!cleanCode) return;
+
+      const onSuccess = () => {
+        try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
+        showToast(`📋 Guía copiada: ${cleanCode}`, 'success');
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanCode).then(onSuccess).catch(() => {
+          fallbackCopyText(cleanCode, onSuccess);
+        });
+      } else {
+        fallbackCopyText(cleanCode, onSuccess);
       }
     }
 
@@ -1679,12 +1754,18 @@
     function listenToFirebase() {
       db.ref('packages').on('value', (snapshot) => {
         const data = snapshot.val();
-        packages = [];
+        const serialized = JSON.stringify(data || {});
+        if (serialized === lastPackagesSnapshotHash) return;
+        lastPackagesSnapshotHash = serialized;
+
+        const nextList = [];
         if (data) {
           Object.keys(data).forEach(key => {
-            packages.push({ firebaseKey: key, ...data[key] });
+            nextList.push({ firebaseKey: key, ...data[key] });
           });
         }
+        packages = nextList;
+        savePackagesCache(packages);
         rebuildIndexes();
         scheduleRenders();
       });
@@ -2616,7 +2697,7 @@
           <div class="pkg-card-top">
             <div class="pkg-card-id-group">
               <span class="pkg-number">#${pkgNum}</span>
-              <span class="pkg-tracking-pill">${pkg.tracking}</span>
+              <span class="pkg-tracking-pill" title="Toca para copiar guía" onclick="copyTrackingNumber('${pkg.tracking}', event)">${pkg.tracking}</span>
               ${badgeIndefinite}
             </div>
             ${daysDisplay}
