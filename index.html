@@ -153,6 +153,7 @@
       font-size: 0.94rem;
     }
     button:hover { background-color: var(--primary-hover); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-scan {
       background-color: #0f766e;
@@ -1003,7 +1004,7 @@
       </div>
       <p style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">💡 <em>Tip: Toma o sube una foto, o presiona Enter para entregar de inmediato sin foto.</em></p>
       <div class="modal-actions">
-        <button type="button" onclick="confirmDeliveryWithPhoto()">Entregar</button>
+        <button type="button" id="confirmDeliverBtn" onclick="confirmDeliveryWithPhoto()">Entregar</button>
         <button type="button" class="btn-cancel" onclick="closeDeliverModal()">Cancelar</button>
       </div>
     </div>
@@ -1083,6 +1084,7 @@
     let scannerBatchMode = false;
     let browserFullScreenMode = false;
     let activeDeliverPhotoInput = null;
+    let isDeliveringInProgress = false;
     let lastScannedValue = '';
     let lastScannedTime = 0;
     let audioCtx = null;
@@ -1316,7 +1318,7 @@
         hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
       }
       if (ZXing.BarcodeFormat) {
-        hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [
+        hints.set(ZXing.BarcodeFormat.POSSIBLE_FORMATS, [
           ZXing.BarcodeFormat.CODE_128,
           ZXing.BarcodeFormat.CODE_39,
           ZXing.BarcodeFormat.CODE_93,
@@ -2357,22 +2359,42 @@
         const file = fileInput && fileInput.files ? fileInput.files[0] : null;
         if (!file) { resolve(null); return; }
 
+        let settled = false;
+        const finish = (result) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(safetyTimer);
+          resolve(result);
+        };
+
+        const safetyTimer = setTimeout(() => {
+          finish(null);
+        }, 5000);
+
         const reader = new FileReader();
-        reader.readAsDataURL(file);
+        reader.onerror = () => finish(null);
         reader.onload = (e) => {
           const img = new Image();
-          img.src = e.target.result;
+          img.onerror = () => finish(null);
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxWidth = 720;
-            const scaleSize = maxWidth / img.width;
-            canvas.width = (img.width > maxWidth) ? maxWidth : img.width;
-            canvas.height = (img.width > maxWidth) ? (img.height * scaleSize) : img.height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.55));
+            try {
+              const canvas = document.createElement('canvas');
+              const maxWidth = 720;
+              const width = img.naturalWidth || img.width || 720;
+              const height = img.naturalHeight || img.height || 720;
+              const scaleSize = maxWidth / width;
+              canvas.width = (width > maxWidth) ? maxWidth : width;
+              canvas.height = (width > maxWidth) ? Math.round(height * scaleSize) : height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              finish(canvas.toDataURL('image/jpeg', 0.55));
+            } catch (err) {
+              finish(null);
+            }
           };
+          img.src = e.target.result;
         };
+        reader.readAsDataURL(file);
       });
     }
 
@@ -2565,6 +2587,12 @@
     }
 
     function markAsDelivered(key, isDeliveredUpdate = false) {
+      isDeliveringInProgress = false;
+      const btn = document.getElementById('confirmDeliverBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Entregar';
+      }
       document.getElementById('deliverKey').value = key;
       document.getElementById('deliverCameraInput').value = '';
       document.getElementById('deliverGalleryInput').value = '';
@@ -2579,41 +2607,77 @@
       setTimeout(() => document.querySelector('#deliverModal .modal-content').focus(), 50);
     }
 
-    function closeDeliverModal() { document.getElementById('deliverModal').style.display = 'none'; }
+    function closeDeliverModal() {
+      isDeliveringInProgress = false;
+      const btn = document.getElementById('confirmDeliverBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Entregar';
+      }
+      document.getElementById('deliverModal').style.display = 'none';
+    }
 
     async function confirmDeliveryWithPhoto() {
+      if (isDeliveringInProgress) return;
       const key = document.getElementById('deliverKey').value;
       if (!key) return;
 
-      const selectedInput = activeDeliverPhotoInput
-        || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : null)
-        || (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null);
-
-      const photoBase64 = await compressAndConvertImage(selectedInput);
-      const pkg = packages.find(p => p.firebaseKey === key);
-
-      const updatePayload = {};
-      if (pkg && pkg.status !== 'Entregado') {
-        const now = new Date();
-        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-        updatePayload.status = 'Entregado';
-        updatePayload.signedDate = now.toISOString().slice(0, 16);
-      }
-      if (photoBase64) {
-        updatePayload.evidencePhoto = photoBase64;
+      isDeliveringInProgress = true;
+      const btn = document.getElementById('confirmDeliverBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Entregando...';
       }
 
-      db.ref('packages/' + key).update(updatePayload, (err) => {
-        if (!err) {
-          closeDeliverModal();
-          showToast(photoBase64 ? '✅ Entregado con foto' : '✅ Marcado como entregado', 'success');
-          if (document.getElementById('auditResults').style.display === 'block') {
-            processInventoryAudit();
-          }
-        } else {
-          showToast('Error al actualizar entrega', 'error');
+      try {
+        const selectedInput = activeDeliverPhotoInput
+          || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : null)
+          || (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null);
+
+        const hadPhotoSelected = !!(selectedInput && selectedInput.files && selectedInput.files[0]);
+        const photoBase64 = hadPhotoSelected ? await compressAndConvertImage(selectedInput) : null;
+        const pkg = packages.find(p => p.firebaseKey === key);
+
+        const updatePayload = {};
+        if (!pkg || pkg.status !== 'Entregado') {
+          const now = new Date();
+          now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+          updatePayload.status = 'Entregado';
+          updatePayload.signedDate = now.toISOString().slice(0, 16);
         }
-      });
+        if (photoBase64) {
+          updatePayload.evidencePhoto = photoBase64;
+        }
+
+        await db.ref('packages/' + key).update(updatePayload);
+
+        // Actualización local inmediata para que desaparezca de Resguardos al instante
+        packages = packages.map(item => {
+          if (item.firebaseKey !== key) return item;
+          return {
+            ...item,
+            ...updatePayload,
+            evidencePhoto: photoBase64 || item.evidencePhoto || null
+          };
+        });
+        savePackagesCache(packages);
+        rebuildIndexes();
+        scheduleRenders();
+
+        closeDeliverModal();
+        if (hadPhotoSelected && !photoBase64) {
+          showToast('✅ Entregado (no se pudo leer la imagen adjunta)', 'warn');
+        } else {
+          showToast(photoBase64 ? '✅ Entregado con foto' : '✅ Marcado como entregado', 'success');
+        }
+      } catch (err) {
+        isDeliveringInProgress = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Entregar';
+        }
+        showToast('Error al actualizar entrega', 'error');
+      }
     }
 
     function showPhotoModal(photoBase64) {
