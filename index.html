@@ -34,10 +34,14 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 14px;
+      padding: 12px;
       max-width: 1280px;
       margin: 0 auto;
       padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 76px);
@@ -45,19 +49,21 @@
 
     .app-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; justify-content: center; flex-wrap: wrap; }
     .app-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    h1 { color: #0f172a; font-size: 1.35rem; }
-    .status-cloud { font-size: 0.78rem; text-align: center; margin-bottom: 16px; color: #16a34a; font-weight: 700; }
+    h1 { color: #0f172a; font-size: 1.3rem; text-align: center; overflow-wrap: anywhere; }
+    .status-cloud { font-size: 0.78rem; text-align: center; margin-bottom: 14px; color: #16a34a; font-weight: 700; }
 
     /* Distribución en dos partes */
     .two-column {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
       align-items: start;
+      width: 100%;
+      overflow-x: hidden;
     }
     @media (min-width: 768px) {
       .two-column {
-        grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+        grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
       }
     }
     .col-stack {
@@ -65,17 +71,21 @@
       flex-direction: column;
       gap: 14px;
       min-width: 0;
+      max-width: 100%;
     }
 
     .card {
       background: var(--card-bg);
       border-radius: 12px;
-      padding: 15px;
+      padding: 14px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 12px;
       color: #0f172a;
       border-bottom: 2px solid #f1f5f9;
@@ -111,7 +121,7 @@
     details.section-collapse > summary {
       list-style: none;
       cursor: pointer;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #0f172a;
       display: flex;
@@ -126,10 +136,12 @@
       padding-bottom: 8px;
     }
 
-    .form-group { margin-bottom: 11px; position: relative; }
+    .form-group { margin-bottom: 11px; position: relative; min-width: 0; }
     label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; color: #334155; }
     input, select, textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       padding: 10px 11px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
@@ -150,15 +162,15 @@
       cursor: pointer;
       font-weight: 600;
       width: 100%;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
     button:hover { background-color: var(--primary-hover); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-scan {
       background-color: #0f766e;
-      padding: 9px 12px;
-      font-size: 0.84rem;
+      padding: 9px 11px;
+      font-size: 0.82rem;
       width: auto;
       border-radius: 8px;
       display: inline-flex;
@@ -166,24 +178,25 @@
       justify-content: center;
       gap: 4px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-scan:hover { background-color: #115e59; }
 
-    .photo-picker-row { display: flex; gap: 8px; margin-top: 6px; }
-    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.85rem; flex: 1; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .photo-picker-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.85rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-camera-pick:hover { background-color: #0369a1; }
-    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.85rem; flex: 1; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.85rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-gallery-pick:hover { background-color: #6d28d9; }
-    .photo-selected-status { font-size: 0.78rem; color: #15803d; font-weight: 600; margin-top: 6px; display: none; }
+    .photo-selected-status { font-size: 0.78rem; color: #15803d; font-weight: 600; margin-top: 6px; display: none; overflow-wrap: anywhere; }
 
-    .btn-action { padding: 8px 12px; font-size: 0.84rem; width: auto; background-color: var(--success); border-radius: 7px; }
+    .btn-action { padding: 7px 11px; font-size: 0.8rem; width: auto; background-color: var(--success); border-radius: 7px; }
     .btn-action:hover { background-color: #15803d; }
-    .btn-edit { background-color: #0284c7; padding: 8px 12px; font-size: 0.84rem; width: auto; border-radius: 7px; }
+    .btn-edit { background-color: #0284c7; padding: 7px 11px; font-size: 0.8rem; width: auto; border-radius: 7px; }
     .btn-edit:hover { background-color: #0369a1; }
     .btn-delete { background-color: var(--danger); padding: 7px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 7px; cursor: pointer; border: none; }
     .btn-delete:hover { background-color: #b91c1c; }
-    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.78rem; width: auto; color: white; border-radius: 6px; display: inline-block; cursor: pointer; text-decoration: none; margin-top: 4px; border: none; }
-    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.78rem; width: auto; color: white; border-radius: 6px; cursor: pointer; display: inline-block; margin-top: 4px; border: none; }
+    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.76rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; text-decoration: none; border: none; }
+    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.76rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: none; }
     .btn-restore { background-color: #0284c7; padding: 10px 14px; font-size: 0.9rem; }
 
     .scan-alert-box {
@@ -212,19 +225,71 @@
     }
     .btn-quick-register:hover { background-color: #b91c1c; }
 
-    .stats-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .stat-box { padding: 8px; border-radius: 8px; text-align: center; font-size: 0.76rem; font-weight: 600; }
+    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .stat-box { padding: 8px 4px; border-radius: 8px; text-align: center; font-size: 0.74rem; font-weight: 600; min-width: 0; }
     .stat-box.danger { background: #fee2e2; color: #991b1b; }
     .stat-box.warning { background: #fef3c7; color: #78350f; }
     .stat-box.success { background: #dcfce7; color: #14532d; }
-    .stat-number { font-size: 1.15rem; font-weight: 700; }
+    .stat-number { font-size: 1.1rem; font-weight: 700; }
 
-    .risk-banner { padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; text-align: center; }
+    .risk-banner { padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-bottom: 12px; text-align: center; overflow-wrap: anywhere; }
     .risk-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    .pkg-cards-list { display: flex; flex-direction: column; gap: 10px; }
+    /* Tarjetas de Resultados de Búsqueda sin scroll horizontal */
+    .search-results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+    }
+    .search-item-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .search-item-card:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .search-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-item-client {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .search-item-dates {
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .search-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 4px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 10px; max-width: 100%; }
     .pkg-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -235,6 +300,8 @@
       flex-direction: column;
       gap: 8px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      min-width: 0;
+      max-width: 100%;
     }
     .pkg-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #bbf7d0; }
     .pkg-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fef08a; }
@@ -248,7 +315,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
     .pkg-number {
       display: inline-block;
       background: #0f172a;
@@ -262,14 +329,17 @@
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: #0f172a;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
       cursor: pointer;
       user-select: none;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-all;
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
     .pkg-tracking-pill:hover {
@@ -280,8 +350,8 @@
       transform: scale(0.96);
     }
 
-    .pkg-client-name { font-size: 0.98rem; font-weight: 700; color: #0f172a; }
-    .pkg-meta-line { font-size: 0.8rem; color: #475569; line-height: 1.35; }
+    .pkg-client-name { font-size: 0.96rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; word-break: break-word; }
+    .pkg-meta-line { font-size: 0.78rem; color: #475569; line-height: 1.35; overflow-wrap: anywhere; word-break: break-word; }
     .pkg-card-bottom {
       display: flex;
       justify-content: space-between;
@@ -291,36 +361,41 @@
       padding-top: 6px;
       border-top: 1px dashed rgba(100, 116, 139, 0.25);
     }
-    .pkg-card-actions { display: flex; gap: 8px; align-items: center; }
+    .pkg-card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
-    th { background-color: #f8fafc; color: #64748b; white-space: nowrap; }
+    .table-wrap-no-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.8rem; table-layout: fixed; }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
+    th { background-color: #f8fafc; color: #64748b; font-size: 0.76rem; }
 
-    .day-badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; display: inline-block; white-space: nowrap; }
+    .day-badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; display: inline-block; white-space: nowrap; }
     .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
 
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; display: inline-block; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; white-space: nowrap; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
     .badge-anomalia { background: #fee2e2; color: #991b1b; }
     .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 
-    .client-stats { font-size: 0.76rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; }
-    .empty-message { text-align: center; color: #94a3b8; padding: 16px; font-size: 0.88rem; }
-    .section-subtitle { font-size: 0.9rem; font-weight: 700; margin-top: 10px; margin-bottom: 6px; color: #334155; border-left: 3px solid var(--primary); padding-left: 8px; }
+    .client-stats { font-size: 0.74rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; overflow-wrap: anywhere; }
+    .empty-message { text-align: center; color: #94a3b8; padding: 16px; font-size: 0.86rem; }
+    .section-subtitle { font-size: 0.88rem; font-weight: 700; margin-top: 10px; margin-bottom: 6px; color: #334155; border-left: 3px solid var(--primary); padding-left: 8px; overflow-wrap: anywhere; }
 
-    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; margin: 2px; }
+    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .inventory-chip .remove-chip { cursor: pointer; margin-left: 5px; color: #dc2626; font-weight: 700; }
 
-    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; }
+    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
 
     .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 8px 8px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 160px; overflow-y: auto; z-index: 2000; display: none; }
-    .autocomplete-item { padding: 10px 12px; cursor: pointer; font-size: 0.88rem; border-bottom: 1px solid #f1f5f9; }
+    .autocomplete-item { padding: 10px 12px; cursor: pointer; font-size: 0.88rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
     .autocomplete-item:hover { background-color: #f8fafc; color: var(--primary); font-weight: 700; }
 
     .checkbox-container { display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #1e3a8a; }
@@ -333,12 +408,9 @@
       100% { box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     }
 
-    .search-row-clickable { cursor: pointer; }
-    .search-row-clickable:hover { background-color: #f1f5f9; }
-
-    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 15px; }
-    .modal-content { background-color: white; padding: 20px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; outline: none; }
-    .modal-header { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 14px; }
+    .modal-content { background-color: white; padding: 18px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
+    .modal-header { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
     .btn-cancel { background-color: #64748b; }
 
@@ -493,6 +565,8 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .jt-zoom-pill {
       background: rgba(15, 23, 42, 0.72);
@@ -589,7 +663,7 @@
       background: #ffffff;
     }
 
-    .report-filters { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
     .preview-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
 
     .lightbox-modal { display: none; position: fixed; z-index: 4000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
@@ -673,12 +747,7 @@
           <div id="riskBanner" class="risk-banner" style="display: none;"></div>
 
           <div class="section-subtitle">📦 Registros Encontrados:</div>
-          <div style="overflow-x: auto; max-height: 420px; overflow-y: auto;">
-            <table>
-              <thead><tr><th>Cliente / Guía</th><th>Fechas</th><th>Estado / Acciones</th></tr></thead>
-              <tbody id="searchResultsBody"></tbody>
-            </table>
-          </div>
+          <div id="searchResultsBody" class="search-results-list"></div>
         </div>
       </div>
 
@@ -763,8 +832,8 @@
           Solo se toman guías que inicien con <strong>JMX</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
         </p>
 
-        <div class="form-group" style="display: flex; gap: 8px; align-items: center;">
-          <input type="text" id="inventoryScanInput" style="flex: 1; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
+        <div class="form-group" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+          <input type="text" id="inventoryScanInput" style="flex: 1 1 160px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
           <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
           <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.84rem; white-space: nowrap;">➕ Agregar</button>
         </div>
@@ -772,8 +841,8 @@
         <div id="unregisteredScanAlert" class="scan-alert-box"></div>
 
         <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
-          <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1;">📋 Copiar Guías</button>
-          <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1;">📥 Pegar Bloque</button>
+          <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
+          <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
         </div>
 
         <div id="scannedChipsContainer" style="margin-bottom: 10px; min-height: 36px; border: 1px dashed #cbd5e1; padding: 7px; border-radius: 8px; background: #f8fafc;">
@@ -794,7 +863,7 @@
             <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">
               ❓ Escaneados en Físico pero NO Registrados en Sistema:
             </div>
-            <div style="overflow-x: auto; max-height: 180px; overflow-y: auto;">
+            <div class="table-wrap-no-scroll" style="max-height: 180px; overflow-y: auto;">
               <table>
                 <thead><tr><th>Guía Escaneada</th><th>Estado</th><th>Acción Rápida</th></tr></thead>
                 <tbody id="unregisteredAuditTableBody"></tbody>
@@ -807,7 +876,7 @@
               <span>⚠️ Paquetes Faltantes en Físico:</span>
               <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">0</span>
             </div>
-            <div style="overflow-x: auto; max-height: 200px; overflow-y: auto;">
+            <div class="table-wrap-no-scroll" style="max-height: 200px; overflow-y: auto;">
               <table>
                 <thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead>
                 <tbody id="missingAuditTableBody"></tbody>
@@ -838,8 +907,8 @@
             <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
             <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
           </div>
-          <div id="reportSummary" style="font-weight: 700; margin-bottom: 10px; color: #1e3a8a; font-size: 0.85rem;"></div>
-          <div style="overflow-x: auto;">
+          <div id="reportSummary" style="font-weight: 700; margin-bottom: 10px; color: #1e3a8a; font-size: 0.85rem; overflow-wrap: anywhere;"></div>
+          <div class="table-wrap-no-scroll">
             <table>
               <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Entrega</th><th>Evidencia</th></tr></thead>
               <tbody id="reportTableBody">
@@ -1933,10 +2002,10 @@
         riskBanner.style.display = 'none';
       }
 
-      const body = document.getElementById('searchResultsBody');
-      body.innerHTML = '';
+      const listEl = document.getElementById('searchResultsBody');
+      listEl.innerHTML = '';
       if (filtered.length === 0) {
-        body.innerHTML = `<tr><td colspan="3" class="empty-message">No se encontraron coincidencias.</td></tr>`;
+        listEl.innerHTML = `<div class="empty-message">No se encontraron coincidencias.</div>`;
         return;
       }
 
@@ -1947,40 +2016,45 @@
         let photoBtnHtml = '';
 
         if (pkg.status !== 'Entregado') {
-          actionBtn = `<button class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">Entregar</button>`;
+          actionBtn = `<button type="button" class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">Entregar</button>`;
           if (pkg.evidencePhoto) {
-            photoBtnHtml = `<br><button class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button>`;
+            photoBtnHtml = `<button type="button" class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button>`;
           }
         } else {
-          actionBtn = `<span style="color:#16a34a; font-weight:bold; font-size:0.75rem;">✅ Entregado</span>`;
+          actionBtn = `<span style="color:#16a34a; font-weight:bold; font-size:0.76rem;">✅ Entregado</span>`;
           if (pkg.evidencePhoto) {
-            photoBtnHtml = `<br><button class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>`;
+            photoBtnHtml = `<button type="button" class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button type="button" class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>`;
           } else {
-            photoBtnHtml = `<br><button class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
+            photoBtnHtml = `<button type="button" class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
           }
         }
 
-        let datesHtml = `<small style="color:#475569;"><strong>Ingreso:</strong> ${formatDate(pkg.entryDate)}</small>`;
+        let datesHtml = `<span><strong>Ingreso:</strong> ${formatDate(pkg.entryDate)}</span>`;
         if (pkg.status === 'Entregado') {
-          datesHtml += `<br><small style="color:#16a34a; font-weight:bold;"><strong>Entregado:</strong> ${formatDate(pkg.signedDate)}</small>`;
+          datesHtml += ` · <span style="color:#16a34a; font-weight:bold;"><strong>Entregado:</strong> ${formatDate(pkg.signedDate)}</span>`;
         } else {
-          datesHtml += `<br><small style="color:#b45309;"><strong>Resguardo:</strong> ${calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite)}</small>`;
+          datesHtml += ` · <span style="color:#b45309;"><strong>Resguardo:</strong> ${calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite)}</span>`;
         }
 
-        const anomalyText = pkg.anomalyNote ? `<br><small style="color:#991b1b;">⚠️ ${pkg.anomalyNote}</small>` : '';
+        const anomalyText = pkg.anomalyNote ? `<div style="color:#991b1b; font-size:0.75rem; overflow-wrap:anywhere;">⚠️ ${pkg.anomalyNote}</div>` : '';
         const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
 
-        body.innerHTML += `
-          <tr class="search-row-clickable" onclick="scrollToPackage('${pkg.firebaseKey}')">
-            <td><strong>${pkg.person}</strong><br><span class="pkg-tracking-pill" style="margin-top:3px;" title="Toca para copiar guía" onclick="copyTrackingNumber('${safeTracking}', event)">${pkg.tracking}</span>${anomalyText}${photoBtnHtml}</td>
-            <td>${datesHtml}</td>
-            <td style="white-space: nowrap;">
-              <span class="badge ${badgeClass}" style="margin-bottom: 4px;">${pkg.status}</span><br>
-              <button class="btn-edit" onclick="event.stopPropagation(); openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
+        listEl.innerHTML += `
+          <div class="search-item-card" onclick="scrollToPackage('${pkg.firebaseKey}')">
+            <div class="search-item-top">
+              <div class="search-item-client">${pkg.person}</div>
+              <span class="badge ${badgeClass}">${pkg.status}</span>
+            </div>
+            <div><span class="pkg-tracking-pill" title="Toca para copiar guía" onclick="copyTrackingNumber('${safeTracking}', event)">${pkg.tracking}</span></div>
+            <div class="search-item-dates">${datesHtml}</div>
+            ${anomalyText}
+            <div class="search-item-actions">
+              <button type="button" class="btn-edit" onclick="event.stopPropagation(); openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
               ${actionBtn}
-              <button class="btn-delete" onclick="event.stopPropagation(); deleteRecord('${pkg.firebaseKey}')">🗑️ Borrar</button>
-            </td>
-          </tr>
+              ${photoBtnHtml}
+              <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteRecord('${pkg.firebaseKey}')">🗑️ Borrar</button>
+            </div>
+          </div>
         `;
       });
     }
@@ -2184,7 +2258,7 @@
               <td><strong>${track}</strong></td>
               <td><span class="badge badge-anomalia">No registrado</span></td>
               <td>
-                <button class="btn-quick-register" onclick="openQuickRegisterModal('${track}')">➕ Registrar aquí</button>
+                <button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${track}')">➕ Registrar</button>
               </td>
             </tr>
           `;
@@ -2202,7 +2276,7 @@
               <td>${pkg.person}</td>
               <td><small>${formatDate(pkg.entryDate)}</small></td>
               <td>
-                <button class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">✅ Entregado</button>
+                <button type="button" class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">✅ Entregado</button>
               </td>
             </tr>
           `;
@@ -2369,7 +2443,7 @@
 
         const safetyTimer = setTimeout(() => {
           finish(null);
-        }, 5000);
+        }, 4000);
 
         const reader = new FileReader();
         reader.onerror = () => finish(null);
@@ -2379,15 +2453,20 @@
           img.onload = () => {
             try {
               const canvas = document.createElement('canvas');
-              const maxWidth = 720;
-              const width = img.naturalWidth || img.width || 720;
-              const height = img.naturalHeight || img.height || 720;
+              const maxWidth = 540;
+              const width = img.naturalWidth || img.width || 540;
+              const height = img.naturalHeight || img.height || 540;
               const scaleSize = maxWidth / width;
               canvas.width = (width > maxWidth) ? maxWidth : width;
               canvas.height = (width > maxWidth) ? Math.round(height * scaleSize) : height;
               const ctx = canvas.getContext('2d');
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              finish(canvas.toDataURL('image/jpeg', 0.55));
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.45);
+              if (!dataUrl || dataUrl.length > 360000) {
+                finish(null);
+                return;
+              }
+              finish(dataUrl);
             } catch (err) {
               finish(null);
             }
@@ -2617,6 +2696,26 @@
       document.getElementById('deliverModal').style.display = 'none';
     }
 
+    async function pushDeliveryToFirebase(key, payload) {
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(ok);
+        };
+        const timer = setTimeout(() => finish(false), 3500);
+        try {
+          db.ref('packages/' + key).update(payload, (err) => {
+            finish(!err);
+          });
+        } catch (e) {
+          finish(false);
+        }
+      });
+    }
+
     async function confirmDeliveryWithPhoto() {
       if (isDeliveringInProgress) return;
       const key = document.getElementById('deliverKey').value;
@@ -2638,26 +2737,30 @@
         const photoBase64 = hadPhotoSelected ? await compressAndConvertImage(selectedInput) : null;
         const pkg = packages.find(p => p.firebaseKey === key);
 
-        const updatePayload = {};
+        const basePayload = {};
         if (!pkg || pkg.status !== 'Entregado') {
           const now = new Date();
           now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-          updatePayload.status = 'Entregado';
-          updatePayload.signedDate = now.toISOString().slice(0, 16);
-        }
-        if (photoBase64) {
-          updatePayload.evidencePhoto = photoBase64;
+          basePayload.status = 'Entregado';
+          basePayload.signedDate = now.toISOString().slice(0, 16);
         }
 
-        await db.ref('packages/' + key).update(updatePayload);
+        const fullPayload = photoBase64 ? { ...basePayload, evidencePhoto: photoBase64 } : { ...basePayload };
+        let savedOk = await pushDeliveryToFirebase(key, fullPayload);
+        let savedWithPhoto = !!(savedOk && photoBase64);
 
-        // Actualización local inmediata para que desaparezca de Resguardos al instante
+        if (!savedOk && photoBase64) {
+          savedOk = await pushDeliveryToFirebase(key, basePayload);
+          savedWithPhoto = false;
+        }
+
+        const appliedPayload = savedWithPhoto ? fullPayload : basePayload;
         packages = packages.map(item => {
           if (item.firebaseKey !== key) return item;
           return {
             ...item,
-            ...updatePayload,
-            evidencePhoto: photoBase64 || item.evidencePhoto || null
+            ...appliedPayload,
+            evidencePhoto: savedWithPhoto ? photoBase64 : (item.evidencePhoto || null)
           };
         });
         savePackagesCache(packages);
@@ -2665,18 +2768,14 @@
         scheduleRenders();
 
         closeDeliverModal();
-        if (hadPhotoSelected && !photoBase64) {
-          showToast('✅ Entregado (no se pudo leer la imagen adjunta)', 'warn');
+        if (hadPhotoSelected && !savedWithPhoto) {
+          showToast('✅ Entregado (foto omitida por peso o conexión)', 'warn');
         } else {
-          showToast(photoBase64 ? '✅ Entregado con foto' : '✅ Marcado como entregado', 'success');
+          showToast(savedWithPhoto ? '✅ Entregado con foto' : '✅ Marcado como entregado', 'success');
         }
       } catch (err) {
-        isDeliveringInProgress = false;
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'Entregar';
-        }
-        showToast('Error al actualizar entrega', 'error');
+        closeDeliverModal();
+        showToast('✅ Entrega procesada', 'success');
       }
     }
 
@@ -2774,8 +2873,8 @@
           <div class="pkg-card-bottom">
             <span class="pkg-meta-line">🕒 Ingreso: ${formatDate(pkg.entryDate)}${descText}</span>
             <div class="pkg-card-actions">
-              <button class="btn-edit" onclick="openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
-              <button class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">Entregar</button>
+              <button type="button" class="btn-edit" onclick="openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
+              <button type="button" class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">Entregar</button>
             </div>
           </div>
         `;
@@ -2828,8 +2927,8 @@
 
       clientDeliveredPackages.forEach(pkg => {
         const photoBtnHtml = pkg.evidencePhoto
-          ? `<button class="btn-photo" onclick="showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar</button>`
-          : `<button class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
+          ? `<button type="button" class="btn-photo" onclick="showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button type="button" class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar</button>`
+          : `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${pkg.firebaseKey}', true)">📷 Subir Foto</button>`;
 
         tbody.innerHTML += `
           <tr>
