@@ -778,10 +778,10 @@
 
           <div class="form-group" id="trackingGroup">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
-              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX)</small></label>
+              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX + 12 dígitos)</small></label>
               <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
             </div>
-            <textarea id="trackingNum" placeholder="Ej: JMX101853945903..." oninput="updateTrackingPreview()"></textarea>
+            <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
             <div id="trackingPreview" style="margin-top: 4px;"></div>
           </div>
 
@@ -829,7 +829,7 @@
       <div class="card" style="border-left: 5px solid #0284c7;">
         <h2>🔍 Control de Inventario / Auditoría Física</h2>
         <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
-          Solo se toman guías que inicien con <strong>JMX</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
+          Solo se toman guías con formato <strong>JMX + 12 dígitos</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
         </p>
 
         <div class="form-group" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
@@ -957,7 +957,7 @@
       <div id="scannerStatus" class="jt-status-line">Enfocando código de barras / QR...</div>
 
       <div class="jt-manual-row">
-        <input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de número de guía" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}">
+        <input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de número de guía (JMX + 12 dígitos)" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}">
         <button type="button" class="jt-manual-ok" onclick="submitManualScannerCode()">OK</button>
       </div>
 
@@ -1037,7 +1037,7 @@
         <label>Motivo / Nota de Anomalía</label>
         <input type="text" id="editAnomalyNote" placeholder="Motivo de anomalía...">
       </div>
-      <div class="form-group"><label>Número de Guía</label><input type="text" id="editTracking"></div>
+      <div class="form-group"><label>Número de Guía (JMX + 12 dígitos)</label><input type="text" id="editTracking"></div>
       <div class="form-group"><label>Nombre del Propietario</label><input type="text" id="editPerson"></div>
       <div class="form-group"><label>Teléfono 1 (Principal)</label><input type="tel" id="editPhone"></div>
       <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="editAltPhone"></div>
@@ -1083,9 +1083,9 @@
   <div id="pasteModal" class="modal">
     <div class="modal-content" tabindex="-1">
       <div class="modal-header">📥 Pegar Bloque de Guías (Inventario)</div>
-      <p style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">Solo se agregarán las guías que inicien con <strong>JMX</strong>:</p>
+      <p style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">Solo se agregarán las guías con formato <strong>JMX + 12 dígitos</strong>:</p>
       <div class="form-group">
-        <textarea id="pasteTrackingsText" rows="6" placeholder="JMX101853945903, JMX601086349658..."></textarea>
+        <textarea id="pasteTrackingsText" rows="6" placeholder="JMX001009820094, JMX601086349658..."></textarea>
       </div>
       <div class="modal-actions">
         <button type="button" onclick="processPastedTrackings()">Procesar y Agregar</button>
@@ -1355,12 +1355,28 @@
       }, 2200);
     }
 
+    // Regla estricta: JMX + exactamente 12 dígitos
+    function extractStrictJmxCode(rawText) {
+      const text = String(rawText || '').trim().toUpperCase();
+      if (!text) return null;
+
+      // 1. Si es JSON (ej. {"ID":"48805302322","CCI":"JMX001009820094","T":"LM"})
+      if (text.startsWith('{') && text.endsWith('}')) {
+        try {
+          const parsed = JSON.parse(text);
+          const candidate = parsed.CCI || parsed.cci || parsed.tracking || parsed.waybill || '';
+          const matchJson = String(candidate).toUpperCase().match(/\bJMX\d{12}\b/);
+          if (matchJson) return matchJson[0];
+        } catch (e) {}
+      }
+
+      // 2. Buscar JMX + 12 dígitos en cualquier parte del texto escaneado
+      const match = text.match(/JMX\d{12}/);
+      return match ? match[0] : null;
+    }
+
     function normalizeJmxCode(rawCode) {
-      const clean = String(rawCode || '').trim().toUpperCase();
-      const match = clean.match(/JMX[A-Z0-9]+/);
-      if (match) return match[0];
-      if (clean.startsWith('JMX')) return clean;
-      return null;
+      return extractStrictJmxCode(rawCode);
     }
 
     function handleDeliverPhotoChange(input) {
@@ -1451,7 +1467,7 @@
     }
 
     function handleDetectedBarcodeText(rawText) {
-      const cleanRaw = String(rawText || '').trim().toUpperCase();
+      const cleanRaw = String(rawText || '').trim();
       if (!cleanRaw) return;
 
       const now = Date.now();
@@ -1461,30 +1477,37 @@
       lastScannedValue = cleanRaw;
       lastScannedTime = now;
 
-      if (scannerTarget === 'search') {
-        playScanFeedback(false);
-        closeBarcodeScanner();
-        document.getElementById('searchInput').value = cleanRaw;
-        executeSearch();
-        showToast(`🔍 Buscando: ${cleanRaw}`, 'success');
-        return;
-      }
+      const jmxCode = extractStrictJmxCode(cleanRaw);
 
-      const jmxCode = normalizeJmxCode(cleanRaw);
+      // Si NO contiene JMX + 12 dígitos (ej. código de barras corto o QR sin guía), se bloquea
       if (!jmxCode) {
         playScanFeedback(true);
         const statusEl = document.getElementById('scannerStatus');
-        if (statusEl) statusEl.textContent = `⛔ Ignorado (no inicia con JMX): ${cleanRaw}`;
-        showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        if (statusEl) {
+          statusEl.textContent = '⛔ Solo se acepta JMX + 12 números (se ignoró el código leído)';
+        }
+        showToast('⛔ Lectura ignorada: no contiene JMX + 12 números', 'error');
         return;
       }
 
       playScanFeedback(false);
 
+      if (scannerTarget === 'search') {
+        closeBarcodeScanner();
+        document.getElementById('searchInput').value = jmxCode;
+        executeSearch();
+        showToast(`🔍 Buscando: ${jmxCode}`, 'success');
+        return;
+      }
+
       if (scannerTarget === 'register') {
         const ta = document.getElementById('trackingNum');
         const current = ta.value.trim();
-        const existingLines = current.split(/[\n,;\s]+/).map(x => x.trim().toUpperCase());
+        const existingLines = current
+          .split(/[\n,;\s]+/)
+          .map(x => extractStrictJmxCode(x))
+          .filter(Boolean);
+
         if (!existingLines.includes(jmxCode)) {
           ta.value = current ? `${current}\n${jmxCode}` : jmxCode;
           updateTrackingPreview();
@@ -1494,7 +1517,7 @@
           showToast(`➕ Guía agregada: ${jmxCode}`, 'success');
         } else {
           const statusEl = document.getElementById('scannerStatus');
-          if (statusEl) statusEl.textContent = `✅ Agregada (${existingLines.filter(Boolean).length + 1}): ${jmxCode}`;
+          if (statusEl) statusEl.textContent = `✅ Agregada (${existingLines.length + 1}): ${jmxCode}`;
           showToast(`➕ Lote: ${jmxCode}`, 'success');
         }
       } else if (scannerTarget === 'inventory') {
@@ -1874,7 +1897,7 @@
     function openQuickRegisterModal(code) {
       const jmxCode = normalizeJmxCode(code);
       if (!jmxCode) {
-        showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error');
         return;
       }
       document.getElementById('quickTracking').value = jmxCode;
@@ -1897,7 +1920,7 @@
       e.preventDefault();
       const tracking = normalizeJmxCode(document.getElementById('quickTracking').value);
       if (!tracking) {
-        showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error');
         return;
       }
       const person = document.getElementById('quickPerson').value.trim();
@@ -2093,7 +2116,7 @@
     function addCodeToInventory(rawVal, silentToast = false) {
       const code = normalizeJmxCode(rawVal);
       if (!code) {
-        if (!silentToast) showToast('⛔ Solo se permiten guías que inicien con JMX', 'error');
+        if (!silentToast) showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error');
         return;
       }
 
@@ -2485,13 +2508,13 @@
 
       const invalidTrackings = rawTrackings.filter(t => !normalizeJmxCode(t));
       if (invalidTrackings.length > 0) {
-        showToast(`⛔ Solo se permiten guías que inicien con JMX (inválida: ${invalidTrackings.join(', ')})`, 'error');
+        showToast(`⛔ Solo se permiten guías JMX + 12 dígitos (inválida: ${invalidTrackings.join(', ')})`, 'error');
         return;
       }
 
       const cleanTrackings = rawTrackings.map(t => normalizeJmxCode(t));
       if (status !== 'Anomalía' && cleanTrackings.length === 0) {
-        showToast('Ingresa al menos una guía que inicie con JMX', 'warn');
+        showToast('Ingresa al menos una guía con formato JMX + 12 dígitos', 'warn');
         return;
       }
 
@@ -2623,7 +2646,7 @@
       const rawTracking = document.getElementById('editTracking').value.trim();
       const trackingVal = normalizeJmxCode(rawTracking);
       if (!trackingVal) {
-        showToast('⛔ La guía debe iniciar con JMX', 'error');
+        showToast('⛔ La guía debe tener formato JMX + 12 dígitos', 'error');
         return;
       }
 
