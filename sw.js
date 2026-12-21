@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paquetes-v3';
+const CACHE_NAME = 'paquetes-v4';
 const ASSETS = [
   './',
   './index.html',
