@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <title>Control de Paquetes y Reincidencias</title>
 
   <link rel="manifest" href="./manifest.json">
@@ -30,15 +30,13 @@
       --warning: #d97706;
       --danger: #dc2626;
       --ui-scale: 1;
-      --pinch-text-adjust: 1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     html {
-      font-size: calc(16px * var(--ui-scale) * var(--pinch-text-adjust));
+      font-size: calc(16px * var(--ui-scale));
       overflow-x: hidden;
       max-width: 100%;
-      -webkit-text-size-adjust: 100%;
     }
     body {
       background-color: var(--bg);
@@ -48,9 +46,8 @@
       max-width: 100%;
       margin: 0;
       padding-bottom: calc(env(safe-area-inset-bottom, 14px) + 78px);
-      line-height: 1.32;
+      line-height: 1.3;
       overflow-x: hidden;
-      touch-action: pan-y pinch-zoom;
     }
 
     #appViewport, #appStage {
@@ -58,13 +55,14 @@
       max-width: 100%;
       margin: 0;
       overflow-x: hidden;
+      zoom: 1;
     }
 
-    .top-bar-strip { background: #ffffff; border-bottom: 1px solid var(--border); padding: 9px 11px; }
-    .app-header { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 1.55rem; height: 1.55rem; object-fit: contain; border-radius: 5px; }
-    h1 { color: #0f172a; font-size: 1.12rem; text-align: center; }
-    .status-cloud { font-size: 0.78rem; text-align: center; color: #16a34a; font-weight: 700; }
+    .top-bar-strip { background: #ffffff; border-bottom: 1px solid var(--border); padding: 8px 10px; }
+    .app-header { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
+    .app-logo { width: 1.45rem; height: 1.45rem; object-fit: contain; border-radius: 5px; }
+    h1 { color: #0f172a; font-size: 1.05rem; text-align: center; }
+    .status-cloud { font-size: 0.74rem; text-align: center; color: #16a34a; font-weight: 700; }
 
     .two-column { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 5px 0; }
     .col-stack { display: flex; flex-direction: column; gap: 6px; width: 100%; }
@@ -72,14 +70,14 @@
     .card {
       background: var(--card-bg);
       border-radius: 4px;
-      padding: 10px 11px;
+      padding: 10px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       width: 100%;
       overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.04rem;
+      font-size: 1rem;
       margin-bottom: 7px;
       color: #0f172a;
       border-bottom: 1.5px solid #e2e8f0;
@@ -95,58 +93,58 @@
 
     .btn-jump-register {
       background-color: #16a34a; color: #ffffff; width: auto;
-      padding: 6px 10px; font-size: 0.82rem; border-radius: 5px;
+      padding: 5px 10px; font-size: 0.78rem; border-radius: 5px;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
     .btn-export-excel {
       background-color: #0f766e; color: #ffffff; width: auto;
-      padding: 6px 10px; font-size: 0.82rem; border-radius: 5px;
+      padding: 5px 10px; font-size: 0.78rem; border-radius: 5px;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
 
     details.section-collapse > summary {
-      list-style: none; cursor: pointer; font-size: 1.03rem; font-weight: 700; color: #0f172a;
+      list-style: none; cursor: pointer; font-size: 1rem; font-weight: 700; color: #0f172a;
       display: flex; justify-content: space-between; align-items: center; user-select: none;
     }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
     details.section-collapse[open] > summary { margin-bottom: 8px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 5px; }
 
     .form-group { margin-bottom: 8px; position: relative; min-width: 0; }
-    label { display: block; font-weight: 700; margin-bottom: 3px; font-size: 0.9rem; color: #1e293b; }
+    label { display: block; font-weight: 700; margin-bottom: 3px; font-size: 0.86rem; color: #1e293b; }
     input, select, textarea {
       width: 100%; max-width: 100%; min-width: 0;
-      padding: 9px 10px; border: 1.5px solid #94a3b8; border-radius: 6px;
-      font-size: 0.96rem; outline: none; background: #fff; color: #0f172a;
+      padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 6px;
+      font-size: 0.92rem; outline: none; background: #fff; color: #0f172a;
     }
-    textarea { resize: vertical; min-height: 60px; }
+    textarea { resize: vertical; min-height: 58px; }
 
     button {
       background-color: var(--primary); color: white; border: none;
-      padding: 9px 12px; border-radius: 6px; cursor: pointer;
-      font-weight: 700; width: 100%; font-size: 0.94rem;
+      padding: 8px 12px; border-radius: 6px; cursor: pointer;
+      font-weight: 700; width: 100%; font-size: 0.9rem;
     }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-scan {
-      background-color: #0f766e; padding: 9px 12px; font-size: 0.88rem;
+      background-color: #0f766e; padding: 8px 11px; font-size: 0.84rem;
       width: auto; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-    .btn-action { padding: 7px 12px; font-size: 0.86rem; width: auto; background-color: var(--success); border-radius: 5px; }
-    .btn-edit { background-color: #0284c7; padding: 7px 12px; font-size: 0.86rem; width: auto; border-radius: 5px; }
-    .btn-delete { background-color: var(--danger); padding: 7px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 5px; }
-    .btn-photo { background-color: #8b5cf6; padding: 7px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 5px; }
-    .btn-pkg-photo { background-color: #d97706; padding: 7px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 5px; }
-    .btn-upload-photo { background-color: #0284c7; padding: 7px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 5px; }
-    .btn-restore { background-color: #0284c7; padding: 9px 12px; font-size: 0.92rem; border-radius: 6px; }
+    .btn-action { padding: 6px 11px; font-size: 0.82rem; width: auto; background-color: var(--success); border-radius: 5px; }
+    .btn-edit { background-color: #0284c7; padding: 6px 11px; font-size: 0.82rem; width: auto; border-radius: 5px; }
+    .btn-delete { background-color: var(--danger); padding: 6px 10px; font-size: 0.82rem; width: auto; color: white; border-radius: 5px; }
+    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.82rem; width: auto; color: white; border-radius: 5px; }
+    .btn-pkg-photo { background-color: #d97706; padding: 6px 10px; font-size: 0.82rem; width: auto; color: white; border-radius: 5px; }
+    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.82rem; width: auto; color: white; border-radius: 5px; }
+    .btn-restore { background-color: #0284c7; padding: 9px 12px; font-size: 0.88rem; border-radius: 6px; }
 
     .photo-picker-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .photo-picker-row button { flex: 1 1 130px; padding: 8px 10px; font-size: 0.86rem; }
-    .photo-status-line { margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: #15803d; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .photo-picker-row button { flex: 1 1 130px; padding: 8px 10px; font-size: 0.84rem; }
+    .photo-status-line { margin-top: 4px; font-size: 0.8rem; font-weight: 700; color: #15803d; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .pkg-cards-list { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 6px; width: 100%; }
     .pkg-card {
       background: #ffffff; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b;
-      border-radius: 6px; padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; width: 100%;
+      border-radius: 6px; padding: 9px 10px; display: flex; flex-direction: column; gap: 4px; width: 100%;
     }
     .pkg-card.has-photo { cursor: pointer; }
     .pkg-card.has-photo:active { filter: brightness(0.97); }
@@ -157,26 +155,26 @@
 
     .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 800; padding: 2px 8px; border-radius: 4px; font-size: 0.82rem; }
+    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 800; padding: 2px 7px; border-radius: 4px; font-size: 0.78rem; }
     .pkg-tracking-pill {
       display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 800; font-size: 0.86rem; color: #0f172a; background: #ffffff;
+      font-weight: 800; font-size: 0.82rem; color: #0f172a; background: #ffffff;
       border: 1.5px solid #94a3b8; padding: 2px 8px; border-radius: 5px; cursor: pointer;
       overflow-wrap: anywhere; word-break: break-all; user-select: all;
     }
     .pkg-tracking-pill:active { background: #dbeafe; border-color: #2563eb; }
-    .pkg-client-name { font-size: 1.05rem; font-weight: 800; color: #0f172a; line-height: 1.22; overflow-wrap: anywhere; }
-    .pkg-meta-line { font-size: 0.86rem; color: #334155; line-height: 1.28; overflow-wrap: anywhere; }
+    .pkg-client-name { font-size: 0.98rem; font-weight: 800; color: #0f172a; line-height: 1.2; overflow-wrap: anywhere; }
+    .pkg-meta-line { font-size: 0.82rem; color: #334155; line-height: 1.25; overflow-wrap: anywhere; }
     .client-stats {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #1e293b;
       display: flex;
       flex-wrap: wrap;
       gap: 4px 8px;
       margin-top: 4px;
-      padding: 5px 7px;
-      background: rgba(255, 255, 255, 0.75);
+      padding: 4px 7px;
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.45);
       border-radius: 5px;
       width: 100%;
@@ -185,28 +183,28 @@
 
     .pkg-card-bottom {
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
-      padding-top: 6px; border-top: 1px dashed rgba(100, 116, 139, 0.35);
+      padding-top: 5px; border-top: 1px dashed rgba(100, 116, 139, 0.35);
     }
-    .pkg-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .pkg-card-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 
-    .day-badge { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.78rem; }
+    .day-badge { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.75rem; }
     .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
     .badge-anomalia { background: #fee2e2; color: #991b1b; }
-    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
-    .badge-purged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .badge-purged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 
     .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 7px; }
-    .stat-box { padding: 7px 4px; border-radius: 5px; text-align: center; font-size: 0.8rem; font-weight: 700; }
+    .stat-box { padding: 7px 4px; border-radius: 5px; text-align: center; font-size: 0.78rem; font-weight: 700; }
     .stat-box.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .stat-box.warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
     .stat-box.success { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
-    .stat-number { font-size: 1.15rem; font-weight: 800; }
+    .stat-number { font-size: 1.1rem; font-weight: 800; }
 
     .audit-summary-grid {
       display: grid;
@@ -215,19 +213,25 @@
       margin-bottom: 7px;
     }
     .audit-pill-box {
-      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
-      padding: 6px 7px; text-align: center; font-size: 0.78rem; font-weight: 700; color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 7px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1e293b;
     }
-    .audit-pill-box strong { display: block; font-size: 1.05rem; color: #0f172a; }
-    .audit-session-note { font-size: 0.78rem; color: #475569; margin-bottom: 6px; }
+    .audit-pill-box strong { display: block; font-size: 1rem; color: #0f172a; }
+    .audit-session-note { font-size: 0.74rem; color: #475569; margin-bottom: 6px; }
 
-    .risk-banner { padding: 7px 10px; border-radius: 5px; font-size: 0.88rem; font-weight: 700; margin-bottom: 7px; text-align: center; }
+    .risk-banner { padding: 7px 10px; border-radius: 5px; font-size: 0.84rem; font-weight: 700; margin-bottom: 7px; text-align: center; }
     .risk-low { background: #dcfce7; color: #166534; }
     .risk-medium { background: #fef3c7; color: #92400e; }
     .risk-high { background: #fee2e2; color: #991b1b; }
 
     .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 980px; overflow-y: auto; }
-    .search-count-note { font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .search-count-note { font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
     .search-item-card { position: relative; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 9px; display: flex; flex-direction: column; gap: 5px; }
     .search-item-card.has-photo { cursor: pointer; }
     .search-item-card.has-photo:active { filter: brightness(0.97); }
@@ -237,53 +241,106 @@
     .search-item-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fca5a5; }
     .search-item-card.status-delivered { background-color: #f8fafc; border-left-color: #16a34a; }
     .search-guide-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .search-corner-counter { display: inline-flex; align-items: center; font-weight: 900; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; }
-    .search-item-meta { font-size: 0.84rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
+    .search-corner-counter { display: inline-flex; align-items: center; font-weight: 900; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; }
+    .search-item-meta { font-size: 0.8rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
     .search-item-badges { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .search-item-actions { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 5px; border-top: 1px dashed #cbd5e1; }
 
-    .history-box { background: #f1f5f9; border-radius: 5px; padding: 5px 7px; font-size: 0.76rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
-    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; margin: 2px; word-break: break-all; }
-    .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; margin: 2px; word-break: break-all; }
-    .scan-alert-box { display: none; padding: 8px 10px; border-radius: 5px; margin-bottom: 6px; font-size: 0.88rem; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
-    .scan-alert-box.show { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 6px 10px; font-size: 0.82rem; border-radius: 5px; }
+    .history-box {
+      background: #f1f5f9;
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 0.74rem;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
 
-    .audit-missing-header { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 7px 9px; border-radius: 5px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 0.86rem; }
+    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 5px; font-size: 0.78rem; font-weight: 700; margin: 2px; word-break: break-all; }
+    .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 5px; font-size: 0.78rem; font-weight: 700; margin: 2px; word-break: break-all; }
+    .scan-alert-box { display: none; padding: 8px 10px; border-radius: 5px; margin-bottom: 6px; font-size: 0.84rem; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .scan-alert-box.show { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 6px 10px; font-size: 0.78rem; border-radius: 5px; }
+
+    .audit-missing-header {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 7px 9px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
     .table-wrap-no-scroll { width: 100%; overflow-x: hidden; }
-    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.84rem; table-layout: fixed; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.8rem; table-layout: fixed; }
     th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border: 1.5px solid #2563eb; border-top: none; border-radius: 0 0 8px 8px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); z-index: 2500; display: none; max-height: 240px; overflow-y: auto; }
+    .autocomplete-list {
+      position: absolute; top: 100%; left: 0; right: 0; background: #ffffff;
+      border: 1.5px solid #2563eb; border-top: none; border-radius: 0 0 8px 8px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); z-index: 2500; display: none; max-height: 240px; overflow-y: auto;
+    }
     .autocomplete-item { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
     .autocomplete-item:last-child { border-bottom: none; }
     .autocomplete-item:active, .autocomplete-item:hover { background: #eff6ff; }
-    .autocomplete-item-name { font-weight: 800; font-size: 0.92rem; color: #0f172a; }
-    .autocomplete-item-meta { font-size: 0.8rem; color: #475569; }
-    .checkbox-container { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 700; color: #1e3a8a; }
+    .autocomplete-item-name { font-weight: 800; font-size: 0.88rem; color: #0f172a; }
+    .autocomplete-item-meta { font-size: 0.76rem; color: #475569; }
+    .checkbox-container { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
     .checkbox-container input { width: auto; }
 
     .modal { display: none; position: fixed; z-index: 1000; inset: 0; background-color: rgba(0,0,0,0.55); justify-content: center; align-items: center; padding: 10px; }
     .modal-content { background: #fff; padding: 14px; border-radius: 8px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
-    .modal-header { font-size: 1.06rem; font-weight: 800; margin-bottom: 9px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+    .modal-header { font-size: 1.02rem; font-weight: 800; margin-bottom: 9px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
     .modal-actions { display: flex; gap: 8px; margin-top: 10px; }
     .btn-cancel { background-color: #64748b; }
 
-    #deliverModal .modal-content { width: 96vw; max-width: 680px; padding: 20px 18px; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; }
+    #deliverModal .modal-content {
+      width: 96vw; max-width: 680px; padding: 20px 18px; min-height: 270px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
 
-    .jt-scanner-screen { display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #000000; z-index: 3600; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .jt-scanner-screen {
+      display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      background: #000000; z-index: 3600; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
     .jt-scanner-screen.active { display: flex; }
     .jt-scanner-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000000; }
-    .jt-top-bar { position: relative; z-index: 3; padding: calc(env(safe-area-inset-top, 12px) + 14px) 16px 14px; background: rgba(15, 23, 42, 0.88); display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff; }
+
+    .jt-top-bar {
+      position: relative; z-index: 3;
+      padding: calc(env(safe-area-inset-top, 12px) + 14px) 16px 14px;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff;
+    }
     .jt-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
     .jt-back-btn { background: transparent; color: #ffffff; font-size: 1.8rem; line-height: 1; padding: 4px 8px; width: auto; }
     .jt-top-title { font-size: 1.15rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .jt-scan-counter-pill { display: inline-flex; align-items: center; gap: 5px; background: #16a34a; color: #ffffff; border: 1.5px solid #86efac; border-radius: 999px; padding: 4px 10px; font-size: 0.84rem; font-weight: 900; white-space: nowrap; }
+    .jt-scan-counter-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #16a34a; color: #ffffff; border: 1.5px solid #86efac;
+      border-radius: 999px; padding: 4px 10px; font-size: 0.84rem; font-weight: 900; white-space: nowrap;
+    }
     .jt-top-actions { display: flex; align-items: center; gap: 8px; }
-    .jt-lens-btn { background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.35); color: #fff; border-radius: 999px; padding: 7px 11px; font-size: 0.84rem; font-weight: 800; width: auto; white-space: nowrap; }
-    .jt-flash-btn { width: 50px; height: 50px; min-width: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255,255,255,0.4); color: #ffffff; font-size: 1.45rem; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .jt-lens-btn {
+      background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.35);
+      color: #fff; border-radius: 999px; padding: 7px 11px; font-size: 0.84rem; font-weight: 800; width: auto; white-space: nowrap;
+    }
+    .jt-flash-btn {
+      width: 50px; height: 50px; min-width: 50px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255,255,255,0.4);
+      color: #ffffff; font-size: 1.45rem; display: flex; align-items: center; justify-content: center; padding: 0;
+    }
     .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 18px rgba(250, 204, 21, 0.95); }
+
     .jt-scan-area-wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px; pointer-events: none; }
     .jt-viewfinder { position: relative; width: 98.5%; max-width: none; height: 300px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42); }
     .jt-corner { position: absolute; width: 42px; height: 36px; border-color: #ef4444; border-style: solid; }
@@ -293,10 +350,16 @@
     .jt-corner.br { bottom: 0; right: 0; border-width: 0 5px 5px 0; }
     .jt-scan-beam { position: absolute; left: 6px; right: 6px; top: 12%; height: 3px; background: #ef4444; animation: jtSweep 2s ease-in-out infinite alternate; }
     @keyframes jtSweep { 0% { top: 12%; } 100% { top: 86%; } }
+
     .jt-zoom-row { pointer-events: auto; margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .jt-zoom-pill { background: rgba(15, 23, 42, 0.85); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 8px 14px; font-size: 0.92rem; font-weight: 800; width: auto; }
     .jt-zoom-pill.active-zoom { background: #ef4444; border-color: #ef4444; }
-    .jt-bottom-panel { position: relative; z-index: 3; background: rgba(0, 0, 0, 0.94); padding: 14px 16px calc(env(safe-area-inset-bottom, 14px) + 14px); display: flex; flex-direction: column; gap: 12px; }
+
+    .jt-bottom-panel {
+      position: relative; z-index: 3; background: rgba(0, 0, 0, 0.94);
+      padding: 14px 16px calc(env(safe-area-inset-bottom, 14px) + 14px);
+      display: flex; flex-direction: column; gap: 12px;
+    }
     .jt-status-line { text-align: center; font-size: 1.08rem; color: #fde047; font-weight: 800; }
     .jt-status-line.status-warn { color: #fca5a5; }
     .jt-status-line.status-ok { color: #86efac; }
@@ -308,20 +371,41 @@
     .jt-mode-tab.active { color: #ffffff; }
     .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 34px; height: 4px; background: #ef4444; }
 
-    #toastBanner { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-180px); background: #0f172a; color: #ffffff; padding: 12px 18px; border-radius: 8px; font-size: 1rem; font-weight: 800; z-index: 5200; transition: transform 0.25s ease; max-width: 94vw; text-align: center; pointer-events: none; }
+    #toastBanner {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-180px);
+      background: #0f172a; color: #ffffff; padding: 12px 18px; border-radius: 8px;
+      font-size: 1rem; font-weight: 800; z-index: 5200; transition: transform 0.25s ease;
+      max-width: 94vw; text-align: center; pointer-events: none;
+    }
     #toastBanner.show { transform: translateX(-50%) translateY(0); }
     #toastBanner.toast-success { background: #15803d; }
     #toastBanner.toast-warn { background: #b45309; }
     #toastBanner.toast-error { background: #b91c1c; }
 
-    .lightbox-modal { display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 5000; background: rgba(0, 0, 0, 0.96); justify-content: center; align-items: center; padding: env(safe-area-inset-top, 12px) 8px env(safe-area-inset-bottom, 12px); overflow: auto; }
+    .lightbox-modal {
+      display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      z-index: 5000; background: rgba(0, 0, 0, 0.96); justify-content: center; align-items: center;
+      padding: env(safe-area-inset-top, 12px) 8px env(safe-area-inset-bottom, 12px); overflow: auto; zoom: 1;
+    }
     .lightbox-modal.active { display: flex; }
-    .lightbox-close-btn { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 10px); right: 12px; z-index: 5010; width: auto; padding: 8px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 0.92rem; }
-    .lightbox-caption { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 12px); left: 12px; z-index: 5010; max-width: calc(100vw - 125px); padding: 6px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lightbox-modal img { width: 100%; height: 100%; max-width: 100vw; max-height: 100dvh; object-fit: contain; cursor: pointer; }
+    .lightbox-close-btn {
+      position: fixed; top: calc(env(safe-area-inset-top, 12px) + 10px); right: 12px; z-index: 5010;
+      width: auto; padding: 8px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 0.92rem;
+    }
+    .lightbox-caption {
+      position: fixed; top: calc(env(safe-area-inset-top, 12px) + 12px); left: 12px; z-index: 5010;
+      max-width: calc(100vw - 125px); padding: 6px 11px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 0.82rem; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox-modal img {
+      width: 100%; height: 100%; max-width: 100vw; max-height: 100dvh; object-fit: contain; cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
   <div id="toastBanner"></div>
 
   <div id="appViewport">
@@ -342,6 +426,7 @@
               <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
               <button type="button" class="btn-scan" onclick="openBarcodeScanner('search')">📷 Escanear</button>
             </div>
+
             <div id="searchResults" style="display: none; margin-top: 8px;">
               <div class="stats-container">
                 <div class="stat-box danger"><div>🚨 Anomalías</div><div class="stat-number" id="statAnomalies">0</div></div>
@@ -357,14 +442,47 @@
             <details id="registerCollapse" class="section-collapse">
               <summary>➕ Registrar Paquete(s) / Anomalía <span>▾</span></summary>
               <form id="packageForm" autocomplete="off">
-                <div class="form-group"><label>Estado del Registro</label><select id="status" onchange="togglePackagePhotoSection()"><option value="Resguardado">En Resguardo (Pide guardar en bodega)</option><option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option><option value="Entregado">Entregado / Firmado</option></select></div>
-                <div class="form-group"><label>Teléfono 1 (Principal)</label><input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="showClientSuggestions('phone')" onfocus="showClientSuggestions('phone')" autocomplete="off"><div id="phoneSuggestions" class="autocomplete-list"></div></div>
-                <div class="form-group"><label>Nombre de la persona</label><input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="showClientSuggestions('name')" onfocus="showClientSuggestions('name')" autocomplete="off"><div id="nameSuggestions" class="autocomplete-list"></div></div>
-                <div class="form-group" id="trackingGroup"><div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;"><label style="margin-bottom: 0;">Número(s) de Guía (JMX + 12 dígitos)</label><button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button></div><textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea><div id="trackingPreview"></div></div>
-                <div class="form-group" id="registerPkgPhotoGroup"><label>Foto del Paquete para Identificar en Resguardo (se borra al entregar)</label><input type="file" id="regPkgCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleRegisterPkgPhotoChange(this)"><input type="file" id="regPkgGalleryInput" accept="image/*" style="display:none;" onchange="handleRegisterPkgPhotoChange(this)"><div class="photo-picker-row"><button type="button" style="background:#d97706;" onclick="document.getElementById('regPkgCameraInput').click()">📷 Foto Paquete</button><button type="button" style="background:#0284c7;" onclick="document.getElementById('regPkgGalleryInput').click()">🖼️ Subir Foto</button></div><div id="regPkgPhotoStatus" class="photo-status-line"></div></div>
+                <div class="form-group">
+                  <label>Estado del Registro</label>
+                  <select id="status" onchange="togglePackagePhotoSection()">
+                    <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
+                    <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
+                    <option value="Entregado">Entregado / Firmado</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Teléfono 1 (Principal)</label>
+                  <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="showClientSuggestions('phone')" onfocus="showClientSuggestions('phone')" autocomplete="off">
+                  <div id="phoneSuggestions" class="autocomplete-list"></div>
+                </div>
+                <div class="form-group">
+                  <label>Nombre de la persona</label>
+                  <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="showClientSuggestions('name')" onfocus="showClientSuggestions('name')" autocomplete="off">
+                  <div id="nameSuggestions" class="autocomplete-list"></div>
+                </div>
+                <div class="form-group" id="trackingGroup">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
+                    <label style="margin-bottom: 0;">Número(s) de Guía (JMX + 12 dígitos)</label>
+                    <button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button>
+                  </div>
+                  <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
+                  <div id="trackingPreview"></div>
+                </div>
+                <div class="form-group" id="registerPkgPhotoGroup">
+                  <label>Foto del Paquete para Identificar en Resguardo (se borra al entregar)</label>
+                  <input type="file" id="regPkgCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleRegisterPkgPhotoChange(this)">
+                  <input type="file" id="regPkgGalleryInput" accept="image/*" style="display:none;" onchange="handleRegisterPkgPhotoChange(this)">
+                  <div class="photo-picker-row">
+                    <button type="button" style="background:#d97706;" onclick="document.getElementById('regPkgCameraInput').click()">📷 Foto Paquete</button>
+                    <button type="button" style="background:#0284c7;" onclick="document.getElementById('regPkgGalleryInput').click()">🖼️ Subir Foto</button>
+                  </div>
+                  <div id="regPkgPhotoStatus" class="photo-status-line"></div>
+                </div>
                 <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone"></div>
                 <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3"></div>
-                <div class="form-group" id="indefiniteResguardoGroup"><label class="checkbox-container"><input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido</label></div>
+                <div class="form-group" id="indefiniteResguardoGroup">
+                  <label class="checkbox-container"><input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido</label>
+                </div>
                 <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
                 <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
               </form>
@@ -405,8 +523,16 @@
                 <div class="audit-pill-box">⚠️ No reg.<strong id="auditTotalUnreg">0</strong></div>
                 <div class="audit-pill-box">❌ Faltantes<strong id="countMissingTop">0</strong></div>
               </div>
-              <div id="unregisteredAuditContainer" style="display:none; margin-bottom:8px;"><table><thead><tr><th>Guía</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="unregisteredAuditTableBody"></tbody></table></div>
-              <div id="missingAuditContainer" style="display:none;"><div class="audit-missing-header"><span>❌ Faltantes en bodega (no escaneados): <span id="countMissing">0</span></span><button type="button" class="btn-export-excel" onclick="exportMissingAuditToExcel()">📥 Faltantes Excel</button></div><table><thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead><tbody id="missingAuditTableBody"></tbody></table></div>
+              <div id="unregisteredAuditContainer" style="display:none; margin-bottom:8px;">
+                <table><thead><tr><th>Guía</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="unregisteredAuditTableBody"></tbody></table>
+              </div>
+              <div id="missingAuditContainer" style="display:none;">
+                <div class="audit-missing-header">
+                  <span>❌ Faltantes en bodega (no escaneados): <span id="countMissing">0</span></span>
+                  <button type="button" class="btn-export-excel" onclick="exportMissingAuditToExcel()">📥 Faltantes Excel</button>
+                </div>
+                <table><thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead><tbody id="missingAuditTableBody"></tbody></table>
+              </div>
             </div>
           </div>
 
@@ -416,7 +542,7 @@
               <div class="section-header-right">
                 <button type="button" class="btn-export-excel" onclick="exportResguardoToExcel()">📥 Descargar Excel</button>
                 <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
-                <span style="background:#2563eb; color:#fff; padding:4px 9px; border-radius:5px; font-size:0.82rem;" id="activeResguardoCount">Total: 0</span>
+                <span style="background:#2563eb; color:#fff; padding:4px 9px; border-radius:5px; font-size:0.78rem;" id="activeResguardoCount">Total: 0</span>
               </div>
             </h2>
             <div id="generalCardsContainer" class="pkg-cards-list"></div>
@@ -427,7 +553,9 @@
               <summary>📊 Reporte e Histórico Entregados por Cliente <span>▾</span></summary>
               <div class="form-group"><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
               <div id="reportSummary" style="font-weight:700; margin-bottom:6px;"></div>
-              <div class="table-wrap-no-scroll"><table><thead><tr><th>Guía</th><th>Cliente</th><th>Fecha</th><th>Foto</th></tr></thead><tbody id="reportTableBody"></tbody></table></div>
+              <div class="table-wrap-no-scroll">
+                <table><thead><tr><th>Guía</th><th>Cliente</th><th>Fecha</th><th>Foto</th></tr></thead><tbody id="reportTableBody"></tbody></table>
+              </div>
             </details>
           </div>
         </div>
@@ -435,32 +563,164 @@
     </div>
   </div>
 
-  <!-- Escáner, Modales y Lightbox (sin cambios respecto a la versión anterior) -->
-  <div id="scannerModal" class="jt-scanner-screen"><video id="scannerVideo" class="jt-scanner-video" playsinline muted></video><canvas id="scannerWorkCanvas" style="display: none;"></canvas><div class="jt-top-bar"><div class="jt-top-left"><button type="button" class="jt-back-btn" onclick="closeBarcodeScanner()" aria-label="Volver">←</button><span class="jt-top-title" id="scannerModalTitle">Buscar guía por escáner</span><span id="scannerCounterBadge" class="jt-scan-counter-pill" style="display:none;">0 paquetes escaneados</span></div><div class="jt-top-actions"><button type="button" id="lensSwitchBtn" class="jt-lens-btn" onclick="switchCameraLens()">Lente 1</button><button type="button" id="torchBtn" class="jt-flash-btn" onclick="toggleTorch()" aria-label="Linterna">⚡</button></div></div><div class="jt-scan-area-wrap"><div class="jt-viewfinder"><div class="jt-corner tl"></div><div class="jt-corner tr"></div><div class="jt-corner bl"></div><div class="jt-corner br"></div><div class="jt-scan-beam"></div></div><div class="jt-zoom-row"><button type="button" class="jt-zoom-pill active-zoom" data-zoom="1" onclick="setCameraZoom(1)">1.0x</button><button type="button" class="jt-zoom-pill" data-zoom="1.5" onclick="setCameraZoom(1.5)">1.5x</button><button type="button" class="jt-zoom-pill" data-zoom="2.2" onclick="setCameraZoom(2.2)">2.2x</button></div></div><div class="jt-bottom-panel"><div id="scannerStatus" class="jt-status-line">Escáner ultrarrápido listo (QR y Barras)</div><div class="jt-manual-row"><input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de guía (JMX + 12 dígitos)" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}"><button type="button" class="jt-manual-ok" onclick="submitManualScannerCode()">OK</button></div><div class="jt-mode-tabs"><button type="button" id="tabScanSingle" class="jt-mode-tab active" onclick="setScannerBatchMode(false)">Escaneo individual</button><button type="button" id="tabScanBatch" class="jt-mode-tab" onclick="setScannerBatchMode(true)">Escaneo por lote</button></div></div></div>
-  <div id="deliverModal" class="modal"><div class="modal-content"><div class="modal-header" id="deliverModalTitle">📦 Entregar Paquete</div><input type="hidden" id="deliverKey"><div class="form-group"><label>Evidencia de Entrega (reemplaza y borra la foto de identificación del paquete)</label><input type="file" id="deliverCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleDeliverPhotoChange(this)"><input type="file" id="deliverGalleryInput" accept="image/*" style="display:none;" onchange="handleDeliverPhotoChange(this)"><div style="display:flex; gap:6px;"><button type="button" style="background:#0284c7;" onclick="document.getElementById('deliverCameraInput').click()">📷 Tomar Foto</button><button type="button" style="background:#7c3aed;" onclick="document.getElementById('deliverGalleryInput').click()">🖼️ Subir Foto</button></div><div id="deliverPhotoStatus" style="margin-top:6px; font-weight:700; color:#15803d;"></div></div><div class="modal-actions"><button type="button" id="confirmDeliverBtn" onclick="confirmDeliveryWithPhoto()">Entregar</button><button type="button" class="btn-cancel" onclick="closeDeliverModal()">Cancelar</button></div></div></div>
-  <div id="editModal" class="modal"><div class="modal-content"><div class="modal-header">✏️ Editar Registro</div><input type="hidden" id="editKey"><div class="form-group"><label>Estado</label><select id="editStatus"><option value="Resguardado">Resguardado</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div><div class="form-group"><label>Guía</label><input type="text" id="editTracking"></div><div class="form-group"><label>Nombre</label><input type="text" id="editPerson"></div><div class="form-group"><label>Teléfono 1</label><input type="tel" id="editPhone"></div><div class="form-group"><label>Teléfono 2</label><input type="tel" id="editAltPhone"></div><div class="form-group"><label>Teléfono 3</label><input type="tel" id="editPhone3"></div><div class="form-group"><label>Foto de identificación del paquete (resguardo)</label><input type="file" id="editPkgCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleEditPkgPhotoChange(this)"><input type="file" id="editPkgGalleryInput" accept="image/*" style="display:none;" onchange="handleEditPkgPhotoChange(this)"><div class="photo-picker-row"><button type="button" style="background:#d97706;" onclick="document.getElementById('editPkgCameraInput').click()">📷 Tomar Foto</button><button type="button" style="background:#0284c7;" onclick="document.getElementById('editPkgGalleryInput').click()">🖼️ Subir Foto</button></div><div id="editPkgPhotoStatus" class="photo-status-line"></div></div><div class="form-group"><label class="checkbox-container"><input type="checkbox" id="editIsIndefinite"> ♾️ Indefinido</label></div><div class="form-group"><label>Fecha</label><input type="datetime-local" id="editEntryDate"></div><div class="modal-actions"><button type="button" id="saveEditBtn" onclick="savePackageEdit()">Guardar</button><button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button></div></div></div>
-  <div id="quickRegisterModal" class="modal"><div class="modal-content"><div class="modal-header">🚨 Registrar Paquete No Registrado</div><form id="quickRegisterForm"><div class="form-group"><label>Guía</label><input type="text" id="quickTracking" readonly></div><div class="form-group"><label>Teléfono 1</label><input type="tel" id="quickPhone" required></div><div class="form-group"><label>Nombre</label><input type="text" id="quickPerson" required></div><div class="form-group"><label>Estado</label><select id="quickStatus"><option value="Resguardado">Resguardado</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div><div class="modal-actions"><button type="submit">Guardar</button><button type="button" class="btn-cancel" onclick="closeQuickRegisterModal()">Cancelar</button></div></form></div></div>
-  <div id="pasteModal" class="modal"><div class="modal-content"><div class="modal-header">📥 Pegar Guías</div><textarea id="pasteTrackingsText" rows="6"></textarea><div class="modal-actions"><button type="button" onclick="processPastedTrackings()">Agregar</button><button type="button" class="btn-cancel" onclick="closePasteModal()">Cancelar</button></div></div></div>
-  <div id="lightboxModal" class="lightbox-modal" onclick="handleLightboxBackdropClick(event)"><div id="lightboxCaption" class="lightbox-caption" onclick="event.stopPropagation()"></div><button type="button" class="lightbox-close-btn" onclick="closeLightbox(event)">✕ Cerrar</button><img id="lightboxImage" src="" onclick="handleLightboxImageClick(event)"></div>
+  <!-- Escáner Pantalla Completa -->
+  <div id="scannerModal" class="jt-scanner-screen">
+    <video id="scannerVideo" class="jt-scanner-video" playsinline muted></video>
+    <canvas id="scannerWorkCanvas" style="display: none;"></canvas>
+    <div class="jt-top-bar">
+      <div class="jt-top-left">
+        <button type="button" class="jt-back-btn" onclick="closeBarcodeScanner()" aria-label="Volver">←</button>
+        <span class="jt-top-title" id="scannerModalTitle">Buscar guía por escáner</span>
+        <span id="scannerCounterBadge" class="jt-scan-counter-pill" style="display:none;">0 paquetes escaneados</span>
+      </div>
+      <div class="jt-top-actions">
+        <button type="button" id="lensSwitchBtn" class="jt-lens-btn" onclick="switchCameraLens()">Lente 1</button>
+        <button type="button" id="torchBtn" class="jt-flash-btn" onclick="toggleTorch()" aria-label="Linterna">⚡</button>
+      </div>
+    </div>
+    <div class="jt-scan-area-wrap">
+      <div class="jt-viewfinder">
+        <div class="jt-corner tl"></div><div class="jt-corner tr"></div><div class="jt-corner bl"></div><div class="jt-corner br"></div>
+        <div class="jt-scan-beam"></div>
+      </div>
+      <div class="jt-zoom-row">
+        <button type="button" class="jt-zoom-pill active-zoom" data-zoom="1" onclick="setCameraZoom(1)">1.0x</button>
+        <button type="button" class="jt-zoom-pill" data-zoom="1.5" onclick="setCameraZoom(1.5)">1.5x</button>
+        <button type="button" class="jt-zoom-pill" data-zoom="2.2" onclick="setCameraZoom(2.2)">2.2x</button>
+      </div>
+    </div>
+    <div class="jt-bottom-panel">
+      <div id="scannerStatus" class="jt-status-line">Escáner ultrarrápido listo (QR y Barras)</div>
+      <div class="jt-manual-row">
+        <input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de guía (JMX + 12 dígitos)" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}">
+        <button type="button" class="jt-manual-ok" onclick="submitManualScannerCode()">OK</button>
+      </div>
+      <div class="jt-mode-tabs">
+        <button type="button" id="tabScanSingle" class="jt-mode-tab active" onclick="setScannerBatchMode(false)">Escaneo individual</button>
+        <button type="button" id="tabScanBatch" class="jt-mode-tab" onclick="setScannerBatchMode(true)">Escaneo por lote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modales -->
+  <div id="deliverModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header" id="deliverModalTitle">📦 Entregar Paquete</div>
+      <input type="hidden" id="deliverKey">
+      <div class="form-group">
+        <label>Evidencia de Entrega (reemplaza y borra la foto de identificación del paquete)</label>
+        <input type="file" id="deliverCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleDeliverPhotoChange(this)">
+        <input type="file" id="deliverGalleryInput" accept="image/*" style="display:none;" onchange="handleDeliverPhotoChange(this)">
+        <div style="display:flex; gap:6px;">
+          <button type="button" style="background:#0284c7;" onclick="document.getElementById('deliverCameraInput').click()">📷 Tomar Foto</button>
+          <button type="button" style="background:#7c3aed;" onclick="document.getElementById('deliverGalleryInput').click()">🖼️ Subir Foto</button>
+        </div>
+        <div id="deliverPhotoStatus" style="margin-top:6px; font-weight:700; color:#15803d;"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="confirmDeliverBtn" onclick="confirmDeliveryWithPhoto()">Entregar</button>
+        <button type="button" class="btn-cancel" onclick="closeDeliverModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">✏️ Editar Registro</div>
+      <input type="hidden" id="editKey">
+      <div class="form-group"><label>Estado</label><select id="editStatus"><option value="Resguardado">Resguardado</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div>
+      <div class="form-group"><label>Guía</label><input type="text" id="editTracking"></div>
+      <div class="form-group"><label>Nombre</label><input type="text" id="editPerson"></div>
+      <div class="form-group"><label>Teléfono 1</label><input type="tel" id="editPhone"></div>
+      <div class="form-group"><label>Teléfono 2</label><input type="tel" id="editAltPhone"></div>
+      <div class="form-group"><label>Teléfono 3</label><input type="tel" id="editPhone3"></div>
+      <div class="form-group">
+        <label>Foto de identificación del paquete (resguardo)</label>
+        <input type="file" id="editPkgCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleEditPkgPhotoChange(this)">
+        <input type="file" id="editPkgGalleryInput" accept="image/*" style="display:none;" onchange="handleEditPkgPhotoChange(this)">
+        <div class="photo-picker-row">
+          <button type="button" style="background:#d97706;" onclick="document.getElementById('editPkgCameraInput').click()">📷 Tomar Foto</button>
+          <button type="button" style="background:#0284c7;" onclick="document.getElementById('editPkgGalleryInput').click()">🖼️ Subir Foto</button>
+        </div>
+        <div id="editPkgPhotoStatus" class="photo-status-line"></div>
+      </div>
+      <div class="form-group"><label class="checkbox-container"><input type="checkbox" id="editIsIndefinite"> ♾️ Indefinido</label></div>
+      <div class="form-group"><label>Fecha</label><input type="datetime-local" id="editEntryDate"></div>
+      <div class="modal-actions"><button type="button" id="saveEditBtn" onclick="savePackageEdit()">Guardar</button><button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button></div>
+    </div>
+  </div>
+
+  <div id="quickRegisterModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">🚨 Registrar Paquete No Registrado</div>
+      <form id="quickRegisterForm">
+        <div class="form-group"><label>Guía</label><input type="text" id="quickTracking" readonly></div>
+        <div class="form-group"><label>Teléfono 1</label><input type="tel" id="quickPhone" required></div>
+        <div class="form-group"><label>Nombre</label><input type="text" id="quickPerson" required></div>
+        <div class="form-group"><label>Estado</label><select id="quickStatus"><option value="Resguardado">Resguardado</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div>
+        <div class="modal-actions"><button type="submit">Guardar</button><button type="button" class="btn-cancel" onclick="closeQuickRegisterModal()">Cancelar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="pasteModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">📥 Pegar Guías</div>
+      <textarea id="pasteTrackingsText" rows="6"></textarea>
+      <div class="modal-actions"><button type="button" onclick="processPastedTrackings()">Agregar</button><button type="button" class="btn-cancel" onclick="closePasteModal()">Cancelar</button></div>
+    </div>
+  </div>
+
+  <div id="lightboxModal" class="lightbox-modal" onclick="handleLightboxBackdropClick(event)">
+    <div id="lightboxCaption" class="lightbox-caption" onclick="event.stopPropagation()"></div>
+    <button type="button" class="lightbox-close-btn" onclick="closeLightbox(event)">✕ Cerrar</button>
+    <img id="lightboxImage" src="" onclick="handleLightboxImageClick(event)">
+  </div>
 
   <script>
-    // Conserva tu firebaseConfig y lógica existente; solo reemplaza applyAutoViewportScale y listeners:
+    const firebaseConfig = {
+      apiKey: "AIzaSyBnRRdSKC6v4LV0b9rTmyI1c9P-_A-sP-o",
+      authDomain: "resguardo-paquetes.firebaseapp.com",
+      databaseURL: "https://resguardo-paquetes-default-rtdb.firebaseio.com",
+      projectId: "resguardo-paquetes",
+      storageBucket: "resguardo-paquetes.appspot.com",
+      messagingSenderId: "794612391176",
+      appId: "1:794612391176:web:b98c637f1e6b3eb7213426",
+      measurementId: "G-FET9HKB7PW"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
+    const AUDIT_DISMISSED_KEY = 'auditDismissedMissingKeysV1';
+    const AUDIT_SESSION_KEY = 'auditSessionMetaV1';
+    const MAX_PHOTO_BASE64_LENGTH = 550000;
+    const PHOTO_RETENTION_DAYS = 60;
+    const PHOTO_RETENTION_MS = PHOTO_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+    const ACTOR_LABEL = 'Oskar Macías';
+
+    let packages = [], lastPackagesSnapshotHash = '';
+    let packageByTrackingMap = new Map(), clientMetricsMap = new Map(), clientDirectory = [];
+    let scannedPhysicalTrackings = new Set();
+    let auditDismissedKeys = new Set();
+    let lastAuditMissingKeys = [];
+    let auditHasRun = false;
+    let photoPurgeInFlight = false;
+    let backCameras = [], currentCameraIndex = 0;
+    let activeStream = null, activeVideoTrack = null, torchEnabled = false;
+    let scannerTarget = null, scannerBatchMode = false;
+    let codeReader = null, zxingCanvasReader = null, nativeBarcodeDetector = null, fastScanLoopId = null;
+    let activeDeliverPhotoInput = null, activeRegPkgPhotoInput = null, activeEditPkgPhotoInput = null;
+    let clearEditPkgPhotoRequested = false, isDeliveringInProgress = false, isSavingFormInProgress = false, purgedDescriptionDone = false;
+    let lastScannedValue = '', lastScannedTime = 0, lastVoicePhrase = '', lastVoiceTime = 0, toastTimeout = null, audioCtx = null;
+
     function applyAutoViewportScale() {
-      const vv = window.visualViewport;
-      const vw = (vv && vv.width) || window.innerWidth || 412;
-      const pinchScale = (vv && vv.scale) || 1;
-
-      // Amplía en pantallas anchas/densas como S24 Ultra sin reducir el otro teléfono
-      let baseScale = 1;
-      if (vw >= 820) baseScale = 1.32;
-      else if (vw >= 680) baseScale = 1.24;
-      else if (vw < 350) baseScale = 0.96;
-
-      // Al pellizcar, compensa suavemente para evitar que el texto se dispare
-      const pinchAdjust = pinchScale > 1.05 ? Math.max(0.75, 1 / Math.sqrt(pinchScale)) : 1;
-
-      document.documentElement.style.setProperty('--ui-scale', baseScale.toFixed(3));
-      document.documentElement.style.setProperty('--pinch-text-adjust', pinchAdjust.toFixed(3));
+      const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || 412;
+      // En la segunda imagen el layout cabe cómodo en ~412px; solo reajustamos si hay un desfase marcado
+      let scale = 1;
+      if (vw > 720) scale = 1.08;
+      else if (vw < 350) scale = 0.92;
+      document.documentElement.style.setProperty('--ui-scale', scale.toFixed(3));
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -469,10 +729,970 @@
       window.addEventListener('orientationchange', applyAutoViewportScale, { passive: true });
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', applyAutoViewportScale, { passive: true });
-        window.visualViewport.addEventListener('scroll', applyAutoViewportScale, { passive: true });
       }
-      // ... resto de tu inicialización ...
+
+      setCurrentDate();
+      togglePackagePhotoSection();
+      loadCachedPackagesInstantly();
+      loadDismissedAuditKeys();
+      listenToFirebase();
+      const savedInv = localStorage.getItem('scannedPhysicalTrackings');
+      if (savedInv) {
+        try { JSON.parse(savedInv).forEach(t => { const n = extractStrictJmxCode(t); if (n) scannedPhysicalTrackings.add(n); }); renderScannedChips(); } catch (e) {}
+      }
+      renderAuditSessionMeta();
+      updateScannerCounterBadge();
+      document.getElementById('quickRegisterForm').addEventListener('submit', handleQuickRegisterSubmit);
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#phone') && !e.target.closest('#phoneSuggestions')) hideSuggestions('phoneSuggestions');
+        if (!e.target.closest('#personName') && !e.target.closest('#nameSuggestions')) hideSuggestions('nameSuggestions');
+      });
     });
+
+    function togglePackagePhotoSection() {
+      const status = document.getElementById('status').value;
+      const grp = document.getElementById('registerPkgPhotoGroup');
+      if (grp) grp.style.display = status === 'Entregado' ? 'none' : 'block';
+    }
+
+    function handleRegisterPkgPhotoChange(inp) {
+      if (inp.files && inp.files[0]) {
+        activeRegPkgPhotoInput = inp;
+        const other = inp.id === 'regPkgCameraInput' ? document.getElementById('regPkgGalleryInput') : document.getElementById('regPkgCameraInput');
+        if (other) other.value = '';
+        renderRegPkgPhotoStatus(inp.files[0].name);
+      }
+    }
+    function renderRegPkgPhotoStatus(name) {
+      const el = document.getElementById('regPkgPhotoStatus');
+      if (!el) return;
+      if (!name) { el.innerHTML = ''; return; }
+      el.innerHTML = `<span>✅ Paquete: ${escapeHtml(name)}</span> <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="clearRegisterPkgPhoto()">Quitar</button>`;
+    }
+    function clearRegisterPkgPhoto() {
+      activeRegPkgPhotoInput = null;
+      document.getElementById('regPkgCameraInput').value = '';
+      document.getElementById('regPkgGalleryInput').value = '';
+      renderRegPkgPhotoStatus('');
+    }
+
+    function handleEditPkgPhotoChange(inp) {
+      if (inp.files && inp.files[0]) {
+        activeEditPkgPhotoInput = inp;
+        clearEditPkgPhotoRequested = false;
+        const other = inp.id === 'editPkgCameraInput' ? document.getElementById('editPkgGalleryInput') : document.getElementById('editPkgCameraInput');
+        if (other) other.value = '';
+        renderEditPkgPhotoStatus(`✅ Nueva foto: ${inp.files[0].name}`, true);
+      }
+    }
+    function requestClearEditPkgPhoto() {
+      activeEditPkgPhotoInput = null;
+      document.getElementById('editPkgCameraInput').value = '';
+      document.getElementById('editPkgGalleryInput').value = '';
+      clearEditPkgPhotoRequested = true;
+      renderEditPkgPhotoStatus('🗑️ Se borrará la foto del paquete al guardar', false);
+    }
+    function renderEditPkgPhotoStatus(text, showClear) {
+      const el = document.getElementById('editPkgPhotoStatus');
+      if (!el) return;
+      if (!text) { el.innerHTML = ''; return; }
+      el.innerHTML = `<span>${escapeHtml(text)}</span>${showClear ? ` <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="requestClearEditPkgPhoto()">Quitar</button>` : ''}`;
+    }
+
+    function normalizePhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (digits.length > 10 && digits.startsWith('52')) return digits.slice(2);
+      return digits;
+    }
+
+    function buildAuditLogEntry(action, detail = '') {
+      return { action, detail, actor: ACTOR_LABEL, at: new Date().toISOString() };
+    }
+
+    function appendAuditLog(firebaseKey, action, detail = '') {
+      if (!firebaseKey) return;
+      db.ref(`packages/${firebaseKey}/auditLogs`).push(buildAuditLogEntry(action, detail)).catch(() => {});
+    }
+
+    function saveAuditSessionMeta() {
+      const meta = {
+        date: new Date().toISOString().slice(0, 10),
+        updatedAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+        count: scannedPhysicalTrackings.size
+      };
+      try { localStorage.setItem(AUDIT_SESSION_KEY, JSON.stringify(meta)); } catch (e) {}
+      renderAuditSessionMeta(meta);
+    }
+
+    function renderAuditSessionMeta(override) {
+      const el = document.getElementById('auditSessionMeta');
+      if (!el) return;
+      let meta = override;
+      if (!meta) {
+        try { meta = JSON.parse(localStorage.getItem(AUDIT_SESSION_KEY) || 'null'); } catch (e) {}
+      }
+      if (!meta) { el.textContent = 'Corte: sin guardar'; return; }
+      const today = new Date().toISOString().slice(0, 10);
+      const tag = meta.date === today ? 'Turno de hoy' : `Corte ${meta.date}`;
+      el.textContent = `${tag} · ${meta.count || scannedPhysicalTrackings.size} escaneadas · Últ. ${meta.updatedAt || '--:--'}`;
+    }
+
+    async function purgeExpiredDeliveryPhotos(forceNotify = false) {
+      if (photoPurgeInFlight || !packages.length) return;
+      const nowMs = Date.now();
+      const expired = packages.filter(p => {
+        if (p.status !== 'Entregado' || !p.evidencePhoto) return false;
+        const refDate = p.signedDate || p.entryDate;
+        if (!refDate) return false;
+        const refMs = new Date(refDate).getTime();
+        if (Number.isNaN(refMs)) return false;
+        return (nowMs - refMs) >= PHOTO_RETENTION_MS;
+      });
+      if (!expired.length) return;
+
+      photoPurgeInFlight = true;
+      const updates = {};
+      expired.forEach(p => {
+        updates[`${p.firebaseKey}/evidencePhoto`] = null;
+        updates[`${p.firebaseKey}/photoPurgedAt`] = new Date().toISOString();
+      });
+
+      try {
+        await db.ref('packages').update(updates);
+        expired.forEach(p => appendAuditLog(p.firebaseKey, 'FOTO_PURGADA_60D', 'Evidencia eliminada tras 60 días; registro conservado.'));
+        if (forceNotify || expired.length) showToast(`🧹 Se purgaron ${expired.length} fotos de +60 días`, 'success');
+      } catch (e) {} finally { photoPurgeInFlight = false; }
+    }
+
+    function getDaysInResguardoNumber(p) {
+      if (p.isIndefinite) return null;
+      if (!p.entryDate) return 0;
+      const start = new Date(p.entryDate);
+      if (Number.isNaN(start.getTime())) return 0;
+      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+      const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
+      const diff = Math.round((todayStart - entryStart) / 86400000);
+      return diff < 0 ? 0 : diff;
+    }
+
+    function buildResguardoRowsSorted() {
+      const active = packages.filter(p => p.status === 'Resguardado');
+      const sorted = active.slice().sort((a, b) => {
+        const da = getDaysInResguardoNumber(a), db = getDaysInResguardoNumber(b);
+        if (da === null && db === null) return 0;
+        if (da === null) return 1;
+        if (db === null) return -1;
+        if (da !== db) return da - db;
+        return new Date(b.entryDate || 0) - new Date(a.entryDate || 0);
+      });
+      return sorted.map(p => {
+        const days = getDaysInResguardoNumber(p);
+        return {
+          'Nombre': p.person || '',
+          'Número de Guía': p.tracking || '',
+          'Teléfono': p.phone || '',
+          'Fecha de Ingreso': formatDate(p.entryDate),
+          'Días en Resguardo': days === null ? 'Indefinido' : days
+        };
+      });
+    }
+
+    function exportResguardoToExcel() {
+      const rows = buildResguardoRowsSorted();
+      if (!rows.length) { showToast('No hay paquetes en resguardo para exportar', 'warn'); return; }
+      const buckets = { '0-1 días': 0, '2-6 días': 0, '7-9 días': 0, '10+ días': 0, 'Indefinido': 0 };
+      rows.forEach(r => {
+        const d = r['Días en Resguardo'];
+        if (d === 'Indefinido') buckets['Indefinido']++;
+        else if (d <= 1) buckets['0-1 días']++;
+        else if (d <= 6) buckets['2-6 días']++;
+        else if (d <= 9) buckets['7-9 días']++;
+        else buckets['10+ días']++;
+      });
+      const summaryRows = Object.keys(buckets).map(k => ({ 'Rango': k, 'Cantidad': buckets[k] }));
+      summaryRows.push({ 'Rango': 'Total Activos', 'Cantidad': rows.length });
+      const today = new Date().toISOString().slice(0, 10);
+      if (typeof XLSX !== 'undefined') {
+        const ws = XLSX.utils.json_to_sheet(rows);
+        ws['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 18 }];
+        const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
+        wsSummary['!cols'] = [{ wch: 20 }, { wch: 14 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Resguardo');
+        XLSX.utils.book_append_sheet(wb, wsSummary, 'Resumen_Dias');
+        XLSX.writeFile(wb, `Resguardo_Paquetes_${today}.xlsx`);
+        showToast(`✅ Excel descargado (${rows.length} paquetes)`, 'success');
+      }
+    }
+
+    function exportMissingAuditToExcel() {
+      const missing = lastAuditMissingKeys
+        .map(k => packages.find(p => p.firebaseKey === k))
+        .filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
+      if (!missing.length) { showToast('No hay faltantes para exportar', 'warn'); return; }
+      const rows = missing.map(p => {
+        const d = getDaysInResguardoNumber(p);
+        return { 'Nombre': p.person || '', 'Número de Guía': p.tracking || '', 'Teléfono': p.phone || '', 'Fecha de Ingreso': formatDate(p.entryDate), 'Días en Resguardo': d === null ? 'Indefinido' : d };
+      });
+      const today = new Date().toISOString().slice(0, 10);
+      if (typeof XLSX !== 'undefined') {
+        const ws = XLSX.utils.json_to_sheet(rows);
+        ws['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 18 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Faltantes_Auditoria');
+        XLSX.writeFile(wb, `Faltantes_Auditoria_${today}.xlsx`);
+        showToast(`✅ Faltantes exportados (${rows.length})`, 'success');
+      }
+    }
+
+    function loadDismissedAuditKeys() {
+      try { const raw = sessionStorage.getItem(AUDIT_DISMISSED_KEY); if (raw) JSON.parse(raw).forEach(k => { if (k) auditDismissedKeys.add(String(k)); }); } catch (e) {}
+    }
+    function saveDismissedAuditKeys() {
+      try { sessionStorage.setItem(AUDIT_DISMISSED_KEY, JSON.stringify(Array.from(auditDismissedKeys))); } catch (e) {}
+    }
+
+    function updateScannerCounterBadge() {
+      const badge = document.getElementById('scannerCounterBadge');
+      if (!badge) return;
+      if (scannerTarget !== 'inventory') { badge.style.display = 'none'; return; }
+      const n = scannedPhysicalTrackings.size;
+      badge.textContent = `${n} ${n === 1 ? 'paquete escaneado' : 'paquetes escaneados'}`;
+      badge.style.display = 'inline-flex';
+    }
+
+    function setScannerStatusLine(text, tone = '') {
+      const el = document.getElementById('scannerStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'jt-status-line' + (tone === 'warn' ? ' status-warn' : (tone === 'ok' ? ' status-ok' : ''));
+    }
+
+    function speakPhrase(phrase, minGapMs = 1500) {
+      const now = Date.now();
+      if (phrase === lastVoicePhrase && now - lastVoiceTime < minGapMs) return;
+      lastVoicePhrase = phrase; lastVoiceTime = now;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = 'es-MX'; utter.rate = 1.05; utter.volume = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+    function speakRepeatedGuide() { speakPhrase('guía repetida', 1500); }
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.className = type === 'success' ? 'toast-success' : (type === 'warn' ? 'toast-warn' : (type === 'error' ? 'toast-error' : ''));
+      void el.offsetWidth; el.classList.add('show');
+      clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyTrackingCode(rawCode, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const code = String(rawCode || '').trim();
+      if (!code) return;
+      const done = () => { if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} } showToast(`📋 Guía copiada: ${code}`, 'success'); };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyText(code, done));
+      else fallbackCopyText(code, done);
+    }
+
+    function fallbackCopyText(text, onDone) {
+      try {
+        const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-9999px'; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        if (onDone) onDone();
+      } catch (e) { showToast('⛔ No se pudo copiar la guía', 'error'); }
+    }
+
+    function playScanBeep(isError = false) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(isError ? [90, 50, 90] : 55);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = isError ? 320 : 1320; gain.gain.value = 0.09;
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
+      } catch (e) {}
+    }
+
+    function extractStrictJmxCode(raw) {
+      const text = String(raw || '').trim().toUpperCase();
+      if (!text) return null;
+      if (text.startsWith('{') && text.endsWith('}')) {
+        try { const p = JSON.parse(text); const m = String(p.CCI || p.cci || p.tracking || p.waybill || '').toUpperCase().match(/\bJMX\d{12}\b/); if (m) return m[0]; } catch (e) {}
+      }
+      const m = text.match(/JMX\d{12}/);
+      return m ? m[0] : null;
+    }
+
+    function loadCachedPackagesInstantly() {
+      try {
+        const raw = localStorage.getItem(PACKAGES_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          packages = parsed.map(({ description, evidencePhoto, packagePhoto, ...rest }) => rest);
+          rebuildIndexes(); renderGeneralCards(); renderScannedChips();
+        }
+      } catch (e) {}
+    }
+
+    function savePackagesCache(list) {
+      try { localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(list.map(({ description, evidencePhoto, packagePhoto, ...r }) => r))); } catch (e) {}
+    }
+
+    function purgeLegacyDescriptionsInFirebase(data) {
+      if (purgedDescriptionDone || !data || typeof data !== 'object') return;
+      purgedDescriptionDone = true;
+      const updates = {};
+      Object.keys(data).forEach((key) => { if (data[key] && Object.prototype.hasOwnProperty.call(data[key], 'description')) updates[`${key}/description`] = null; });
+      if (Object.keys(updates).length) db.ref('packages').update(updates).catch(() => {});
+    }
+
+    function listenToFirebase() {
+      db.ref('packages').on('value', (snap) => {
+        const data = snap.val();
+        purgeLegacyDescriptionsInFirebase(data);
+        const ser = JSON.stringify(data || {});
+        if (ser === lastPackagesSnapshotHash) return;
+        lastPackagesSnapshotHash = ser;
+        packages = data ? Object.keys(data).map(k => { const { description, ...clean } = data[k] || {}; return { firebaseKey: k, ...clean }; }) : [];
+        savePackagesCache(packages);
+        rebuildIndexes(); renderGeneralCards(); renderScannedChips(); executeSearch(); generateClientReport();
+        if (auditHasRun) renderMissingAuditRows();
+        purgeExpiredDeliveryPhotos(false);
+      });
+    }
+
+    function rebuildIndexes() {
+      packageByTrackingMap.clear(); clientMetricsMap.clear(); clientDirectory = [];
+      const grouped = new Map();
+      packages.forEach(p => {
+        const t = String(p.tracking || '').trim().toUpperCase();
+        if (t && !packageByTrackingMap.has(t)) packageByTrackingMap.set(t, p);
+        const normPhone = normalizePhone(p.phone);
+        const k = normPhone ? `tel_${normPhone}` : ((p.person || '').trim().toLowerCase() || `pkg_${p.firebaseKey}`);
+        if (!grouped.has(k)) grouped.set(k, []);
+        grouped.get(k).push(p);
+      });
+      grouped.forEach((list, k) => {
+        const phones = new Set(), alt = new Set(), dates = new Set(), names = new Set();
+        let ent = 0, anom = 0, resg = 0, bestName = '';
+        list.forEach(p => {
+          if (p.person && String(p.person).trim()) { names.add(String(p.person).trim().toLowerCase()); if (String(p.person).trim().length > bestName.length) bestName = String(p.person).trim(); }
+          if (p.phone) phones.add(String(p.phone).trim());
+          if (p.altPhone) alt.add(String(p.altPhone).trim());
+          if (p.phone3) alt.add(String(p.phone3).trim());
+          if (p.status === 'Entregado') ent++;
+          if (p.status === 'Anomalía' || p.anomalyDate) anom++;
+          if (p.status === 'Resguardado') { resg++; if (p.entryDate) dates.add(p.entryDate.slice(0, 10)); }
+        });
+        const arr = Array.from(phones), mainPhone = arr[0] || list[0].phone || '';
+        const sec = Array.from(alt).filter(x => x && x !== mainPhone);
+        const allPhones = [mainPhone, ...sec, ...arr.slice(1)].filter(Boolean);
+        clientMetricsMap.set(k, { mainPhone: mainPhone || '---', secondaryPhones: sec, deliveredCount: ent, anomalyCount: anom, activeResguardoCount: resg, resguardoDaysCount: dates.size, hasNameCollision: names.size > 1 });
+        if (bestName || mainPhone) {
+          clientDirectory.push({ key: k, name: bestName || 'Sin nombre', phone: mainPhone, altPhone: sec[0] || '', phone3: sec[1] || '', searchPhones: allPhones.map(normalizePhone).join(' '), searchName: (bestName || '').toLowerCase(), total: list.length });
+        }
+      });
+    }
+
+    function getClientMetricForPackage(p) {
+      const normPhone = normalizePhone(p.phone);
+      const k = normPhone ? `tel_${normPhone}` : ((p.person || '').trim().toLowerCase() || `pkg_${p.firebaseKey}`);
+      return clientMetricsMap.get(k) || { mainPhone: p.phone || '---', secondaryPhones: [], deliveredCount: 0, anomalyCount: 0, activeResguardoCount: 0, resguardoDaysCount: 0, hasNameCollision: false };
+    }
+
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function hideSuggestions(listId) { const box = document.getElementById(listId); if (box) box.style.display = 'none'; }
+
+    function showClientSuggestions(field) {
+      const isPhone = field === 'phone';
+      const input = document.getElementById(isPhone ? 'phone' : 'personName');
+      const box = document.getElementById(isPhone ? 'phoneSuggestions' : 'nameSuggestions');
+      hideSuggestions(isPhone ? 'nameSuggestions' : 'phoneSuggestions');
+      const q = (input.value || '').trim().toLowerCase();
+      if (q.length < 2) { box.style.display = 'none'; return; }
+      const qDigits = normalizePhone(q);
+      const matches = clientDirectory.filter(c => isPhone ? (qDigits ? c.searchPhones.replace(/\D/g, '').includes(qDigits) : c.searchPhones.includes(q)) : c.searchName.includes(q)).slice(0, 5);
+      if (!matches.length) { box.style.display = 'none'; return; }
+      box.innerHTML = matches.map((c, idx) => {
+        const extra = [c.altPhone, c.phone3].filter(Boolean).join(', ');
+        return `<div class="autocomplete-item" onclick="selectClientSuggestion('${field}', ${idx})"><span class="autocomplete-item-name">${escapeHtml(c.name)}</span><span class="autocomplete-item-meta">📱 ${escapeHtml(c.phone || '---')}${extra ? ` · Alt: ${escapeHtml(extra)}` : ''} · ${c.total} reg.</span></div>`;
+      }).join('');
+      box._matches = matches; box.style.display = 'block';
+    }
+
+    function selectClientSuggestion(field, idx) {
+      const box = document.getElementById(field === 'phone' ? 'phoneSuggestions' : 'nameSuggestions');
+      const c = box && box._matches ? box._matches[idx] : null;
+      if (!c) return;
+      document.getElementById('phone').value = c.phone || ''; document.getElementById('personName').value = c.name || '';
+      document.getElementById('altPhone').value = c.altPhone || ''; document.getElementById('phone3').value = c.phone3 || '';
+      hideSuggestions('phoneSuggestions'); hideSuggestions('nameSuggestions');
+      showToast(`✅ Datos cargados: ${c.name}`, 'success');
+      const el = document.getElementById('trackingNum'); if (el) el.focus();
+    }
+
+    function buildZxingHints() {
+      const hints = new Map();
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      if (ZXing.DecodeHintType.ALSO_INVERTED) hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
+      return hints;
+    }
+
+    async function initNativeDetector() {
+      if (!('BarcodeDetector' in window)) return null;
+      try { return new BarcodeDetector({ formats: ['code_128', 'code_39', 'qr_code', 'data_matrix', 'ean_13'] }); } catch (e) { return null; }
+    }
+
+    function stopHighSensitivityLoop() { if (fastScanLoopId) { clearInterval(fastScanLoopId); fastScanLoopId = null; } }
+    function startHighSensitivityLoop(videoEl) {
+      stopHighSensitivityLoop();
+      const canvas = document.getElementById('scannerWorkCanvas'), ctx = canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+      let busy = false, frameStep = 0;
+      fastScanLoopId = setInterval(async () => {
+        if (busy || !videoEl || videoEl.readyState < 2) return;
+        const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
+        if (!vw || !vh) return;
+        busy = true; frameStep++;
+        try {
+          if (nativeBarcodeDetector) {
+            const hits = await nativeBarcodeDetector.detect(videoEl);
+            if (hits && hits.length) { for (const h of hits) { if (h && h.rawValue) { handleDetectedBarcodeText(h.rawValue); busy = false; return; } } }
+          }
+          if (canvas && ctx && zxingCanvasReader && typeof ZXing !== 'undefined') {
+            const cropW = Math.round(vw * 0.985), cropH = Math.round(vh * 0.72);
+            canvas.width = cropW; canvas.height = cropH;
+            ctx.filter = frameStep % 2 === 0 ? 'contrast(1.55) grayscale(1)' : 'none';
+            ctx.drawImage(videoEl, Math.round((vw - cropW) / 2), Math.round((vh - cropH) / 2), cropW, cropH, 0, 0, cropW, cropH);
+            const res = zxingCanvasReader.decodeBitmap(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(canvas))));
+            if (res && res.getText()) handleDetectedBarcodeText(res.getText());
+          }
+        } catch (e) {} finally { busy = false; }
+      }, 50);
+    }
+
+    async function discoverBackCameras() {
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const vids = devices.filter(d => d.kind === 'videoinput');
+        const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label));
+        backCameras = rear.length ? rear : vids;
+      } catch (e) { backCameras = []; }
+    }
+
+    async function openBarcodeScanner(target) {
+      scannerTarget = target; torchEnabled = false; lastScannedValue = ''; lastScannedTime = 0;
+      document.getElementById('torchBtn').classList.remove('flash-on');
+      document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
+      setScannerBatchMode(target === 'inventory'); updateScannerCounterBadge();
+      document.getElementById('scannerModal').classList.add('active');
+      nativeBarcodeDetector = await initNativeDetector();
+      if (typeof ZXing !== 'undefined') { zxingCanvasReader = new ZXing.MultiFormatReader(); zxingCanvasReader.setHints(buildZxingHints()); }
+      await discoverBackCameras(); await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStreamOnly();
+      const videoEl = document.getElementById('scannerVideo'), lensBtn = document.getElementById('lensSwitchBtn');
+      const chosen = backCameras[currentCameraIndex] || null;
+      lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: chosen && chosen.deviceId ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } } : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+        videoEl.srcObject = activeStream; await videoEl.play();
+        activeVideoTrack = activeStream.getVideoTracks()[0] || null;
+        startHighSensitivityLoop(videoEl); setScannerStatusLine('Apunta al QR o código de barras');
+      } catch (e) { setScannerStatusLine('No se pudo abrir la cámara', 'warn'); }
+    }
+
+    async function switchCameraLens() { if (backCameras.length <= 1) return; currentCameraIndex = (currentCameraIndex + 1) % backCameras.length; await startCameraStream(); }
+    async function toggleTorch() {
+      const btn = document.getElementById('torchBtn'), track = activeVideoTrack || (activeStream && activeStream.getVideoTracks()[0]);
+      if (!track) return;
+      const nextState = !torchEnabled;
+      try { await track.applyConstraints({ advanced: [{ torch: nextState }] }); torchEnabled = nextState; btn.classList.toggle('flash-on', torchEnabled); } catch (e) { showToast('Flash bloqueado', 'warn'); }
+    }
+    function stopCameraStreamOnly() {
+      stopHighSensitivityLoop();
+      if (activeStream) activeStream.getTracks().forEach(t => t.stop());
+      const v = document.getElementById('scannerVideo'); if (v && v.srcObject) { v.srcObject.getTracks().forEach(t => t.stop()); v.srcObject = null; }
+      activeStream = null; activeVideoTrack = null;
+    }
+    function closeBarcodeScanner() { stopCameraStreamOnly(); scannerTarget = null; updateScannerCounterBadge(); document.getElementById('scannerModal').classList.remove('active'); }
+    function setScannerBatchMode(isBatch) { scannerBatchMode = !!isBatch; document.getElementById('tabScanSingle').classList.toggle('active', !scannerBatchMode); document.getElementById('tabScanBatch').classList.toggle('active', scannerBatchMode); }
+    function submitManualScannerCode() { const inp = document.getElementById('jtManualCodeInput'); if (!inp.value.trim()) return; handleDetectedBarcodeText(inp.value.trim()); inp.value = ''; }
+
+    function handleDetectedBarcodeText(raw) {
+      const code = extractStrictJmxCode(raw);
+      if (!code) { playScanBeep(true); showToast('⛔ No es JMX + 12 dígitos', 'error'); return; }
+      const now = Date.now();
+      if (code === lastScannedValue && now - lastScannedTime < (scannerTarget === 'inventory' ? 1800 : 900)) return;
+      lastScannedValue = code; lastScannedTime = now;
+      if (scannerTarget === 'search') { playScanBeep(false); closeBarcodeScanner(); document.getElementById('searchInput').value = code; executeSearch(); }
+      else if (scannerTarget === 'register') {
+        playScanBeep(false); const ta = document.getElementById('trackingNum');
+        const ex = ta.value.split(/[\n,;\s]+/).map(extractStrictJmxCode).filter(Boolean);
+        if (!ex.includes(code)) { ta.value = ta.value.trim() ? `${ta.value.trim()}\n${code}` : code; updateTrackingPreview(); }
+        if (!scannerBatchMode) closeBarcodeScanner();
+      } else if (scannerTarget === 'inventory') {
+        if (scannedPhysicalTrackings.has(code)) { playScanBeep(true); speakRepeatedGuide(); setScannerStatusLine(`🔁 Guía repetida: ${code}`, 'warn'); return; }
+        scannedPhysicalTrackings.add(code);
+        localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+        saveAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge();
+        const alertBox = document.getElementById('unregisteredScanAlert');
+        if (!packageByTrackingMap.has(code)) { playScanBeep(true); speakPhrase('guía no registrada', 1600); setScannerStatusLine(`⚠️ Guía no registrada: ${code}`, 'warn'); alertBox.className = 'scan-alert-box show'; alertBox.innerHTML = `<div>🚨 No registrada: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`; }
+        else { playScanBeep(false); setScannerStatusLine(`✅ Escaneada: ${code}`, 'ok'); }
+      }
+    }
+    async function setCameraZoom(z) {
+      document.querySelectorAll('.jt-zoom-pill').forEach(b => b.classList.toggle('active-zoom', parseFloat(b.dataset.zoom) === z));
+      if (!activeVideoTrack || !activeVideoTrack.getCapabilities) return;
+      try { const caps = activeVideoTrack.getCapabilities(); if (caps.zoom) await activeVideoTrack.applyConstraints({ advanced: [{ zoom: Math.min(caps.zoom.max, Math.max(caps.zoom.min, z)) }] }); } catch (e) {}
+    }
+
+    function setCurrentDate() { const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); document.getElementById('entryDate').value = now.toISOString().slice(0, 16); }
+    function jumpToRegisterForm() { document.getElementById('registerCollapse').open = true; document.getElementById('registerPackageCard').scrollIntoView({ behavior: 'smooth' }); }
+    function getParsedTrackings() { return document.getElementById('trackingNum').value.split(/[\n,;\s]+/).map(extractStrictJmxCode).filter(Boolean); }
+    function updateTrackingPreview() { document.getElementById('trackingPreview').innerHTML = getParsedTrackings().map(t => `<span class="tracking-chip">📦 ${t}</span>`).join(''); }
+
+    function addPhysicalItem() {
+      const inp = document.getElementById('inventoryScanInput'), code = extractStrictJmxCode(inp.value);
+      if (!code) { showToast('⛔ Solo JMX + 12 dígitos', 'error'); return; }
+      if (scannedPhysicalTrackings.has(code)) { playScanBeep(true); speakRepeatedGuide(); showToast(`🔁 Guía repetida: ${code}`, 'warn'); inp.value = ''; return; }
+      scannedPhysicalTrackings.add(code);
+      localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+      saveAuditSessionMeta(); inp.value = ''; renderScannedChips(); updateScannerCounterBadge();
+      const alertBox = document.getElementById('unregisteredScanAlert');
+      if (!packageByTrackingMap.has(code)) { playScanBeep(true); speakPhrase('guía no registrada', 1600); alertBox.className = 'scan-alert-box show'; alertBox.innerHTML = `<div>🚨 No registrado: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`; }
+      else { playScanBeep(false); alertBox.className = 'scan-alert-box'; }
+    }
+    function renderScannedChips() {
+      const c = document.getElementById('scannedChipsContainer');
+      if (!scannedPhysicalTrackings.size) { c.innerHTML = '<small style="color:#64748b;">Ninguna guía agregada.</small>'; return; }
+      c.innerHTML = Array.from(scannedPhysicalTrackings).map(t => `<span class="inventory-chip ${packageByTrackingMap.has(t) ? '' : 'chip-unregistered'}">${t}</span>`).join('');
+    }
+    function clearInventoryAudit() {
+      scannedPhysicalTrackings.clear(); localStorage.removeItem('scannedPhysicalTrackings'); localStorage.removeItem(AUDIT_SESSION_KEY);
+      auditDismissedKeys.clear(); saveDismissedAuditKeys(); lastAuditMissingKeys = []; auditHasRun = false;
+      renderAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge(); document.getElementById('auditResults').style.display = 'none';
+    }
+    function copyInventoryBackup() { copyTrackingCode(Array.from(scannedPhysicalTrackings).join('\n')); }
+    function openPasteModal() { document.getElementById('pasteModal').style.display = 'flex'; }
+    function closePasteModal() { document.getElementById('pasteModal').style.display = 'none'; }
+    function processPastedTrackings() {
+      document.getElementById('pasteTrackingsText').value.split(/[\n,;\s]+/).forEach(x => { const c = extractStrictJmxCode(x); if (c) scannedPhysicalTrackings.add(c); });
+      localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+      saveAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge(); closePasteModal();
+    }
+    function renderMissingAuditRows() {
+      const container = document.getElementById('missingAuditContainer'), tbody = document.getElementById('missingAuditTableBody');
+      if (!container || !tbody) return;
+      const missing = lastAuditMissingKeys.map(k => packages.find(p => p.firebaseKey === k)).filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
+      document.getElementById('countMissing').textContent = missing.length;
+      document.getElementById('countMissingTop').textContent = missing.length;
+      container.style.display = missing.length ? 'block' : 'none';
+      tbody.innerHTML = missing.map(p => `<tr id="audit-missing-row-${p.firebaseKey}"><td>${escapeHtml(p.tracking)}</td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.entryDate)}</td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">Entregar</button></td></tr>`).join('');
+    }
+    function processInventoryAudit() {
+      auditHasRun = true;
+      const active = packages.filter(p => p.status === 'Resguardado'), set = new Set(active.map(p => (p.tracking || '').toUpperCase()));
+      let matched = 0; const unreg = [];
+      scannedPhysicalTrackings.forEach(t => { if (set.has(t)) matched++; else if (!packageByTrackingMap.has(t)) unreg.push(t); });
+      const missing = active.filter(p => !scannedPhysicalTrackings.has((p.tracking || '').toUpperCase()) && !auditDismissedKeys.has(p.firebaseKey));
+      lastAuditMissingKeys = missing.map(p => p.firebaseKey);
+      document.getElementById('auditResults').style.display = 'block';
+      document.getElementById('auditTotalSystem').textContent = active.length;
+      document.getElementById('auditTotalScanned').textContent = scannedPhysicalTrackings.size;
+      document.getElementById('countMatched').textContent = matched;
+      document.getElementById('auditTotalUnreg').textContent = unreg.length;
+      document.getElementById('unregisteredAuditContainer').style.display = unreg.length ? 'block' : 'none';
+      document.getElementById('unregisteredAuditTableBody').innerHTML = unreg.map(t => `<tr><td>${t}</td><td>No reg.</td><td><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${t}')">➕</button></td></tr>`).join('');
+      renderMissingAuditRows();
+    }
+    function openQuickRegisterModal(code) { document.getElementById('quickTracking').value = code; document.getElementById('quickRegisterModal').style.display = 'flex'; }
+    function closeQuickRegisterModal() { document.getElementById('quickRegisterModal').style.display = 'none'; }
+    function handleQuickRegisterSubmit(e) {
+      e.preventDefault();
+      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const t = extractStrictJmxCode(document.getElementById('quickTracking').value), status = document.getElementById('quickStatus').value;
+      const existing = packageByTrackingMap.get(t);
+      if (existing && existing.status !== 'Entregado' && !confirm(`La guía ${t} ya existe como ${existing.status}. ¿Registrar de todos modos?`)) return;
+      db.ref('packages').push({ id: Date.now(), tracking: t, person: document.getElementById('quickPerson').value.trim(), phone: document.getElementById('quickPhone').value.trim(), status, entryDate: now.toISOString().slice(0, 16), evidencePhoto: null, packagePhoto: null, auditLogs: { initial: buildAuditLogEntry('ALTA_RAPIDA', `Estado: ${status}`) } }, () => { closeQuickRegisterModal(); showToast('✅ Registrado', 'success'); });
+    }
+
+    function withTimeout(promise, ms, label) { return new Promise((resolve, reject) => { const timer = setTimeout(() => reject(new Error(label || 'Timeout')), ms); promise.then(v => { clearTimeout(timer); resolve(v); }, e => { clearTimeout(timer); reject(e); }); }); }
+    function readFileAsDataUrl(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('Error')); r.readAsDataURL(file); }); }
+    function loadImageElement(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error('Error')); img.src = src; }); }
+
+    async function compressAndConvertImage(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return null;
+      const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 8000, 'Lectura lenta');
+      let source = null, shouldCloseBitmap = false;
+      if (typeof createImageBitmap === 'function') { try { source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 4000, 'Bitmap timeout'); shouldCloseBitmap = true; } catch (e) { source = null; } }
+      if (!source) source = await withTimeout(loadImageElement(rawDataUrl), 6000, 'Imagen timeout');
+      const w = source.width || source.naturalWidth || 800, h = source.height || source.naturalHeight || 800;
+      let out = null;
+      for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.58 }, { s: 480, q: 0.45 }]) {
+        const sc = Math.min(1, opt.s / Math.max(w, h));
+        const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+        const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(source, 0, 0, cv.width, cv.height);
+        out = cv.toDataURL('image/jpeg', opt.q);
+        if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
+      }
+      if (shouldCloseBitmap && source.close) { try { source.close(); } catch (e) {} }
+      return out;
+    }
+
+    document.getElementById('packageForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isSavingFormInProgress) return;
+      const entryDate = document.getElementById('entryDate').value, status = document.getElementById('status').value;
+      const list = getParsedTrackings(); const items = list.length ? list : [''];
+      for (const t of items) {
+        if (t && packageByTrackingMap.has(t)) {
+          const prev = packageByTrackingMap.get(t);
+          if (!confirm(`La guía ${t} ya está registrada (${prev.person} · ${prev.status}). ¿Guardar duplicado?`)) return;
+        }
+      }
+      isSavingFormInProgress = true;
+      const btn = document.getElementById('saveSubmitBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
+
+      let pkgPhoto = null;
+      if (status !== 'Entregado' && activeRegPkgPhotoInput && activeRegPkgPhotoInput.files && activeRegPkgPhotoInput.files[0]) {
+        try { pkgPhoto = await compressAndConvertImage(activeRegPkgPhotoInput); }
+        catch (err) { isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro'; showToast('⛔ No se pudo procesar la foto del paquete', 'error'); return; }
+      }
+
+      items.forEach((t, i) => db.ref('packages').push({
+        id: Date.now() + i, tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4),
+        person: document.getElementById('personName').value.trim(), phone: document.getElementById('phone').value.trim(),
+        altPhone: document.getElementById('altPhone').value.trim(), phone3: document.getElementById('phone3').value.trim(),
+        status, isIndefinite: document.getElementById('isIndefinite').checked, entryDate,
+        signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: null,
+        packagePhoto: status === 'Entregado' ? null : pkgPhoto,
+        auditLogs: { initial: buildAuditLogEntry('ALTA', `Estado: ${status}${pkgPhoto ? ' · con foto paquete' : ''}`) }
+      }));
+
+      document.getElementById('packageForm').reset();
+      clearRegisterPkgPhoto(); togglePackagePhotoSection();
+      hideSuggestions('phoneSuggestions'); hideSuggestions('nameSuggestions');
+      updateTrackingPreview(); setCurrentDate();
+      isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro';
+      showToast('✅ Guardado', 'success');
+    });
+
+    function importDataToFirebase(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = e => {
+        try {
+          const arr = JSON.parse(e.target.result);
+          if (!Array.isArray(arr)) { showToast('⛔ JSON inválido', 'error'); return; }
+          let added = 0, skipped = 0;
+          arr.forEach(p => {
+            const t = extractStrictJmxCode(p.tracking);
+            if (!t || packageByTrackingMap.has(t)) { skipped++; return; }
+            const { description, ...clean } = p;
+            db.ref('packages').push({ ...clean, tracking: t, auditLogs: { imp: buildAuditLogEntry('IMPORT_JSON', 'Respaldo') } });
+            added++;
+          });
+          showToast(`✅ Importados: ${added} · Omitidos: ${skipped}`, 'success');
+        } catch (err) { showToast('⛔ Error al leer JSON', 'error'); }
+      };
+      r.readAsText(f);
+    }
+
+    function openEditModal(k, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const p = packages.find(x => x.firebaseKey === k); if (!p) return;
+      activeEditPkgPhotoInput = null; clearEditPkgPhotoRequested = false;
+      document.getElementById('editPkgCameraInput').value = ''; document.getElementById('editPkgGalleryInput').value = '';
+      document.getElementById('editKey').value = k; document.getElementById('editStatus').value = p.status || 'Resguardado';
+      document.getElementById('editTracking').value = p.tracking || ''; document.getElementById('editPerson').value = p.person || '';
+      document.getElementById('editPhone').value = p.phone || ''; document.getElementById('editAltPhone').value = p.altPhone || '';
+      document.getElementById('editPhone3').value = p.phone3 || '';
+      document.getElementById('editIsIndefinite').checked = !!p.isIndefinite; document.getElementById('editEntryDate').value = p.entryDate || '';
+      renderEditPkgPhotoStatus(p.packagePhoto ? '📦 Tiene foto de identificación guardada' : 'Sin foto de identificación', !!p.packagePhoto);
+      document.getElementById('editModal').style.display = 'flex';
+    }
+    function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+    async function savePackageEdit() {
+      const k = document.getElementById('editKey').value, t = extractStrictJmxCode(document.getElementById('editTracking').value);
+      if (!t) { showToast('⛔ Guía inválida', 'error'); return; }
+      const newStatus = document.getElementById('editStatus').value;
+      const btn = document.getElementById('saveEditBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
+      const patch = {
+        tracking: t, person: document.getElementById('editPerson').value.trim(), phone: document.getElementById('editPhone').value.trim(),
+        altPhone: document.getElementById('editAltPhone').value.trim(), phone3: document.getElementById('editPhone3').value.trim(),
+        isIndefinite: document.getElementById('editIsIndefinite').checked, entryDate: document.getElementById('editEntryDate').value,
+        status: newStatus, description: null
+      };
+      if (newStatus === 'Entregado') {
+        patch.packagePhoto = null;
+      } else if (activeEditPkgPhotoInput && activeEditPkgPhotoInput.files && activeEditPkgPhotoInput.files[0]) {
+        try { patch.packagePhoto = await compressAndConvertImage(activeEditPkgPhotoInput); }
+        catch (err) { btn.disabled = false; btn.textContent = 'Guardar'; showToast('⛔ Error al procesar foto', 'error'); return; }
+      } else if (clearEditPkgPhotoRequested) {
+        patch.packagePhoto = null;
+      }
+      db.ref('packages/' + k).update(patch, () => {
+        appendAuditLog(k, 'EDICION', `Estado: ${newStatus}`);
+        btn.disabled = false; btn.textContent = 'Guardar'; closeEditModal(); showToast('✅ Actualizado', 'success');
+      });
+    }
+
+    function markAsDelivered(k, isUpdate = false, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      isDeliveringInProgress = false; activeDeliverPhotoInput = null;
+      document.getElementById('deliverKey').value = k;
+      document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = '';
+      document.getElementById('deliverPhotoStatus').textContent = '';
+      const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = false; btn.textContent = 'Entregar';
+      document.getElementById('deliverModalTitle').textContent = isUpdate ? '📷 Actualizar Foto de Entrega' : '📦 Entregar Paquete';
+      document.getElementById('deliverModal').style.display = 'flex';
+    }
+    function handleDeliverPhotoChange(inp) {
+      if (inp.files && inp.files[0]) {
+        activeDeliverPhotoInput = inp;
+        const other = inp.id === 'deliverCameraInput' ? document.getElementById('deliverGalleryInput') : document.getElementById('deliverCameraInput');
+        if (other) other.value = '';
+        document.getElementById('deliverPhotoStatus').textContent = `✅ Lista: ${inp.files[0].name}`;
+      }
+    }
+    function closeDeliverModal() {
+      isDeliveringInProgress = false;
+      const btn = document.getElementById('confirmDeliverBtn'); if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
+      document.getElementById('deliverModal').style.display = 'none';
+    }
+    async function confirmDeliveryWithPhoto() {
+      if (isDeliveringInProgress) return;
+      const k = document.getElementById('deliverKey').value; if (!k) return;
+      isDeliveringInProgress = true;
+      const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
+
+      const inp = activeDeliverPhotoInput
+        || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : null)
+        || (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null);
+
+      let photo = null;
+      if (inp && inp.files && inp.files[0]) {
+        try { photo = await compressAndConvertImage(inp); }
+        catch (err) { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; showToast('⛔ No se pudo procesar la foto.', 'error'); return; }
+      }
+
+      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const signedDate = now.toISOString().slice(0, 16);
+      const prevPkg = packages.find(x => x.firebaseKey === k);
+      const hadPackagePhoto = !!(prevPkg && prevPkg.packagePhoto);
+      const payload = { status: 'Entregado', signedDate, photoPurgedAt: null, packagePhoto: null };
+      if (photo) payload.evidencePhoto = photo;
+
+      try {
+        await withTimeout(db.ref('packages/' + k).update(payload), 12000, 'Timeout Firebase');
+        appendAuditLog(k, photo ? 'ENTREGA_CON_FOTO' : 'ENTREGA_SIN_FOTO', hadPackagePhoto ? 'Foto paquete borrada al entregar' : `Fecha: ${signedDate}`);
+        const idx = packages.findIndex(x => x.firebaseKey === k);
+        if (idx !== -1) {
+          packages[idx] = { ...packages[idx], ...payload };
+          const code = extractStrictJmxCode(packages[idx].tracking);
+          if (code && !scannedPhysicalTrackings.has(code)) {
+            scannedPhysicalTrackings.add(code);
+            localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+            saveAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge();
+          }
+        }
+        auditDismissedKeys.add(k); saveDismissedAuditKeys();
+        lastAuditMissingKeys = lastAuditMissingKeys.filter(id => id !== k);
+        const rowEl = document.getElementById('audit-missing-row-' + k); if (rowEl) rowEl.remove();
+        lastPackagesSnapshotHash = '';
+        rebuildIndexes(); renderGeneralCards(); renderMissingAuditRows(); executeSearch(); generateClientReport();
+        isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; closeDeliverModal();
+        showToast(photo ? '✅ Entrega guardada y foto del paquete borrada' : '✅ Entregado y foto del paquete borrada', 'success');
+      } catch (err) {
+        isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar';
+        showToast('⛔ Error al subir a la nube.', 'error');
+      }
+    }
+
+    function openPackagePhoto(k, type = 'auto', ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const p = packages.find(x => x.firebaseKey === k);
+      if (!p) return;
+      let resolvedType = type;
+      let src = null;
+      if (type === 'package') src = p.packagePhoto;
+      else if (type === 'evidence') src = p.evidencePhoto;
+      else {
+        if (p.status === 'Entregado') { src = p.evidencePhoto; resolvedType = 'evidence'; }
+        else { src = p.packagePhoto || p.evidencePhoto; resolvedType = p.packagePhoto ? 'package' : 'evidence'; }
+      }
+      if (!src) return;
+      openLightbox(src, resolvedType === 'package' ? `📦 Paquete · ${p.tracking || ''}` : `📷 Entrega · ${p.tracking || ''}`);
+    }
+
+    function openCardPhoto(k, ev) {
+      const p = packages.find(x => x.firebaseKey === k);
+      if (!p) return;
+      const hasPhoto = p.status === 'Entregado' ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
+      if (!hasPhoto) return;
+      openPackagePhoto(k, 'auto', ev);
+    }
+
+    function openLightbox(src, caption = '') {
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImage');
+      const cap = document.getElementById('lightboxCaption');
+      img.src = src;
+      cap.textContent = caption || 'Vista completa';
+      modal.classList.add('active');
+      modal.style.display = 'flex';
+    }
+
+    function handleLightboxImageClick(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      closeLightbox(ev);
+    }
+
+    function handleLightboxBackdropClick(ev) {
+      if (ev && ev.target && ev.target.id === 'lightboxModal') closeLightbox(ev);
+    }
+
+    function closeLightbox(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImage');
+      img.src = '';
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+    }
+
+    function deleteRecord(k, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (confirm('¿Eliminar?')) db.ref('packages/' + k).remove();
+    }
+    function formatDate(d) { return d ? new Date(d).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '---'; }
+
+    function renderAuditLogsHtml(p) {
+      if (!p.auditLogs || typeof p.auditLogs !== 'object') return '';
+      const entries = Object.values(p.auditLogs).slice(-2);
+      if (!entries.length) return '';
+      return `<div class="history-box">${entries.map(e => `<span>• ${escapeHtml(e.action)} (${escapeHtml(e.actor || '')}) · ${formatDate(e.at)}</span>`).join('')}</div>`;
+    }
+
+    function getResguardoDaysInfo(p) {
+      if (p.isIndefinite) return { cls: '', badge: '<span class="badge-indefinido">♾️ Indefinido</span>', compactCode: '♾️', tone: 'info' };
+      if (!p.entryDate) return { cls: '', badge: '', compactCode: '', tone: '' };
+      const start = new Date(p.entryDate);
+      if (Number.isNaN(start.getTime())) return { cls: '', badge: '', compactCode: '', tone: '' };
+      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+      const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
+      const diff = Math.round((todayStart - entryStart) / 86400000);
+      const cls = diff >= 10 ? 'status-red' : (diff >= 7 ? 'status-orange' : (diff >= 2 ? 'status-yellow' : (diff === 1 ? 'status-green' : '')));
+      const tone = diff >= 10 ? 'red' : (diff >= 7 ? 'orange' : (diff >= 2 ? 'yellow' : 'green'));
+      return { cls, badge: `<span class="day-badge ${tone}">${diff <= 0 ? 'Hoy' : `${diff} d`}</span>`, compactCode: diff <= 0 ? 'Hoy' : `${diff}D`, tone };
+    }
+
+    function getStatusPriority(status) { return status === 'Resguardado' ? 0 : (status === 'Anomalía' ? 1 : (status === 'Entregado' ? 2 : 3)); }
+    function searchPackages() { executeSearch(); }
+
+    function executeSearch() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase(), qDigits = normalizePhone(q), box = document.getElementById('searchResults');
+      if (!q) { box.style.display = 'none'; return; }
+      const list = packages
+        .filter(p => (p.person || '').toLowerCase().includes(q) || (qDigits && normalizePhone(p.phone).includes(qDigits)) || (p.phone || '').toLowerCase().includes(q) || (p.tracking || '').toLowerCase().includes(q))
+        .sort((a, b) => (getStatusPriority(a.status) - getStatusPriority(b.status)) || (new Date(b.signedDate || b.entryDate || b.id || 0).getTime() - new Date(a.signedDate || a.entryDate || a.id || 0).getTime()));
+
+      box.style.display = 'block';
+      document.getElementById('statAnomalies').textContent = list.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
+      document.getElementById('statPending').textContent = list.filter(p => p.status === 'Resguardado').length;
+      document.getElementById('statSigned').textContent = list.filter(p => p.status === 'Entregado').length;
+      const rb = document.getElementById('riskBanner'); rb.style.display = 'block';
+      const anom = list.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
+      rb.className = 'risk-banner ' + (anom >= 3 ? 'risk-high' : (anom >= 1 ? 'risk-medium' : 'risk-low'));
+      rb.textContent = anom >= 3 ? '🚨 Reincidencia alta' : (anom >= 1 ? '⚠️ Anomalía previa' : '🟢 Dentro de límites');
+
+      const visibleList = list.slice(0, 5);
+      const countNote = list.length > 5 ? `<div class="search-count-note">Mostrando 5 de ${list.length} coincidencias</div>` : `<div class="search-count-note">Coincidencias: ${list.length}</div>`;
+
+      document.getElementById('searchResultsBody').innerHTML = countNote + visibleList.map(p => {
+        const isDelivered = p.status === 'Entregado', isAnomaly = p.status === 'Anomalía';
+        const dayInfo = getResguardoDaysInfo(p);
+        const hasPhoto = isDelivered ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
+        const cardCls = `${isDelivered ? 'status-delivered' : dayInfo.cls} ${hasPhoto ? 'has-photo' : ''}`.trim();
+        const purgedBadge = (isDelivered && !p.evidencePhoto && p.photoPurgedAt) ? '<span class="badge-purged">🧹 Foto purgada (60d)</span>' : '';
+        const statusBadge = `<span class="badge badge-${isDelivered ? 'entregado' : (isAnomaly ? 'anomalia' : 'resguardo')}">${p.status}</span>`;
+        const rightBadges = isDelivered ? `${purgedBadge} ${statusBadge}` : `${dayInfo.badge} ${statusBadge}`;
+        const phoneLine = `📱 Tel 1: ${p.phone || '---'}${p.altPhone ? ` · Tel 2: ${p.altPhone}` : ''}${p.phone3 ? ` · Tel 3: ${p.phone3}` : ''}`;
+        const cornerCounter = dayInfo.compactCode ? `<span class="search-corner-counter ${dayInfo.tone === 'info' ? 'badge-indefinido' : `day-badge ${dayInfo.tone}`}">${dayInfo.compactCode}</span>` : '';
+        const datesLine = isDelivered ? `✅ Entregado: ${formatDate(p.signedDate)}${p.entryDate ? ` · 🕒 Resguardado: ${formatDate(p.entryDate)}` : ''}` : `🕒 Resguardado: ${formatDate(p.entryDate)}`;
+
+        return `
+          <div class="search-item-card ${cardCls}" onclick="openCardPhoto('${p.firebaseKey}', event)">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong>${escapeHtml(p.person)}</strong>
+              <div class="search-item-badges">${rightBadges}</div>
+            </div>
+            <div class="search-guide-row">
+              <span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}', event)" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span>
+              ${cornerCounter}
+            </div>
+            <div class="search-item-meta"><span>${escapeHtml(phoneLine)}</span><span>${escapeHtml(datesLine)}</span></div>
+            ${renderAuditLogsHtml(p)}
+            <div class="search-item-actions">
+              <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}', event)">✏️ Editar</button>
+              ${!isDelivered && p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package', event)">📦 Foto Paquete</button>` : ''}
+              ${isDelivered ? `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${p.firebaseKey}', true, event)">✏️ ${p.evidencePhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>` : `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">✅ Entregar</button>`}
+              ${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence', event)">📷 Ver Foto</button>` : ''}
+              <button type="button" class="btn-delete" onclick="deleteRecord('${p.firebaseKey}', event)">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderGeneralCards() {
+      const c = document.getElementById('generalCardsContainer');
+      const active = packages.filter(p => p.status === 'Resguardado').sort((a, b) => new Date(b.entryDate || b.id) - new Date(a.entryDate || a.id));
+      document.getElementById('activeResguardoCount').textContent = `Total: ${active.length}`;
+      if (!active.length) { c.innerHTML = '<div style="text-align:center; padding:14px; color:#64748b;">Sin paquetes en resguardo.</div>'; return; }
+      c.innerHTML = active.map((p, i) => {
+        const num = active.length - i, m = getClientMetricForPackage(p), dayInfo = getResguardoDaysInfo(p);
+        const collisionTag = m.hasNameCollision ? ' · ⚠️ Nombres distintos en tel.' : '';
+        const hasPhoto = !!(p.packagePhoto || p.evidencePhoto);
+        return `
+          <div class="pkg-card ${dayInfo.cls} ${hasPhoto ? 'has-photo' : ''}" onclick="openCardPhoto('${p.firebaseKey}', event)">
+            <div class="pkg-card-top">
+              <div class="pkg-card-id-group"><span class="pkg-number">#${num}</span><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}', event)" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></div>
+              ${dayInfo.badge}
+            </div>
+            <div class="pkg-client-name">${escapeHtml(p.person)}</div>
+            <div class="pkg-meta-line">📱 Tel 1: ${escapeHtml(m.mainPhone)}${escapeHtml(collisionTag)}<div class="client-stats"><span>📦 ${m.activeResguardoCount} resguardo (${m.resguardoDaysCount} días)</span><span>✅ ${m.deliveredCount} entregados</span><span>🚨 ${m.anomalyCount} anomalías</span></div></div>
+            <div class="pkg-card-bottom">
+              <span class="pkg-meta-line">🕒 ${formatDate(p.entryDate)}</span>
+              <div class="pkg-card-actions">
+                ${p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package', event)">📦 Foto</button>` : ''}
+                <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}', event)">✏️ Editar</button>
+                <button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">Entregar</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function generateClientReport() {
+      const q = document.getElementById('reportClientInput').value.trim().toLowerCase(), tb = document.getElementById('reportTableBody');
+      if (!q) { tb.innerHTML = ''; return; }
+      const list = packages.filter(p => p.status === 'Entregado' && (p.person || '').toLowerCase().includes(q));
+      const purgedCount = list.filter(p => !p.evidencePhoto && p.photoPurgedAt).length;
+      document.getElementById('reportSummary').textContent = `Entregados: ${list.length}${purgedCount ? ` · Fotos purgadas (+60d): ${purgedCount}` : ''}`;
+      tb.innerHTML = list.map(p => `<tr><td><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}', event)" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.signedDate)}</td><td>${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence', event)">📷</button>` : (p.photoPurgedAt ? '<span class="badge-purged">60d</span>' : '---')}</td></tr>`).join('');
+    }
   </script>
 </body>
 </html>
