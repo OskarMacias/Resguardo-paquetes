@@ -2453,6 +2453,7 @@
         const file = fileInput && fileInput.files ? fileInput.files[0] : null;
         if (!file) { resolve(null); return; }
 
+        const MAX_BASE64_CHARS = 190000; // ~140 KB aprox. para subida rápida en RTDB
         let settled = false;
         const finish = (result) => {
           if (settled) return;
@@ -2463,7 +2464,7 @@
 
         const safetyTimer = setTimeout(() => {
           finish(null);
-        }, 9000);
+        }, 6000);
 
         const reader = new FileReader();
         reader.onerror = () => finish(null);
@@ -2473,34 +2474,33 @@
           img.onload = () => {
             try {
               const canvas = document.createElement('canvas');
-              const ctx = canvas.getContext('2d');
-              const srcW = img.naturalWidth || img.width || 640;
-              const srcH = img.naturalHeight || img.height || 640;
+              const ctx = canvas.getContext('2d', { alpha: false });
+              const srcW = img.naturalWidth || img.width || 480;
+              const srcH = img.naturalHeight || img.height || 480;
 
               const steps = [
-                { maxW: 540, quality: 0.45 },
-                { maxW: 440, quality: 0.34 },
-                { maxW: 360, quality: 0.24 }
+                { maxW: 320, quality: 0.34 },
+                { maxW: 260, quality: 0.24 },
+                { maxW: 220, quality: 0.18 },
+                { maxW: 180, quality: 0.14 }
               ];
 
-              let bestDataUrl = null;
               for (const step of steps) {
                 const scale = srcW > step.maxW ? step.maxW / srcW : 1;
                 canvas.width = Math.max(1, Math.round(srcW * scale));
                 canvas.height = Math.max(1, Math.round(srcH * scale));
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
                 const dataUrl = canvas.toDataURL('image/jpeg', step.quality);
-                if (dataUrl && dataUrl.startsWith('data:image/jpeg')) {
-                  bestDataUrl = dataUrl;
-                  if (dataUrl.length <= 900000) {
-                    finish(dataUrl);
-                    return;
-                  }
+                if (dataUrl && dataUrl.startsWith('data:image/jpeg') && dataUrl.length <= MAX_BASE64_CHARS) {
+                  finish(dataUrl);
+                  return;
                 }
               }
 
-              finish(bestDataUrl);
+              finish(null);
             } catch (err) {
               finish(null);
             }
@@ -2783,7 +2783,7 @@
         let savedWithPhoto = false;
 
         if (photoBase64) {
-          savedOk = await pushDeliveryToFirebase(key, { ...basePayload, evidencePhoto: photoBase64 }, 12000);
+          savedOk = await pushDeliveryToFirebase(key, { ...basePayload, evidencePhoto: photoBase64 }, 6500);
           savedWithPhoto = savedOk;
         }
 
