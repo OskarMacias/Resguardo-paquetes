@@ -71,7 +71,7 @@
     h1 { color: #0f172a; font-size: 1.25rem; text-align: center; overflow-wrap: anywhere; }
     .status-cloud { font-size: 0.82rem; text-align: center; margin-bottom: 6px; color: #16a34a; font-weight: 700; }
 
-    /* Barra compacta de Zoom Persistente (sin encoger el ancho útil) */
+    /* Barra compacta de Zoom Persistente (sin encoger el ancho) */
     .zoom-toolbar {
       display: flex;
       align-items: center;
@@ -466,6 +466,10 @@
           <option value="125">125%</option>
           <option value="130">130%</option>
           <option value="140">140%</option>
+          <option value="150">150%</option>
+          <option value="160">160%</option>
+          <option value="170">170%</option>
+          <option value="180">180%</option>
         </select>
         <button type="button" class="zoom-btn" onclick="stepAppZoom(5)" title="Aumentar 5%">+</button>
         <button type="button" class="zoom-btn" onclick="setAppZoomPercent(100)" title="Restablecer 100%">100%</button>
@@ -802,7 +806,7 @@
 
     const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
     const APP_ZOOM_KEY = 'appZoomPercentV1';
-    const ZOOM_OPTIONS = [90, 95, 100, 105, 110, 115, 120, 125, 130, 140];
+    const ZOOM_OPTIONS = [90, 95, 100, 105, 110, 115, 120, 125, 130, 140, 150, 160, 170, 180];
 
     let packages = [];
     let lastPackagesSnapshotHash = '';
@@ -867,7 +871,7 @@
     }
 
     function applyZoomPercent(percent, persist = false) {
-      const numeric = Math.min(140, Math.max(90, Number(percent) || 100));
+      const numeric = Math.min(180, Math.max(90, Number(percent) || 100));
       currentAppZoomPercent = numeric;
       document.documentElement.style.setProperty('--app-zoom', String(numeric / 100));
 
