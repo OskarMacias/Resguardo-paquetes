@@ -214,6 +214,21 @@
     .scan-alert-box.show { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 7px 12px; font-size: 0.9rem; border-radius: 5px; }
 
+    .audit-missing-header {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 8px 10px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
     .table-wrap-no-scroll { width: 100%; overflow-x: hidden; }
     table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.94rem; table-layout: fixed; }
     th, td { text-align: left; padding: 7px 5px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
@@ -254,7 +269,6 @@
     .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .btn-cancel { background-color: #64748b; }
 
-    /* Recuadro Entregar Paquete ampliado */
     #deliverModal .modal-content {
       width: 96vw;
       max-width: 680px;
@@ -271,7 +285,6 @@
     #deliverModal .modal-actions { gap: 12px; margin-top: 22px; }
     #deliverModal .modal-actions button { padding: 15px 14px; font-size: 1.14rem; }
 
-    /* Escáner pantalla completa */
     .jt-scanner-screen {
       display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
       background: #000000; z-index: 3600; flex-direction: column; justify-content: space-between; overflow: hidden;
@@ -460,6 +473,9 @@
                 <table><thead><tr><th>Guía</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="unregisteredAuditTableBody"></tbody></table>
               </div>
               <div id="missingAuditContainer" style="display:none;">
+                <div class="audit-missing-header">
+                  <span>❌ Faltantes en bodega (no escaneados): <span id="countMissing">0</span></span>
+                </div>
                 <table><thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead><tbody id="missingAuditTableBody"></tbody></table>
               </div>
             </div>
@@ -616,11 +632,15 @@
     const db = firebase.database();
 
     const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
+    const AUDIT_DISMISSED_KEY = 'auditDismissedMissingKeysV1';
     const MAX_PHOTO_BASE64_LENGTH = 550000;
 
     let packages = [], lastPackagesSnapshotHash = '';
     let packageByTrackingMap = new Map(), clientMetricsMap = new Map(), clientDirectory = [];
     let scannedPhysicalTrackings = new Set();
+    let auditDismissedKeys = new Set();
+    let lastAuditMissingKeys = [];
+    let auditHasRun = false;
     let backCameras = [], currentCameraIndex = 0;
     let activeStream = null, activeVideoTrack = null, torchEnabled = false;
     let scannerTarget = null, scannerBatchMode = false;
@@ -631,6 +651,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       setCurrentDate();
       loadCachedPackagesInstantly();
+      loadDismissedAuditKeys();
       listenToFirebase();
       const savedInv = localStorage.getItem('scannedPhysicalTrackings');
       if (savedInv) {
@@ -643,6 +664,21 @@
         if (!e.target.closest('#personName') && !e.target.closest('#nameSuggestions')) hideSuggestions('nameSuggestions');
       });
     });
+
+    function loadDismissedAuditKeys() {
+      try {
+        const raw = sessionStorage.getItem(AUDIT_DISMISSED_KEY);
+        if (raw) {
+          JSON.parse(raw).forEach(k => { if (k) auditDismissedKeys.add(String(k)); });
+        }
+      } catch (e) {}
+    }
+
+    function saveDismissedAuditKeys() {
+      try {
+        sessionStorage.setItem(AUDIT_DISMISSED_KEY, JSON.stringify(Array.from(auditDismissedKeys)));
+      } catch (e) {}
+    }
 
     function updateScannerCounterBadge() {
       const badge = document.getElementById('scannerCounterBadge');
@@ -812,6 +848,7 @@
         renderScannedChips();
         executeSearch();
         generateClientReport();
+        if (auditHasRun) renderMissingAuditRows();
       });
     }
 
@@ -1280,7 +1317,17 @@
       c.innerHTML = Array.from(scannedPhysicalTrackings).map(t => `<span class="inventory-chip ${packageByTrackingMap.has(t) ? '' : 'chip-unregistered'}">${t}</span>`).join('');
     }
 
-    function clearInventoryAudit() { scannedPhysicalTrackings.clear(); localStorage.removeItem('scannedPhysicalTrackings'); renderScannedChips(); updateScannerCounterBadge(); document.getElementById('auditResults').style.display = 'none'; }
+    function clearInventoryAudit() {
+      scannedPhysicalTrackings.clear();
+      localStorage.removeItem('scannedPhysicalTrackings');
+      auditDismissedKeys.clear();
+      saveDismissedAuditKeys();
+      lastAuditMissingKeys = [];
+      auditHasRun = false;
+      renderScannedChips();
+      updateScannerCounterBadge();
+      document.getElementById('auditResults').style.display = 'none';
+    }
     function copyInventoryBackup() { copyTrackingCode(Array.from(scannedPhysicalTrackings).join('\n')); }
     function openPasteModal() { document.getElementById('pasteModal').style.display = 'flex'; }
     function closePasteModal() { document.getElementById('pasteModal').style.display = 'none'; }
@@ -1290,18 +1337,45 @@
       renderScannedChips(); updateScannerCounterBadge(); closePasteModal();
     }
 
+    function renderMissingAuditRows() {
+      const container = document.getElementById('missingAuditContainer');
+      const tbody = document.getElementById('missingAuditTableBody');
+      const countEl = document.getElementById('countMissing');
+      if (!container || !tbody) return;
+
+      const missing = lastAuditMissingKeys
+        .map(k => packages.find(p => p.firebaseKey === k))
+        .filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
+
+      if (countEl) countEl.textContent = missing.length;
+      container.style.display = missing.length ? 'block' : 'none';
+      tbody.innerHTML = missing.map(p => `
+        <tr id="audit-missing-row-${p.firebaseKey}">
+          <td>${escapeHtml(p.tracking)}</td>
+          <td>${escapeHtml(p.person)}</td>
+          <td>${formatDate(p.entryDate)}</td>
+          <td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">Entregar</button></td>
+        </tr>`).join('');
+    }
+
     function processInventoryAudit() {
+      auditHasRun = true;
       const active = packages.filter(p => p.status === 'Resguardado');
       const set = new Set(active.map(p => (p.tracking || '').toUpperCase()));
-      let matched = 0; const unreg = [];
-      scannedPhysicalTrackings.forEach(t => { if (set.has(t)) matched++; else if (!packageByTrackingMap.has(t)) unreg.push(t); });
-      const missing = active.filter(p => !scannedPhysicalTrackings.has((p.tracking || '').toUpperCase()));
+      let matched = 0;
+      const unreg = [];
+      scannedPhysicalTrackings.forEach(t => {
+        if (set.has(t)) matched++;
+        else if (!packageByTrackingMap.has(t)) unreg.push(t);
+      });
+      const missing = active.filter(p => !scannedPhysicalTrackings.has((p.tracking || '').toUpperCase()) && !auditDismissedKeys.has(p.firebaseKey));
+      lastAuditMissingKeys = missing.map(p => p.firebaseKey);
+
       document.getElementById('auditResults').style.display = 'block';
       document.getElementById('countMatched').textContent = matched;
       document.getElementById('unregisteredAuditContainer').style.display = unreg.length ? 'block' : 'none';
       document.getElementById('unregisteredAuditTableBody').innerHTML = unreg.map(t => `<tr><td>${t}</td><td>No reg.</td><td><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${t}')">➕</button></td></tr>`).join('');
-      document.getElementById('missingAuditContainer').style.display = missing.length ? 'block' : 'none';
-      document.getElementById('missingAuditTableBody').innerHTML = missing.map(p => `<tr><td>${p.tracking}</td><td>${p.person}</td><td>${formatDate(p.entryDate)}</td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅</button></td></tr>`).join('');
+      renderMissingAuditRows();
     }
 
     function openQuickRegisterModal(code) { document.getElementById('quickTracking').value = code; document.getElementById('quickRegisterModal').style.display = 'flex'; }
@@ -1499,17 +1573,32 @@
         const idx = packages.findIndex(x => x.firebaseKey === k);
         if (idx !== -1) {
           packages[idx] = { ...packages[idx], ...payload };
-          lastPackagesSnapshotHash = '';
-          rebuildIndexes();
-          renderGeneralCards();
-          executeSearch();
-          generateClientReport();
+          const code = extractStrictJmxCode(packages[idx].tracking);
+          if (code && !scannedPhysicalTrackings.has(code)) {
+            scannedPhysicalTrackings.add(code);
+            localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+            renderScannedChips();
+            updateScannerCounterBadge();
+          }
         }
+        auditDismissedKeys.add(k);
+        saveDismissedAuditKeys();
+        lastAuditMissingKeys = lastAuditMissingKeys.filter(id => id !== k);
+        const rowEl = document.getElementById('audit-missing-row-' + k);
+        if (rowEl) rowEl.remove();
+
+        lastPackagesSnapshotHash = '';
+        rebuildIndexes();
+        renderGeneralCards();
+        renderMissingAuditRows();
+        executeSearch();
+        generateClientReport();
+
         isDeliveringInProgress = false;
         btn.disabled = false;
         btn.textContent = 'Entregar';
         closeDeliverModal();
-        showToast(photo ? '✅ Foto subida y guardada' : '✅ Entregado', 'success');
+        showToast(photo ? '✅ Foto subida y quitado de faltantes' : '✅ Entregado y quitado de faltantes', 'success');
       } catch (err) {
         isDeliveringInProgress = false;
         btn.disabled = false;
