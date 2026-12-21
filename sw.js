@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paquetes-v2026-12-21-1';
+const CACHE_NAME = 'paquetes-v2026-12-21-2';
 const STATIC_ASSETS = [
   './',
   './index.html',
