@@ -29,11 +29,15 @@
       --success: #16a34a;
       --warning: #d97706;
       --danger: #dc2626;
-      --ui-zoom: 1.22;
+      --ui-scale: 1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html { font-size: 20px; overflow-x: hidden; max-width: 100%; }
+    html {
+      font-size: clamp(12.5px, calc(15px * var(--ui-scale)), 17.5px);
+      overflow-x: hidden;
+      max-width: 100%;
+    }
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -51,7 +55,7 @@
       max-width: 100%;
       margin: 0;
       overflow-x: hidden;
-      zoom: var(--ui-zoom);
+      zoom: 1;
     }
 
     .top-bar-strip { background: #ffffff; border-bottom: 1px solid var(--border); padding: 10px 12px; }
@@ -773,7 +777,23 @@
     let clearEditPkgPhotoRequested = false, isDeliveringInProgress = false, isSavingFormInProgress = false, purgedDescriptionDone = false;
     let lastScannedValue = '', lastScannedTime = 0, lastVoicePhrase = '', lastVoiceTime = 0, toastTimeout = null, audioCtx = null;
 
+    function applyAutoViewportScale() {
+      const vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || 412;
+      const dpr = window.devicePixelRatio || 1;
+      const ratio = vw / 412;
+      const dprCompensation = dpr > 3.2 ? 0.92 : 1;
+      const scale = Math.max(0.72, Math.min(1.03, ratio * dprCompensation));
+      document.documentElement.style.setProperty('--ui-scale', scale.toFixed(3));
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      applyAutoViewportScale();
+      window.addEventListener('resize', applyAutoViewportScale, { passive: true });
+      window.addEventListener('orientationchange', applyAutoViewportScale, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', applyAutoViewportScale, { passive: true });
+      }
+
       setCurrentDate();
       togglePackagePhotoSection();
       loadCachedPackagesInstantly();
