@@ -31,29 +31,24 @@
       --success: #16a34a;
       --warning: #d97706;
       --danger: #dc2626;
-      --app-zoom: 1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html {
-      font-size: calc(16px * var(--app-zoom));
-      overflow-x: hidden;
-      max-width: 100%;
-    }
+    html { font-size: 17px; overflow-x: hidden; max-width: 100%; }
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 6px;
+      padding: 8px;
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
       padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 74px);
-      line-height: 1.32;
+      line-height: 1.35;
       overflow-x: hidden;
     }
 
-    #appZoomViewport,
-    #appZoomStage {
+    #appViewport,
+    #appStage {
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
@@ -61,100 +56,54 @@
     }
 
     @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
-      body:not(.is-pwa-app) #appZoomStage {
-        max-width: 1360px;
-      }
+      body:not(.is-pwa-app) #appStage { max-width: 1360px; }
     }
 
     .app-header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 1.85rem; height: 1.85rem; object-fit: contain; border-radius: 7px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    h1 { color: #0f172a; font-size: 1.25rem; text-align: center; overflow-wrap: anywhere; }
-    .status-cloud { font-size: 0.82rem; text-align: center; margin-bottom: 6px; color: #16a34a; font-weight: 700; }
-
-    /* Barra compacta de Zoom Persistente (sin encoger el ancho) */
-    .zoom-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px 8px;
-      margin: 0 0 8px;
-      width: 100%;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-    .zoom-toolbar-label { font-size: 0.86rem; font-weight: 700; color: #334155; white-space: nowrap; }
-    .zoom-btn {
-      width: auto;
-      min-width: 34px;
-      height: 32px;
-      padding: 0 10px;
-      font-size: 0.92rem;
-      border-radius: 8px;
-      background: #e2e8f0;
-      color: #0f172a;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .zoom-btn:hover { background: #cbd5e1; }
-    .zoom-select {
-      width: auto;
-      padding: 4px 10px;
-      height: 32px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border-radius: 8px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border-color: #bfdbfe;
-    }
+    .app-logo { width: 1.9rem; height: 1.9rem; object-fit: contain; border-radius: 7px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1 { color: #0f172a; font-size: 1.28rem; text-align: center; overflow-wrap: anywhere; }
+    .status-cloud { font-size: 0.84rem; text-align: center; margin-bottom: 8px; color: #16a34a; font-weight: 700; }
 
     /* Por defecto: 1 columna (ideal para app de celular y PWA) */
     .two-column {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
+      gap: 10px;
       align-items: start;
       width: 100%;
       overflow-x: hidden;
     }
 
-    /* 2 columnas solo en explorador/escritorio ancho y NO en modo app instalada */
     @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
       body:not(.is-pwa-app) .two-column {
-        grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+        grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
         gap: 12px;
       }
     }
 
-    /* Forzar 1 columna siempre cuando corre como app instalada */
     @media (display-mode: standalone), (display-mode: fullscreen) {
       .two-column { grid-template-columns: minmax(0, 1fr) !important; }
     }
     body.is-pwa-app .two-column { grid-template-columns: minmax(0, 1fr) !important; }
 
-    .col-stack { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
+    .col-stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; }
 
     .card {
       background: var(--card-bg);
-      border-radius: 10px;
-      padding: 10px;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
       min-width: 0;
       max-width: 100%;
       overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.08rem;
-      margin-bottom: 7px;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
       color: #0f172a;
       border-bottom: 1.5px solid #f1f5f9;
-      padding-bottom: 5px;
+      padding-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -181,7 +130,7 @@
     details.section-collapse > summary {
       list-style: none;
       cursor: pointer;
-      font-size: 1.04rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #0f172a;
       display: flex;
@@ -191,34 +140,34 @@
     }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
     details.section-collapse[open] > summary {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       border-bottom: 1.5px solid #f1f5f9;
       padding-bottom: 6px;
     }
 
-    .form-group { margin-bottom: 7px; position: relative; min-width: 0; }
-    label { display: block; font-weight: 600; margin-bottom: 2px; font-size: 0.92rem; color: #334155; }
+    .form-group { margin-bottom: 9px; position: relative; min-width: 0; }
+    label { display: block; font-weight: 600; margin-bottom: 3px; font-size: 0.94rem; color: #334155; }
     input, select, textarea {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 1rem;
       outline: none;
       background: #fff;
       color: #0f172a;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 48px; }
+    textarea { resize: vertical; min-height: 54px; }
 
     button {
       background-color: var(--primary);
       color: white;
       border: none;
       padding: 9px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       font-weight: 600;
       width: 100%;
@@ -229,32 +178,32 @@
 
     .btn-scan {
       background-color: #0f766e;
-      padding: 8px 11px;
-      font-size: 0.88rem;
+      padding: 9px 13px;
+      font-size: 0.9rem;
       width: auto;
-      border-radius: 8px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .btn-scan:hover { background-color: #115e59; }
 
-    .photo-picker-row { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
-    .btn-camera-pick { background-color: #0284c7; padding: 8px 10px; font-size: 0.9rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn-gallery-pick { background-color: #7c3aed; padding: 8px 10px; font-size: 0.9rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .photo-selected-status { font-size: 0.85rem; color: #15803d; font-weight: 600; margin-top: 4px; display: none; overflow-wrap: anywhere; }
+    .photo-picker-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.92rem; flex: 1 1 130px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.92rem; flex: 1 1 130px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .photo-selected-status { font-size: 0.86rem; color: #15803d; font-weight: 600; margin-top: 5px; display: none; overflow-wrap: anywhere; }
 
-    .btn-action { padding: 7px 13px; font-size: 0.9rem; width: auto; background-color: var(--success); border-radius: 7px; }
+    .btn-action { padding: 7px 12px; font-size: 0.88rem; width: auto; background-color: var(--success); border-radius: 8px; }
     .btn-action:hover { background-color: #15803d; }
-    .btn-edit { background-color: #0284c7; padding: 7px 12px; font-size: 0.9rem; width: auto; border-radius: 7px; }
+    .btn-edit { background-color: #0284c7; padding: 7px 12px; font-size: 0.88rem; width: auto; border-radius: 8px; }
     .btn-edit:hover { background-color: #0369a1; }
-    .btn-delete { background-color: var(--danger); padding: 7px 11px; font-size: 0.88rem; width: auto; color: white; border-radius: 7px; cursor: pointer; border: none; }
-    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; text-decoration: none; border: none; }
-    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: none; }
-    .btn-restore { background-color: #0284c7; padding: 9px 12px; font-size: 0.95rem; }
+    .btn-delete { background-color: var(--danger); padding: 7px 12px; font-size: 0.88rem; width: auto; color: white; border-radius: 8px; cursor: pointer; border: none; }
+    .btn-photo { background-color: #8b5cf6; padding: 7px 12px; font-size: 0.88rem; width: auto; color: white; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; text-decoration: none; border: none; }
+    .btn-upload-photo { background-color: #0284c7; padding: 7px 12px; font-size: 0.88rem; width: auto; color: white; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border: none; }
+    .btn-restore { background-color: #0284c7; padding: 10px 12px; font-size: 0.96rem; }
 
     .scan-alert-box {
       display: none;
@@ -273,35 +222,35 @@
     .scan-alert-box.show { display: flex; }
     .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 6px 11px; font-size: 0.84rem; border-radius: 7px; white-space: nowrap; }
 
-    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
-    .stat-box { padding: 7px 4px; border-radius: 8px; text-align: center; font-size: 0.84rem; font-weight: 600; min-width: 0; }
-    .stat-box.danger { background: #fee2e2; color: #991b1b; }
-    .stat-box.warning { background: #fef3c7; color: #78350f; }
-    .stat-box.success { background: #dcfce7; color: #14532d; }
-    .stat-number { font-size: 1.2rem; font-weight: 700; }
+    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+    .stat-box { padding: 8px 5px; border-radius: 10px; text-align: center; font-size: 0.84rem; font-weight: 700; min-width: 0; }
+    .stat-box.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .stat-box.warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+    .stat-box.success { background: #dcfce7; color: #14532d; border: 1px solid #bbf7d0; }
+    .stat-number { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
 
-    .risk-banner { padding: 7px 9px; border-radius: 8px; font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; text-align: center; overflow-wrap: anywhere; }
+    .risk-banner { padding: 9px 11px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; margin-bottom: 9px; text-align: center; overflow-wrap: anywhere; line-height: 1.3; }
     .risk-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    .search-results-list { display: flex; flex-direction: column; gap: 7px; max-height: 460px; overflow-y: auto; overflow-x: hidden; padding-right: 2px; }
-    .search-item-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; min-width: 0; max-width: 100%; }
+    .search-results-list { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; overflow-x: hidden; padding-right: 2px; }
+    .search-item-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0; max-width: 100%; }
     .search-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
-    .search-item-client { font-size: 1.02rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
-    .search-item-dates { font-size: 0.86rem; color: #475569; line-height: 1.28; overflow-wrap: anywhere; }
-    .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 4px; border-top: 1px dashed #cbd5e1; }
+    .search-item-client { font-size: 1.05rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
+    .search-item-dates { font-size: 0.86rem; color: #475569; line-height: 1.3; overflow-wrap: anywhere; }
+    .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
 
-    .pkg-cards-list { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 7px; max-width: 100%; }
     .pkg-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-left: 5px solid #94a3b8;
-      border-radius: 9px;
-      padding: 8px 9px;
+      border-radius: 10px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
       min-width: 0;
       max-width: 100%;
@@ -312,7 +261,7 @@
     .pkg-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fecaca; }
 
     .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pkg-card-id-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
     .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-size: 0.84rem; }
     .pkg-tracking-pill {
       display: inline-block;
@@ -320,18 +269,18 @@
       font-weight: 700;
       font-size: 0.9rem;
       color: #0f172a;
-      background: #f8fafc;
+      background: #ffffff;
       border: 1px solid #cbd5e1;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 7px;
       cursor: pointer;
       user-select: none;
       max-width: 100%;
       overflow-wrap: anywhere;
       word-break: break-all;
     }
-    .pkg-client-name { font-size: 1.08rem; font-weight: 700; color: #0f172a; line-height: 1.22; overflow-wrap: anywhere; }
-    .pkg-meta-line { font-size: 0.9rem; color: #475569; line-height: 1.25; overflow-wrap: anywhere; }
+    .pkg-client-name { font-size: 1.08rem; font-weight: 700; color: #0f172a; line-height: 1.24; overflow-wrap: anywhere; }
+    .pkg-meta-line { font-size: 0.9rem; color: #475569; line-height: 1.28; overflow-wrap: anywhere; }
     .client-stats { font-size: 0.86rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; overflow-wrap: anywhere; }
 
     .pkg-card-bottom {
@@ -340,7 +289,7 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      padding-top: 4px;
+      padding-top: 5px;
       border-top: 1px dashed rgba(100, 116, 139, 0.22);
     }
     .pkg-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -363,7 +312,7 @@
     .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
 
     .empty-message { text-align: center; color: #94a3b8; padding: 14px; font-size: 0.94rem; }
-    .section-subtitle { font-size: 0.96rem; font-weight: 700; margin-top: 8px; margin-bottom: 5px; color: #334155; border-left: 3px solid var(--primary); padding-left: 7px; overflow-wrap: anywhere; }
+    .section-subtitle { font-size: 0.96rem; font-weight: 700; margin-top: 8px; margin-bottom: 6px; color: #334155; border-left: 3px solid var(--primary); padding-left: 7px; overflow-wrap: anywhere; }
 
     .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 0.84rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
@@ -422,11 +371,11 @@
     .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 2px; background: #ffffff; }
 
     .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
-    .preview-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
+    .preview-img { max-width: 100%; max-height: 360px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
     .lightbox-modal { display: none; position: fixed; z-index: 4000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
     .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
 
-    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; z-index: 4500; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease; max-width: 92vw; text-align: center; pointer-events: none; }
+    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; z-index: 4500; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease; max-width: 92vw; text-align: center; pointer-events: none; }
     #toastBanner.show { transform: translateX(-50%) translateY(0); }
     #toastBanner.toast-success { background: #15803d; }
     #toastBanner.toast-warn { background: #b45309; }
@@ -443,41 +392,16 @@
 
   <div id="toastBanner"></div>
 
-  <div id="appZoomViewport">
-    <div id="appZoomStage">
+  <div id="appViewport">
+    <div id="appStage">
       <div class="app-header">
         <img src="./icon.png" alt="Logo" class="app-logo">
         <h1>📦 Control de Paquetes y Reincidencias</h1>
       </div>
       <div class="status-cloud">☁️ Sincronización en Tiempo Real Activa</div>
 
-      <!-- Control de Zoom Persistente (escala tipográfica sin encoger el ancho) -->
-      <div class="zoom-toolbar" aria-label="Control de zoom de la app">
-        <span class="zoom-toolbar-label">🔎 Tamaño texto/UI:</span>
-        <button type="button" class="zoom-btn" onclick="stepAppZoom(-5)" title="Reducir 5%">−</button>
-        <select id="zoomPercentSelect" class="zoom-select" onchange="setAppZoomPercent(this.value)" title="Porcentaje guardado">
-          <option value="90">90%</option>
-          <option value="95">95%</option>
-          <option value="100" selected>100%</option>
-          <option value="105">105%</option>
-          <option value="110">110%</option>
-          <option value="115">115%</option>
-          <option value="120">120%</option>
-          <option value="125">125%</option>
-          <option value="130">130%</option>
-          <option value="140">140%</option>
-          <option value="150">150%</option>
-          <option value="160">160%</option>
-          <option value="170">170%</option>
-          <option value="180">180%</option>
-        </select>
-        <button type="button" class="zoom-btn" onclick="stepAppZoom(5)" title="Aumentar 5%">+</button>
-        <button type="button" class="zoom-btn" onclick="setAppZoomPercent(100)" title="Restablecer 100%">100%</button>
-      </div>
-
-      <!-- DISTRIBUCIÓN: 1 columna en app de celular / 2 columnas en explorador -->
       <div class="two-column">
-        <!-- PARTE IZQUIERDA: Buscador, Registro (colapsado por defecto) y Respaldo -->
+        <!-- PARTE IZQUIERDA: Buscador, Registro y Respaldo -->
         <div class="col-stack">
           <!-- 1. Buscador General -->
           <div class="card">
@@ -501,9 +425,9 @@
             </div>
           </div>
 
-          <!-- 2. Registrar Paquete(s) / Anomalía (Colapsado por defecto) -->
+          <!-- 2. Registrar Paquete(s) / Anomalía (Abierto por defecto como en la captura) -->
           <div class="card" id="registerPackageCard">
-            <details id="registerCollapse" class="section-collapse">
+            <details id="registerCollapse" class="section-collapse" open>
               <summary>➕ Registrar Paquete(s) / Anomalía <span>▾</span></summary>
               <form id="packageForm" autocomplete="off">
                 <div class="form-group">
@@ -580,30 +504,30 @@
           <!-- 4. Control de Inventario / Auditoría Física -->
           <div class="card" style="border-left: 5px solid #0284c7;">
             <h2>🔍 Control de Inventario / Auditoría Física</h2>
-            <p style="font-size: 0.86rem; color: #64748b; margin-bottom: 8px;">
+            <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 8px;">
               Solo se toman guías con formato <strong>JMX + 12 dígitos</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
             </p>
 
             <div class="form-group" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
               <input type="text" id="inventoryScanInput" style="flex: 1 1 160px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
               <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
-              <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 8px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.88rem; white-space: nowrap;">➕ Agregar</button>
+              <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 13px; background-color: #0284c7; border-radius: 9px; font-size: 0.9rem; white-space: nowrap;">➕ Agregar</button>
             </div>
 
             <div id="unregisteredScanAlert" class="scan-alert-box"></div>
 
             <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
-              <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.86rem; padding: 7px 10px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
-              <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.86rem; padding: 7px 10px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
+              <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.88rem; padding: 8px 10px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
+              <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.88rem; padding: 8px 10px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
             </div>
 
-            <div id="scannedChipsContainer" style="margin-bottom: 8px; min-height: 34px; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 8px; background: #f8fafc;">
+            <div id="scannedChipsContainer" style="margin-bottom: 8px; min-height: 36px; border: 1px dashed #cbd5e1; padding: 7px; border-radius: 9px; background: #f8fafc;">
               <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
             </div>
 
             <div style="display: flex; gap: 6px;">
               <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary); flex: 1;">📋 Comparar con Sistema</button>
-              <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 9px 13px;">Limpiar</button>
+              <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 9px 14px;">Limpiar</button>
             </div>
 
             <div id="auditResults" style="display: none; margin-top: 10px;">
@@ -805,8 +729,7 @@
     const db = firebase.database();
 
     const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
-    const APP_ZOOM_KEY = 'appZoomPercentV1';
-    const ZOOM_OPTIONS = [90, 95, 100, 105, 110, 115, 120, 125, 130, 140, 150, 160, 170, 180];
+    const MAX_PHOTO_BASE64_LENGTH = 550000;
 
     let packages = [];
     let lastPackagesSnapshotHash = '';
@@ -830,7 +753,6 @@
     let lastScannedValue = '';
     let lastScannedTime = 0;
     let audioCtx = null;
-    let currentAppZoomPercent = 100;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -870,42 +792,6 @@
       document.body.classList.toggle('is-pwa-app', isRunningAsInstalledApp());
     }
 
-    function applyZoomPercent(percent, persist = false) {
-      const numeric = Math.min(180, Math.max(90, Number(percent) || 100));
-      currentAppZoomPercent = numeric;
-      document.documentElement.style.setProperty('--app-zoom', String(numeric / 100));
-
-      const select = document.getElementById('zoomPercentSelect');
-      if (select) {
-        const nearest = ZOOM_OPTIONS.reduce((prev, curr) => Math.abs(curr - numeric) < Math.abs(prev - numeric) ? curr : prev, 100);
-        select.value = String(nearest);
-      }
-
-      if (persist) {
-        try { localStorage.setItem(APP_ZOOM_KEY, String(numeric)); } catch (e) {}
-      }
-    }
-
-    function setAppZoomPercent(percent) {
-      applyZoomPercent(percent, true);
-      showToast(`🔎 Tamaño guardado: ${currentAppZoomPercent}%`, 'success');
-    }
-
-    function stepAppZoom(delta) {
-      applyZoomPercent(currentAppZoomPercent + delta, true);
-      showToast(`🔎 Tamaño guardado: ${currentAppZoomPercent}%`, 'success');
-    }
-
-    function loadSavedAppZoom() {
-      try {
-        const saved = localStorage.getItem(APP_ZOOM_KEY);
-        const parsed = saved ? parseInt(saved, 10) : 100;
-        applyZoomPercent(Number.isFinite(parsed) ? parsed : 100, false);
-      } catch (e) {
-        applyZoomPercent(100, false);
-      }
-    }
-
     function loadCachedPackagesInstantly() {
       try {
         const rawCache = localStorage.getItem(PACKAGES_CACHE_KEY);
@@ -928,7 +814,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      loadSavedAppZoom();
       syncLayoutModeClass();
       window.addEventListener('resize', syncLayoutModeClass);
 
@@ -1036,7 +921,7 @@
       void el.offsetWidth;
       el.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2200);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     function extractStrictJmxCode(rawText) {
@@ -1062,7 +947,8 @@
         activeDeliverPhotoInput = input;
         const otherInput = input.id === 'deliverCameraInput' ? document.getElementById('deliverGalleryInput') : document.getElementById('deliverCameraInput');
         otherInput.value = '';
-        statusEl.textContent = `✅ Lista: ${input.files[0].name}`;
+        const sizeKb = Math.round(input.files[0].size / 1024);
+        statusEl.textContent = `✅ Lista: ${input.files[0].name} (${sizeKb} KB)`;
         statusEl.style.display = 'block';
       } else {
         activeDeliverPhotoInput = null;
@@ -1359,6 +1245,24 @@
 
     function searchPackages() { clearTimeout(searchTimeout); searchTimeout = setTimeout(executeSearch, 160); }
 
+    function updateRiskBanner(filtered) {
+      const banner = document.getElementById('riskBanner');
+      if (!filtered.length) { banner.style.display = 'none'; return; }
+      const anomalies = filtered.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
+      const delivered = filtered.filter(p => p.status === 'Entregado').length;
+      banner.style.display = 'block';
+      if (anomalies >= 3) {
+        banner.className = 'risk-banner risk-high';
+        banner.innerHTML = `🚨 CLIENTE CON REINCIDENCIA ALTA<br><small>Tiene ${anomalies} anomalías registradas. Revisa antes de guardar.</small>`;
+      } else if (anomalies >= 1) {
+        banner.className = 'risk-banner risk-medium';
+        banner.innerHTML = `⚠️ CLIENTE CON ANOMALÍA PREVIA<br><small>${anomalies} anomalía(s) · ${delivered} entrega(s) registrada(s).</small>`;
+      } else {
+        banner.className = 'risk-banner risk-low';
+        banner.innerHTML = `🟢 CLIENTE DENTRO DE LÍMITES PERMITIDOS<br><small>Cuenta con historial aceptable de entregas.</small>`;
+      }
+    }
+
     function executeSearch() {
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
       const resultsContainer = document.getElementById('searchResults');
@@ -1368,23 +1272,42 @@
       document.getElementById('statAnomalies').textContent = filtered.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
       document.getElementById('statPending').textContent = filtered.filter(p => p.status === 'Resguardado').length;
       document.getElementById('statSigned').textContent = filtered.filter(p => p.status === 'Entregado').length;
+      updateRiskBanner(filtered);
       const listEl = document.getElementById('searchResultsBody');
       listEl.innerHTML = filtered.length ? '' : `<div class="empty-message">No se encontraron coincidencias.</div>`;
       filtered.slice(0, 50).forEach(pkg => {
         const badgeClass = pkg.status === 'Entregado' ? 'badge-entregado' : (pkg.status === 'Anomalía' ? 'badge-anomalia' : 'badge-resguardo');
         const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
+        const hasPhoto = !!pkg.evidencePhoto;
+        const photoBtnHtml = hasPhoto
+          ? `<button type="button" class="btn-photo" onclick="event.stopPropagation(); openPackagePhoto('${pkg.firebaseKey}')">📷 Ver Foto</button>`
+          : '';
+        const changePhotoBtnHtml = pkg.status === 'Entregado'
+          ? `<button type="button" class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">✏️ ${hasPhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>`
+          : `<button type="button" class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">✅ Entregar</button>`;
+
         listEl.innerHTML += `
           <div class="search-item-card" onclick="scrollToPackage('${pkg.firebaseKey}')">
             <div class="search-item-top"><div class="search-item-client">${pkg.person}</div><span class="badge ${badgeClass}">${pkg.status}</span></div>
             <div><span class="pkg-tracking-pill" onclick="copyTrackingNumber('${safeTracking}', event)">${pkg.tracking}</span></div>
-            <div class="search-item-dates">Ingreso: ${formatDate(pkg.entryDate)}</div>
+            <div class="search-item-dates">Ingreso: ${formatDate(pkg.entryDate)}${pkg.signedDate ? ` · Entregado: ${formatDate(pkg.signedDate)}` : ''}</div>
             <div class="search-item-actions">
               <button type="button" class="btn-edit" onclick="event.stopPropagation(); openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
-              ${pkg.status !== 'Entregado' ? `<button type="button" class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">Entregar</button>` : ''}
+              ${changePhotoBtnHtml}
+              ${photoBtnHtml}
               <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteRecord('${pkg.firebaseKey}')">🗑️ Borrar</button>
             </div>
           </div>`;
       });
+    }
+
+    function openPackagePhoto(key) {
+      const pkg = packages.find(p => p.firebaseKey === key);
+      if (!pkg || !pkg.evidencePhoto) {
+        showToast('Este registro aún no tiene foto guardada', 'warn');
+        return;
+      }
+      showPhotoModal(pkg.evidencePhoto);
     }
 
     function getParsedTrackings() {
@@ -1494,25 +1417,60 @@
       return diff === -1 ? '♾️ Indefinido' : diff <= 0 ? 'Hoy' : diff === 1 ? '1 día' : `${diff} días`;
     }
 
-    function compressAndConvertImage(fileInput) {
-      return new Promise((resolve) => {
-        const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-        if (!file) { resolve(null); return; }
+    async function loadBitmapOrImage(file) {
+      if (typeof createImageBitmap === 'function') {
+        try {
+          return await createImageBitmap(file, { imageOrientation: 'from-image' });
+        } catch (e) {}
+      }
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onerror = () => reject(new Error('No se pudo leer la imagen'));
+        reader.onload = (ev) => {
           const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const scale = img.width > 320 ? 320 / img.width : 1;
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.35));
-          };
-          img.src = e.target.result;
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Imagen no válida'));
+          img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    async function compressAndConvertImage(fileInput) {
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      if (!file) return null;
+
+      const source = await loadBitmapOrImage(file);
+      const origW = source.width || 800;
+      const origH = source.height || 800;
+
+      const attempts = [
+        { maxSide: 900, quality: 0.72 },
+        { maxSide: 720, quality: 0.62 },
+        { maxSide: 560, quality: 0.52 },
+        { maxSide: 420, quality: 0.42 }
+      ];
+
+      let bestDataUrl = null;
+      for (const opt of attempts) {
+        const scale = Math.min(1, opt.maxSide / Math.max(origW, origH));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(origW * scale));
+        canvas.height = Math.max(1, Math.round(origH * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', opt.quality);
+        bestDataUrl = dataUrl;
+        if (dataUrl.length <= MAX_PHOTO_BASE64_LENGTH) {
+          if (source && typeof source.close === 'function') source.close();
+          return dataUrl;
+        }
+      }
+
+      if (source && typeof source.close === 'function') source.close();
+      return bestDataUrl;
     }
 
     document.getElementById('packageForm').addEventListener('submit', async (e) => {
@@ -1520,7 +1478,12 @@
       const entryDate = document.getElementById('entryDate').value;
       const status = document.getElementById('status').value;
       const cleanTrackings = getParsedTrackings().map(t => normalizeJmxCode(t)).filter(Boolean);
-      const photoBase64 = await compressAndConvertImage(document.getElementById('evidencePhoto'));
+      let photoBase64 = null;
+      try {
+        photoBase64 = await compressAndConvertImage(document.getElementById('evidencePhoto'));
+      } catch (err) {
+        showToast('⚠️ No se pudo procesar la foto, se guardará el registro', 'warn');
+      }
       const person = document.getElementById('personName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const items = cleanTrackings.length ? cleanTrackings : [''];
@@ -1596,13 +1559,43 @@
       if (isDeliveringInProgress) return;
       const key = document.getElementById('deliverKey').value; if (!key) return;
       isDeliveringInProgress = true;
-      document.getElementById('confirmDeliverBtn').disabled = true;
-      const selectedInput = activeDeliverPhotoInput || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null));
-      const photoBase64 = selectedInput ? await compressAndConvertImage(selectedInput) : null;
+      const btn = document.getElementById('confirmDeliverBtn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Subiendo...';
+
+      const selectedInput = activeDeliverPhotoInput
+        || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput')
+        : (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null));
+
+      let photoBase64 = null;
+      if (selectedInput) {
+        try {
+          photoBase64 = await compressAndConvertImage(selectedInput);
+        } catch (err) {
+          isDeliveringInProgress = false;
+          btn.disabled = false;
+          btn.textContent = prevText;
+          showToast('⛔ No se pudo leer la foto, intenta de nuevo', 'error');
+          return;
+        }
+      }
+
       const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
       const payload = { status: 'Entregado', signedDate: now.toISOString().slice(0, 16) };
       if (photoBase64) payload.evidencePhoto = photoBase64;
-      db.ref('packages/' + key).update(payload, () => { closeDeliverModal(); showToast('✅ Entregado', 'success'); });
+
+      db.ref('packages/' + key).update(payload, (err) => {
+        isDeliveringInProgress = false;
+        btn.disabled = false;
+        btn.textContent = prevText;
+        if (err) {
+          showToast('⛔ Error al guardar en la nube', 'error');
+          return;
+        }
+        closeDeliverModal();
+        showToast(photoBase64 ? '✅ Entregado con foto guardada' : '✅ Entregado', 'success');
+      });
     }
 
     function showPhotoModal(src) { document.getElementById('modalPreviewImage').src = src; document.getElementById('viewPhotoModal').style.display = 'flex'; }
@@ -1677,7 +1670,7 @@
       if (!q) { tbody.innerHTML = `<tr><td colspan="4" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>`; return; }
       const list = packages.filter(p => p.status === 'Entregado' && (p.person || '').toLowerCase().includes(q));
       document.getElementById('reportSummary').textContent = `📊 Entregados: ${list.length}`;
-      tbody.innerHTML = list.length ? list.map(pkg => `<tr><td><small>${pkg.tracking}</small></td><td><strong>${pkg.person}</strong></td><td>${formatDate(pkg.signedDate)}</td><td>${pkg.evidencePhoto ? `<button type="button" class="btn-photo" onclick="showPhotoModal('${pkg.evidencePhoto}')">📷 Ver</button>` : '---'}</td></tr>`).join('') : `<tr><td colspan="4" class="empty-message">Sin entregas.</td></tr>`;
+      tbody.innerHTML = list.length ? list.map(pkg => `<tr><td><small>${pkg.tracking}</small></td><td><strong>${pkg.person}</strong></td><td>${formatDate(pkg.signedDate)}</td><td>${pkg.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${pkg.firebaseKey}')">📷 Ver</button>` : '---'}</td></tr>`).join('') : `<tr><td colspan="4" class="empty-message">Sin entregas.</td></tr>`;
     }
   </script>
 </body>
