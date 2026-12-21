@@ -97,11 +97,6 @@
       padding: 6px 12px; font-size: 0.9rem; border-radius: 5px;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-    .btn-mini {
-      background-color: #334155; color: #ffffff; width: auto;
-      padding: 5px 10px; font-size: 0.84rem; border-radius: 5px;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
 
     details.section-collapse > summary {
       list-style: none; cursor: pointer; font-size: 1.14rem; font-weight: 700; color: #0f172a;
@@ -134,8 +129,13 @@
     .btn-edit { background-color: #0284c7; padding: 8px 13px; font-size: 0.95rem; width: auto; border-radius: 6px; }
     .btn-delete { background-color: var(--danger); padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
     .btn-photo { background-color: #8b5cf6; padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
+    .btn-pkg-photo { background-color: #d97706; padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
     .btn-upload-photo { background-color: #0284c7; padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
     .btn-restore { background-color: #0284c7; padding: 11px 13px; font-size: 1rem; border-radius: 6px; }
+
+    .photo-picker-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .photo-picker-row button { flex: 1 1 140px; padding: 9px 11px; font-size: 0.92rem; }
+    .photo-status-line { margin-top: 5px; font-size: 0.88rem; font-weight: 700; color: #15803d; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pkg-cards-list { display: flex; flex-direction: column; gap: 7px; width: 100%; }
     .pkg-card {
@@ -447,7 +447,7 @@
               <form id="packageForm" autocomplete="off">
                 <div class="form-group">
                   <label>Estado del Registro</label>
-                  <select id="status">
+                  <select id="status" onchange="togglePackagePhotoSection()">
                     <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
                     <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
                     <option value="Entregado">Entregado / Firmado</option>
@@ -470,6 +470,16 @@
                   </div>
                   <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
                   <div id="trackingPreview"></div>
+                </div>
+                <div class="form-group" id="registerPkgPhotoGroup">
+                  <label>Foto del Paquete para Identificar en Resguardo (se borra al entregar)</label>
+                  <input type="file" id="regPkgCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleRegisterPkgPhotoChange(this)">
+                  <input type="file" id="regPkgGalleryInput" accept="image/*" style="display:none;" onchange="handleRegisterPkgPhotoChange(this)">
+                  <div class="photo-picker-row">
+                    <button type="button" style="background:#d97706;" onclick="document.getElementById('regPkgCameraInput').click()">📷 Foto Paquete</button>
+                    <button type="button" style="background:#0284c7;" onclick="document.getElementById('regPkgGalleryInput').click()">🖼️ Subir Foto</button>
+                  </div>
+                  <div id="regPkgPhotoStatus" class="photo-status-line"></div>
                 </div>
                 <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone"></div>
                 <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3"></div>
@@ -604,7 +614,7 @@
       <div class="modal-header" id="deliverModalTitle">📦 Entregar Paquete</div>
       <input type="hidden" id="deliverKey">
       <div class="form-group">
-        <label>Evidencia de Entrega (se conserva 60 días y luego se purga)</label>
+        <label>Evidencia de Entrega (reemplaza y borra la foto de identificación del paquete)</label>
         <input type="file" id="deliverCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleDeliverPhotoChange(this)">
         <input type="file" id="deliverGalleryInput" accept="image/*" style="display:none;" onchange="handleDeliverPhotoChange(this)">
         <div style="display:flex; gap:6px;">
@@ -630,9 +640,19 @@
       <div class="form-group"><label>Teléfono 1</label><input type="tel" id="editPhone"></div>
       <div class="form-group"><label>Teléfono 2</label><input type="tel" id="editAltPhone"></div>
       <div class="form-group"><label>Teléfono 3</label><input type="tel" id="editPhone3"></div>
+      <div class="form-group">
+        <label>Foto de identificación del paquete (resguardo)</label>
+        <input type="file" id="editPkgCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleEditPkgPhotoChange(this)">
+        <input type="file" id="editPkgGalleryInput" accept="image/*" style="display:none;" onchange="handleEditPkgPhotoChange(this)">
+        <div class="photo-picker-row">
+          <button type="button" style="background:#d97706;" onclick="document.getElementById('editPkgCameraInput').click()">📷 Tomar Foto</button>
+          <button type="button" style="background:#0284c7;" onclick="document.getElementById('editPkgGalleryInput').click()">🖼️ Subir Foto</button>
+        </div>
+        <div id="editPkgPhotoStatus" class="photo-status-line"></div>
+      </div>
       <div class="form-group"><label class="checkbox-container"><input type="checkbox" id="editIsIndefinite"> ♾️ Indefinido</label></div>
       <div class="form-group"><label>Fecha</label><input type="datetime-local" id="editEntryDate"></div>
-      <div class="modal-actions"><button type="button" onclick="savePackageEdit()">Guardar</button><button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button></div>
+      <div class="modal-actions"><button type="button" id="saveEditBtn" onclick="savePackageEdit()">Guardar</button><button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button></div>
     </div>
   </div>
 
@@ -659,8 +679,9 @@
 
   <div id="viewPhotoModal" class="modal">
     <div class="modal-content" style="text-align:center;">
-      <div class="modal-header">📷 Evidencia</div>
+      <div class="modal-header" id="viewPhotoModalTitle">📷 Evidencia</div>
       <img id="modalPreviewImage" class="preview-img" src="" onclick="openLightbox(this.src)">
+      <div style="font-size:0.86rem; color:#475569; margin-bottom:8px;">Toca la imagen para ampliar</div>
       <button type="button" class="btn-cancel" onclick="closeViewPhotoModal()">Cerrar</button>
     </div>
   </div>
@@ -699,11 +720,13 @@
     let activeStream = null, activeVideoTrack = null, torchEnabled = false;
     let scannerTarget = null, scannerBatchMode = false;
     let codeReader = null, zxingCanvasReader = null, nativeBarcodeDetector = null, fastScanLoopId = null;
-    let activeDeliverPhotoInput = null, isDeliveringInProgress = false, purgedDescriptionDone = false;
+    let activeDeliverPhotoInput = null, activeRegPkgPhotoInput = null, activeEditPkgPhotoInput = null;
+    let clearEditPkgPhotoRequested = false, isDeliveringInProgress = false, isSavingFormInProgress = false, purgedDescriptionDone = false;
     let lastScannedValue = '', lastScannedTime = 0, lastVoicePhrase = '', lastVoiceTime = 0, toastTimeout = null, audioCtx = null;
 
     document.addEventListener('DOMContentLoaded', () => {
       setCurrentDate();
+      togglePackagePhotoSection();
       loadCachedPackagesInstantly();
       loadDismissedAuditKeys();
       listenToFirebase();
@@ -720,6 +743,56 @@
       });
     });
 
+    function togglePackagePhotoSection() {
+      const status = document.getElementById('status').value;
+      const grp = document.getElementById('registerPkgPhotoGroup');
+      if (grp) grp.style.display = status === 'Entregado' ? 'none' : 'block';
+    }
+
+    function handleRegisterPkgPhotoChange(inp) {
+      if (inp.files && inp.files[0]) {
+        activeRegPkgPhotoInput = inp;
+        const other = inp.id === 'regPkgCameraInput' ? document.getElementById('regPkgGalleryInput') : document.getElementById('regPkgCameraInput');
+        if (other) other.value = '';
+        renderRegPkgPhotoStatus(inp.files[0].name);
+      }
+    }
+    function renderRegPkgPhotoStatus(name) {
+      const el = document.getElementById('regPkgPhotoStatus');
+      if (!el) return;
+      if (!name) { el.innerHTML = ''; return; }
+      el.innerHTML = `<span>✅ Paquete: ${escapeHtml(name)}</span> <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.8rem;" onclick="clearRegisterPkgPhoto()">Quitar</button>`;
+    }
+    function clearRegisterPkgPhoto() {
+      activeRegPkgPhotoInput = null;
+      document.getElementById('regPkgCameraInput').value = '';
+      document.getElementById('regPkgGalleryInput').value = '';
+      renderRegPkgPhotoStatus('');
+    }
+
+    function handleEditPkgPhotoChange(inp) {
+      if (inp.files && inp.files[0]) {
+        activeEditPkgPhotoInput = inp;
+        clearEditPkgPhotoRequested = false;
+        const other = inp.id === 'editPkgCameraInput' ? document.getElementById('editPkgGalleryInput') : document.getElementById('editPkgCameraInput');
+        if (other) other.value = '';
+        renderEditPkgPhotoStatus(`✅ Nueva foto: ${inp.files[0].name}`, true);
+      }
+    }
+    function requestClearEditPkgPhoto() {
+      activeEditPkgPhotoInput = null;
+      document.getElementById('editPkgCameraInput').value = '';
+      document.getElementById('editPkgGalleryInput').value = '';
+      clearEditPkgPhotoRequested = true;
+      renderEditPkgPhotoStatus('🗑️ Se borrará la foto del paquete al guardar', false);
+    }
+    function renderEditPkgPhotoStatus(text, showClear) {
+      const el = document.getElementById('editPkgPhotoStatus');
+      if (!el) return;
+      if (!text) { el.innerHTML = ''; return; }
+      el.innerHTML = `<span>${escapeHtml(text)}</span>${showClear ? ` <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.8rem;" onclick="requestClearEditPkgPhoto()">Quitar</button>` : ''}`;
+    }
+
     function normalizePhone(phone) {
       const digits = String(phone || '').replace(/\D/g, '');
       if (digits.length > 10 && digits.startsWith('52')) return digits.slice(2);
@@ -727,12 +800,7 @@
     }
 
     function buildAuditLogEntry(action, detail = '') {
-      return {
-        action,
-        detail,
-        actor: ACTOR_LABEL,
-        at: new Date().toISOString()
-      };
+      return { action, detail, actor: ACTOR_LABEL, at: new Date().toISOString() };
     }
 
     function appendAuditLog(firebaseKey, action, detail = '') {
@@ -757,10 +825,7 @@
       if (!meta) {
         try { meta = JSON.parse(localStorage.getItem(AUDIT_SESSION_KEY) || 'null'); } catch (e) {}
       }
-      if (!meta) {
-        el.textContent = 'Corte: sin guardar';
-        return;
-      }
+      if (!meta) { el.textContent = 'Corte: sin guardar'; return; }
       const today = new Date().toISOString().slice(0, 10);
       const tag = meta.date === today ? 'Turno de hoy' : `Corte ${meta.date}`;
       el.textContent = `${tag} · ${meta.count || scannedPhysicalTrackings.size} escaneadas · Últ. ${meta.updatedAt || '--:--'}`;
@@ -788,16 +853,9 @@
 
       try {
         await db.ref('packages').update(updates);
-        expired.forEach(p => {
-          appendAuditLog(p.firebaseKey, 'FOTO_PURGADA_60D', 'Evidencia eliminada automáticamente tras 60 días; registro conservado.');
-        });
-        if (forceNotify || expired.length) {
-          showToast(`🧹 Se purgaron ${expired.length} fotos de +60 días (registros intactos)`, 'success');
-        }
-      } catch (e) {
-      } finally {
-        photoPurgeInFlight = false;
-      }
+        expired.forEach(p => appendAuditLog(p.firebaseKey, 'FOTO_PURGADA_60D', 'Evidencia eliminada tras 60 días; registro conservado.'));
+        if (forceNotify || expired.length) showToast(`🧹 Se purgaron ${expired.length} fotos de +60 días`, 'success');
+      } catch (e) {} finally { photoPurgeInFlight = false; }
     }
 
     function getDaysInResguardoNumber(p) {
@@ -814,8 +872,7 @@
     function buildResguardoRowsSorted() {
       const active = packages.filter(p => p.status === 'Resguardado');
       const sorted = active.slice().sort((a, b) => {
-        const da = getDaysInResguardoNumber(a);
-        const db = getDaysInResguardoNumber(b);
+        const da = getDaysInResguardoNumber(a), db = getDaysInResguardoNumber(b);
         if (da === null && db === null) return 0;
         if (da === null) return 1;
         if (db === null) return -1;
@@ -836,11 +893,7 @@
 
     function exportResguardoToExcel() {
       const rows = buildResguardoRowsSorted();
-      if (!rows.length) {
-        showToast('No hay paquetes en resguardo para exportar', 'warn');
-        return;
-      }
-
+      if (!rows.length) { showToast('No hay paquetes en resguardo para exportar', 'warn'); return; }
       const buckets = { '0-1 días': 0, '2-6 días': 0, '7-9 días': 0, '10+ días': 0, 'Indefinido': 0 };
       rows.forEach(r => {
         const d = r['Días en Resguardo'];
@@ -852,10 +905,7 @@
       });
       const summaryRows = Object.keys(buckets).map(k => ({ 'Rango': k, 'Cantidad': buckets[k] }));
       summaryRows.push({ 'Rango': 'Total Activos', 'Cantidad': rows.length });
-
       const today = new Date().toISOString().slice(0, 10);
-      const filename = `Resguardo_Paquetes_${today}.xlsx`;
-
       if (typeof XLSX !== 'undefined') {
         const ws = XLSX.utils.json_to_sheet(rows);
         ws['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 18 }];
@@ -864,17 +914,8 @@
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Resguardo');
         XLSX.utils.book_append_sheet(wb, wsSummary, 'Resumen_Dias');
-        XLSX.writeFile(wb, filename);
+        XLSX.writeFile(wb, `Resguardo_Paquetes_${today}.xlsx`);
         showToast(`✅ Excel descargado (${rows.length} paquetes)`, 'success');
-      } else {
-        const header = ['Nombre', 'Número de Guía', 'Teléfono', 'Fecha de Ingreso', 'Días en Resguardo'];
-        const csvLines = [header.join(',')].concat(rows.map(r => header.map(h => `"${String(r[h]).replace(/"/g, '""')}"`).join(',')));
-        const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = `Resguardo_Paquetes_${today}.csv`;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-        showToast('⚠️ Se descargó en CSV (sin conexión a XLSX)', 'warn');
       }
     }
 
@@ -882,19 +923,10 @@
       const missing = lastAuditMissingKeys
         .map(k => packages.find(p => p.firebaseKey === k))
         .filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
-      if (!missing.length) {
-        showToast('No hay faltantes para exportar', 'warn');
-        return;
-      }
+      if (!missing.length) { showToast('No hay faltantes para exportar', 'warn'); return; }
       const rows = missing.map(p => {
         const d = getDaysInResguardoNumber(p);
-        return {
-          'Nombre': p.person || '',
-          'Número de Guía': p.tracking || '',
-          'Teléfono': p.phone || '',
-          'Fecha de Ingreso': formatDate(p.entryDate),
-          'Días en Resguardo': d === null ? 'Indefinido' : d
-        };
+        return { 'Nombre': p.person || '', 'Número de Guía': p.tracking || '', 'Teléfono': p.phone || '', 'Fecha de Ingreso': formatDate(p.entryDate), 'Días en Resguardo': d === null ? 'Indefinido' : d };
       });
       const today = new Date().toISOString().slice(0, 10);
       if (typeof XLSX !== 'undefined') {
@@ -908,27 +940,16 @@
     }
 
     function loadDismissedAuditKeys() {
-      try {
-        const raw = sessionStorage.getItem(AUDIT_DISMISSED_KEY);
-        if (raw) {
-          JSON.parse(raw).forEach(k => { if (k) auditDismissedKeys.add(String(k)); });
-        }
-      } catch (e) {}
+      try { const raw = sessionStorage.getItem(AUDIT_DISMISSED_KEY); if (raw) JSON.parse(raw).forEach(k => { if (k) auditDismissedKeys.add(String(k)); }); } catch (e) {}
     }
-
     function saveDismissedAuditKeys() {
-      try {
-        sessionStorage.setItem(AUDIT_DISMISSED_KEY, JSON.stringify(Array.from(auditDismissedKeys)));
-      } catch (e) {}
+      try { sessionStorage.setItem(AUDIT_DISMISSED_KEY, JSON.stringify(Array.from(auditDismissedKeys))); } catch (e) {}
     }
 
     function updateScannerCounterBadge() {
       const badge = document.getElementById('scannerCounterBadge');
       if (!badge) return;
-      if (scannerTarget !== 'inventory') {
-        badge.style.display = 'none';
-        return;
-      }
+      if (scannerTarget !== 'inventory') { badge.style.display = 'none'; return; }
       const n = scannedPhysicalTrackings.size;
       badge.textContent = `${n} ${n === 1 ? 'paquete escaneado' : 'paquetes escaneados'}`;
       badge.style.display = 'inline-flex';
@@ -944,64 +965,40 @@
     function speakPhrase(phrase, minGapMs = 1500) {
       const now = Date.now();
       if (phrase === lastVoicePhrase && now - lastVoiceTime < minGapMs) return;
-      lastVoicePhrase = phrase;
-      lastVoiceTime = now;
+      lastVoicePhrase = phrase; lastVoiceTime = now;
       try {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(phrase);
-        utter.lang = 'es-MX';
-        utter.rate = 1.05;
-        utter.volume = 1.0;
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        const esVoice = voices.find(v => /es(-|_)?(mx|us|419|es)/i.test(v.lang));
-        if (esVoice) utter.voice = esVoice;
+        utter.lang = 'es-MX'; utter.rate = 1.05; utter.volume = 1.0;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
-
     function speakRepeatedGuide() { speakPhrase('guía repetida', 1500); }
 
     function showToast(msg, type = 'info') {
       const el = document.getElementById('toastBanner');
       el.textContent = msg;
       el.className = type === 'success' ? 'toast-success' : (type === 'warn' ? 'toast-warn' : (type === 'error' ? 'toast-error' : ''));
-      void el.offsetWidth;
-      el.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+      void el.offsetWidth; el.classList.add('show');
+      clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function copyTrackingCode(rawCode) {
       const code = String(rawCode || '').trim();
       if (!code) return;
-      const done = () => {
-        if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} }
-        showToast(`📋 Guía copiada: ${code}`, 'success');
-      };
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyText(code, done));
-      } else {
-        fallbackCopyText(code, done);
-      }
+      const done = () => { if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} } showToast(`📋 Guía copiada: ${code}`, 'success'); };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyText(code, done));
+      else fallbackCopyText(code, done);
     }
 
     function fallbackCopyText(text, onDone) {
       try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        document.execCommand('copy');
-        document.body.removeChild(ta);
+        const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-9999px'; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
         if (onDone) onDone();
-      } catch (e) {
-        showToast('⛔ No se pudo copiar la guía', 'error');
-      }
+      } catch (e) { showToast('⛔ No se pudo copiar la guía', 'error'); }
     }
 
     function playScanBeep(isError = false) {
@@ -1011,15 +1008,10 @@
         if (!Ctx) return;
         if (!audioCtx) audioCtx = new Ctx();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = isError ? 320 : 1320;
-        gain.gain.value = 0.09;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = isError ? 320 : 1320; gain.gain.value = 0.09;
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
       } catch (e) {}
     }
 
@@ -1027,12 +1019,7 @@
       const text = String(raw || '').trim().toUpperCase();
       if (!text) return null;
       if (text.startsWith('{') && text.endsWith('}')) {
-        try {
-          const parsed = JSON.parse(text);
-          const candidate = parsed.CCI || parsed.cci || parsed.tracking || parsed.waybill || '';
-          const mJson = String(candidate).toUpperCase().match(/\bJMX\d{12}\b/);
-          if (mJson) return mJson[0];
-        } catch (e) {}
+        try { const p = JSON.parse(text); const m = String(p.CCI || p.cci || p.tracking || p.waybill || '').toUpperCase().match(/\bJMX\d{12}\b/); if (m) return m[0]; } catch (e) {}
       }
       const m = text.match(/JMX\d{12}/);
       return m ? m[0] : null;
@@ -1044,31 +1031,22 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length) {
-          packages = parsed.map(({ description, evidencePhoto, ...rest }) => rest);
+          packages = parsed.map(({ description, evidencePhoto, packagePhoto, ...rest }) => rest);
           rebuildIndexes(); renderGeneralCards(); renderScannedChips();
         }
       } catch (e) {}
     }
 
     function savePackagesCache(list) {
-      try {
-        localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(list.map(({ description, evidencePhoto, ...r }) => r)));
-      } catch (e) {}
+      try { localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(list.map(({ description, evidencePhoto, packagePhoto, ...r }) => r))); } catch (e) {}
     }
 
     function purgeLegacyDescriptionsInFirebase(data) {
       if (purgedDescriptionDone || !data || typeof data !== 'object') return;
       purgedDescriptionDone = true;
       const updates = {};
-      Object.keys(data).forEach((key) => {
-        const row = data[key];
-        if (row && Object.prototype.hasOwnProperty.call(row, 'description')) {
-          updates[`${key}/description`] = null;
-        }
-      });
-      if (Object.keys(updates).length) {
-        db.ref('packages').update(updates).catch(() => {});
-      }
+      Object.keys(data).forEach((key) => { if (data[key] && Object.prototype.hasOwnProperty.call(data[key], 'description')) updates[`${key}/description`] = null; });
+      if (Object.keys(updates).length) db.ref('packages').update(updates).catch(() => {});
     }
 
     function listenToFirebase() {
@@ -1078,25 +1056,16 @@
         const ser = JSON.stringify(data || {});
         if (ser === lastPackagesSnapshotHash) return;
         lastPackagesSnapshotHash = ser;
-        packages = data ? Object.keys(data).map(k => {
-          const { description, ...clean } = data[k] || {};
-          return { firebaseKey: k, ...clean };
-        }) : [];
+        packages = data ? Object.keys(data).map(k => { const { description, ...clean } = data[k] || {}; return { firebaseKey: k, ...clean }; }) : [];
         savePackagesCache(packages);
-        rebuildIndexes();
-        renderGeneralCards();
-        renderScannedChips();
-        executeSearch();
-        generateClientReport();
+        rebuildIndexes(); renderGeneralCards(); renderScannedChips(); executeSearch(); generateClientReport();
         if (auditHasRun) renderMissingAuditRows();
         purgeExpiredDeliveryPhotos(false);
       });
     }
 
     function rebuildIndexes() {
-      packageByTrackingMap.clear();
-      clientMetricsMap.clear();
-      clientDirectory = [];
+      packageByTrackingMap.clear(); clientMetricsMap.clear(); clientDirectory = [];
       const grouped = new Map();
       packages.forEach(p => {
         const t = String(p.tracking || '').trim().toUpperCase();
@@ -1108,13 +1077,9 @@
       });
       grouped.forEach((list, k) => {
         const phones = new Set(), alt = new Set(), dates = new Set(), names = new Set();
-        let ent = 0, anom = 0, resg = 0;
-        let bestName = '';
+        let ent = 0, anom = 0, resg = 0, bestName = '';
         list.forEach(p => {
-          if (p.person && String(p.person).trim()) {
-            names.add(String(p.person).trim().toLowerCase());
-            if (String(p.person).trim().length > bestName.length) bestName = String(p.person).trim();
-          }
+          if (p.person && String(p.person).trim()) { names.add(String(p.person).trim().toLowerCase()); if (String(p.person).trim().length > bestName.length) bestName = String(p.person).trim(); }
           if (p.phone) phones.add(String(p.phone).trim());
           if (p.altPhone) alt.add(String(p.altPhone).trim());
           if (p.phone3) alt.add(String(p.phone3).trim());
@@ -1122,30 +1087,12 @@
           if (p.status === 'Anomalía' || p.anomalyDate) anom++;
           if (p.status === 'Resguardado') { resg++; if (p.entryDate) dates.add(p.entryDate.slice(0, 10)); }
         });
-        const arr = Array.from(phones);
-        const mainPhone = arr[0] || list[0].phone || '';
+        const arr = Array.from(phones), mainPhone = arr[0] || list[0].phone || '';
         const sec = Array.from(alt).filter(x => x && x !== mainPhone);
         const allPhones = [mainPhone, ...sec, ...arr.slice(1)].filter(Boolean);
-        clientMetricsMap.set(k, {
-          mainPhone: mainPhone || '---',
-          secondaryPhones: sec,
-          deliveredCount: ent,
-          anomalyCount: anom,
-          activeResguardoCount: resg,
-          resguardoDaysCount: dates.size,
-          hasNameCollision: names.size > 1
-        });
+        clientMetricsMap.set(k, { mainPhone: mainPhone || '---', secondaryPhones: sec, deliveredCount: ent, anomalyCount: anom, activeResguardoCount: resg, resguardoDaysCount: dates.size, hasNameCollision: names.size > 1 });
         if (bestName || mainPhone) {
-          clientDirectory.push({
-            key: k,
-            name: bestName || 'Sin nombre',
-            phone: mainPhone,
-            altPhone: sec[0] || '',
-            phone3: sec[1] || '',
-            searchPhones: allPhones.map(normalizePhone).join(' '),
-            searchName: (bestName || '').toLowerCase(),
-            total: list.length
-          });
+          clientDirectory.push({ key: k, name: bestName || 'Sin nombre', phone: mainPhone, altPhone: sec[0] || '', phone3: sec[1] || '', searchPhones: allPhones.map(normalizePhone).join(' '), searchName: (bestName || '').toLowerCase(), total: list.length });
         }
       });
     }
@@ -1156,121 +1103,70 @@
       return clientMetricsMap.get(k) || { mainPhone: p.phone || '---', secondaryPhones: [], deliveredCount: 0, anomalyCount: 0, activeResguardoCount: 0, resguardoDaysCount: 0, hasNameCollision: false };
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
-    function hideSuggestions(listId) {
-      const box = document.getElementById(listId);
-      if (box) box.style.display = 'none';
-    }
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function hideSuggestions(listId) { const box = document.getElementById(listId); if (box) box.style.display = 'none'; }
 
     function showClientSuggestions(field) {
       const isPhone = field === 'phone';
       const input = document.getElementById(isPhone ? 'phone' : 'personName');
       const box = document.getElementById(isPhone ? 'phoneSuggestions' : 'nameSuggestions');
-      const otherBoxId = isPhone ? 'nameSuggestions' : 'phoneSuggestions';
-      hideSuggestions(otherBoxId);
-
+      hideSuggestions(isPhone ? 'nameSuggestions' : 'phoneSuggestions');
       const q = (input.value || '').trim().toLowerCase();
       if (q.length < 2) { box.style.display = 'none'; return; }
       const qDigits = normalizePhone(q);
-      const matches = clientDirectory
-        .filter(c => isPhone
-          ? (qDigits ? c.searchPhones.replace(/\D/g, '').includes(qDigits) : c.searchPhones.includes(q))
-          : c.searchName.includes(q))
-        .slice(0, 5);
-
+      const matches = clientDirectory.filter(c => isPhone ? (qDigits ? c.searchPhones.replace(/\D/g, '').includes(qDigits) : c.searchPhones.includes(q)) : c.searchName.includes(q)).slice(0, 5);
       if (!matches.length) { box.style.display = 'none'; return; }
-
       box.innerHTML = matches.map((c, idx) => {
         const extra = [c.altPhone, c.phone3].filter(Boolean).join(', ');
-        return `
-          <div class="autocomplete-item" data-idx="${idx}" onclick="selectClientSuggestion('${field}', ${idx})">
-            <span class="autocomplete-item-name">${escapeHtml(c.name)}</span>
-            <span class="autocomplete-item-meta">📱 ${escapeHtml(c.phone || '---')}${extra ? ` · Alt: ${escapeHtml(extra)}` : ''} · ${c.total} reg.</span>
-          </div>`;
+        return `<div class="autocomplete-item" onclick="selectClientSuggestion('${field}', ${idx})"><span class="autocomplete-item-name">${escapeHtml(c.name)}</span><span class="autocomplete-item-meta">📱 ${escapeHtml(c.phone || '---')}${extra ? ` · Alt: ${escapeHtml(extra)}` : ''} · ${c.total} reg.</span></div>`;
       }).join('');
-      box._matches = matches;
-      box.style.display = 'block';
+      box._matches = matches; box.style.display = 'block';
     }
 
     function selectClientSuggestion(field, idx) {
       const box = document.getElementById(field === 'phone' ? 'phoneSuggestions' : 'nameSuggestions');
       const c = box && box._matches ? box._matches[idx] : null;
       if (!c) return;
-      document.getElementById('phone').value = c.phone || '';
-      document.getElementById('personName').value = c.name || '';
-      document.getElementById('altPhone').value = c.altPhone || '';
-      document.getElementById('phone3').value = c.phone3 || '';
-      hideSuggestions('phoneSuggestions');
-      hideSuggestions('nameSuggestions');
+      document.getElementById('phone').value = c.phone || ''; document.getElementById('personName').value = c.name || '';
+      document.getElementById('altPhone').value = c.altPhone || ''; document.getElementById('phone3').value = c.phone3 || '';
+      hideSuggestions('phoneSuggestions'); hideSuggestions('nameSuggestions');
       showToast(`✅ Datos cargados: ${c.name}`, 'success');
-      const trackingEl = document.getElementById('trackingNum');
-      if (trackingEl) trackingEl.focus();
+      const el = document.getElementById('trackingNum'); if (el) el.focus();
     }
 
     function buildZxingHints() {
       const hints = new Map();
       hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
       if (ZXing.DecodeHintType.ALSO_INVERTED) hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
-      if (ZXing.BarcodeFormat) {
-        hints.set(ZXing.BarcodeFormat.POSSIBLE_FORMATS, [
-          ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.CODE_93,
-          ZXing.BarcodeFormat.QR_CODE, ZXing.BarcodeFormat.DATA_MATRIX, ZXing.BarcodeFormat.EAN_13,
-          ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.ITF
-        ]);
-      }
       return hints;
     }
 
     async function initNativeDetector() {
       if (!('BarcodeDetector' in window)) return null;
-      try {
-        const wanted = ['code_128', 'code_39', 'code_93', 'qr_code', 'data_matrix', 'ean_13', 'ean_8', 'itf'];
-        if (typeof BarcodeDetector.getSupportedFormats === 'function') {
-          const supported = await BarcodeDetector.getSupportedFormats();
-          const valid = wanted.filter(f => supported.includes(f));
-          return new BarcodeDetector({ formats: valid.length ? valid : ['qr_code', 'code_128'] });
-        }
-        return new BarcodeDetector({ formats: wanted });
-      } catch (e) { return null; }
+      try { return new BarcodeDetector({ formats: ['code_128', 'code_39', 'qr_code', 'data_matrix', 'ean_13'] }); } catch (e) { return null; }
     }
 
-    function stopHighSensitivityLoop() {
-      if (fastScanLoopId) { clearInterval(fastScanLoopId); fastScanLoopId = null; }
-    }
-
+    function stopHighSensitivityLoop() { if (fastScanLoopId) { clearInterval(fastScanLoopId); fastScanLoopId = null; } }
     function startHighSensitivityLoop(videoEl) {
       stopHighSensitivityLoop();
-      const canvas = document.getElementById('scannerWorkCanvas');
-      const ctx = canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+      const canvas = document.getElementById('scannerWorkCanvas'), ctx = canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null;
       let busy = false, frameStep = 0;
-
       fastScanLoopId = setInterval(async () => {
-        if (busy || !videoEl || videoEl.readyState < 2 || videoEl.paused || videoEl.ended) return;
+        if (busy || !videoEl || videoEl.readyState < 2) return;
         const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
         if (!vw || !vh) return;
         busy = true; frameStep++;
-
         try {
           if (nativeBarcodeDetector) {
             const hits = await nativeBarcodeDetector.detect(videoEl);
-            if (hits && hits.length > 0) {
-              for (const h of hits) {
-                if (h && h.rawValue) { handleDetectedBarcodeText(h.rawValue); busy = false; return; }
-              }
-            }
+            if (hits && hits.length) { for (const h of hits) { if (h && h.rawValue) { handleDetectedBarcodeText(h.rawValue); busy = false; return; } } }
           }
           if (canvas && ctx && zxingCanvasReader && typeof ZXing !== 'undefined') {
             const cropW = Math.round(vw * 0.985), cropH = Math.round(vh * 0.72);
-            const sx = Math.round((vw - cropW) / 2), sy = Math.round((vh - cropH) / 2);
             canvas.width = cropW; canvas.height = cropH;
             ctx.filter = frameStep % 2 === 0 ? 'contrast(1.55) grayscale(1)' : 'none';
-            ctx.drawImage(videoEl, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
-            const luminance = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
-            const binaryBitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(luminance));
-            const res = zxingCanvasReader.decodeBitmap(binaryBitmap);
+            ctx.drawImage(videoEl, Math.round((vw - cropW) / 2), Math.round((vh - cropH) / 2), cropW, cropH, 0, 0, cropW, cropH);
+            const res = zxingCanvasReader.decodeBitmap(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(canvas))));
             if (res && res.getText()) handleDetectedBarcodeText(res.getText());
           }
         } catch (e) {} finally { busy = false; }
@@ -1282,12 +1178,7 @@
         const devices = await navigator.mediaDevices.enumerateDevices();
         const vids = devices.filter(d => d.kind === 'videoinput');
         const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label));
-        const mainFirst = rear.slice().sort((a, b) => {
-          const aUltra = /ultra|0\.5|0\.6|wide/i.test(a.label) ? 1 : 0;
-          const bUltra = /ultra|0\.5|0\.6|wide/i.test(b.label) ? 1 : 0;
-          return aUltra - bUltra;
-        });
-        backCameras = mainFirst.length ? mainFirst : vids;
+        backCameras = rear.length ? rear : vids;
       } catch (e) { backCameras = []; }
     }
 
@@ -1295,189 +1186,96 @@
       scannerTarget = target; torchEnabled = false; lastScannedValue = ''; lastScannedTime = 0;
       document.getElementById('torchBtn').classList.remove('flash-on');
       document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
-      setScannerBatchMode(target === 'inventory');
-      updateScannerCounterBadge();
+      setScannerBatchMode(target === 'inventory'); updateScannerCounterBadge();
       document.getElementById('scannerModal').classList.add('active');
       nativeBarcodeDetector = await initNativeDetector();
       if (typeof ZXing !== 'undefined') { zxingCanvasReader = new ZXing.MultiFormatReader(); zxingCanvasReader.setHints(buildZxingHints()); }
-      await discoverBackCameras();
-      await startCameraStream();
+      await discoverBackCameras(); await startCameraStream();
     }
 
     async function startCameraStream() {
       stopCameraStreamOnly();
-      const videoEl = document.getElementById('scannerVideo');
-      const lensBtn = document.getElementById('lensSwitchBtn');
+      const videoEl = document.getElementById('scannerVideo'), lensBtn = document.getElementById('lensSwitchBtn');
       const chosen = backCameras[currentCameraIndex] || null;
       lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
-      const videoConstraints = chosen && chosen.deviceId
-        ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: 'continuous' }
-        : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: 'continuous' };
       try {
-        activeStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: videoConstraints });
-        videoEl.srcObject = activeStream;
-        await videoEl.play();
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: chosen && chosen.deviceId ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } } : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+        videoEl.srcObject = activeStream; await videoEl.play();
         activeVideoTrack = activeStream.getVideoTracks()[0] || null;
-        await discoverBackCameras();
-        if (backCameras.length > 1) lensBtn.textContent = `Lente ${currentCameraIndex + 1}/${backCameras.length}`;
-        document.querySelectorAll('.jt-zoom-pill').forEach(b => b.classList.toggle('active-zoom', parseFloat(b.dataset.zoom) === 1));
-        if (typeof ZXing !== 'undefined') {
-          codeReader = new ZXing.BrowserMultiFormatReader(buildZxingHints(), 40);
-          codeReader.decodeFromStream(activeStream, videoEl, (r) => { if (r && r.getText()) handleDetectedBarcodeText(r.getText()); }).catch(() => {});
-        }
-        startHighSensitivityLoop(videoEl);
-        setScannerStatusLine('Apunta al QR o código de barras');
+        startHighSensitivityLoop(videoEl); setScannerStatusLine('Apunta al QR o código de barras');
       } catch (e) { setScannerStatusLine('No se pudo abrir la cámara', 'warn'); }
     }
 
-    async function switchCameraLens() {
-      if (backCameras.length <= 1) { showToast('Solo se detectó un lente trasero', 'warn'); return; }
-      currentCameraIndex = (currentCameraIndex + 1) % backCameras.length;
-      torchEnabled = false; document.getElementById('torchBtn').classList.remove('flash-on');
-      await startCameraStream();
-    }
-
+    async function switchCameraLens() { if (backCameras.length <= 1) return; currentCameraIndex = (currentCameraIndex + 1) % backCameras.length; await startCameraStream(); }
     async function toggleTorch() {
-      const btn = document.getElementById('torchBtn');
-      const track = activeVideoTrack || (activeStream && activeStream.getVideoTracks()[0]);
-      if (!track) { showToast('Cámara no lista', 'warn'); return; }
+      const btn = document.getElementById('torchBtn'), track = activeVideoTrack || (activeStream && activeStream.getVideoTracks()[0]);
+      if (!track) return;
       const nextState = !torchEnabled;
-      let ok = false;
-      try { await track.applyConstraints({ advanced: [{ torch: nextState }] }); ok = true; } catch (e) {}
-      if (!ok) { torchEnabled = false; btn.classList.remove('flash-on'); showToast('Flash bloqueado en este lente', 'warn'); return; }
-      torchEnabled = nextState; btn.classList.toggle('flash-on', torchEnabled);
-      setScannerStatusLine(torchEnabled ? '⚡ Flash encendido' : 'Flash apagado');
+      try { await track.applyConstraints({ advanced: [{ torch: nextState }] }); torchEnabled = nextState; btn.classList.toggle('flash-on', torchEnabled); } catch (e) { showToast('Flash bloqueado', 'warn'); }
     }
-
     function stopCameraStreamOnly() {
       stopHighSensitivityLoop();
-      if (codeReader) { try { codeReader.reset(); } catch (e) {} codeReader = null; }
-      const videoEl = document.getElementById('scannerVideo');
-      if (activeStream) { activeStream.getTracks().forEach(t => { try { t.applyConstraints({ advanced: [{ torch: false }] }); } catch (e) {} t.stop(); }); }
-      if (videoEl && videoEl.srcObject) { videoEl.srcObject.getTracks().forEach(t => t.stop()); videoEl.srcObject = null; }
+      if (activeStream) activeStream.getTracks().forEach(t => t.stop());
+      const v = document.getElementById('scannerVideo'); if (v && v.srcObject) { v.srcObject.getTracks().forEach(t => t.stop()); v.srcObject = null; }
       activeStream = null; activeVideoTrack = null;
     }
-
-    function closeBarcodeScanner() {
-      stopCameraStreamOnly(); torchEnabled = false; scannerTarget = null;
-      updateScannerCounterBadge(); document.getElementById('scannerModal').classList.remove('active');
-    }
-
-    function setScannerBatchMode(isBatch) {
-      scannerBatchMode = !!isBatch;
-      document.getElementById('tabScanSingle').classList.toggle('active', !scannerBatchMode);
-      document.getElementById('tabScanBatch').classList.toggle('active', scannerBatchMode);
-    }
-
-    function submitManualScannerCode() {
-      const inp = document.getElementById('jtManualCodeInput');
-      if (!inp.value.trim()) return;
-      handleDetectedBarcodeText(inp.value.trim()); inp.value = '';
-    }
+    function closeBarcodeScanner() { stopCameraStreamOnly(); scannerTarget = null; updateScannerCounterBadge(); document.getElementById('scannerModal').classList.remove('active'); }
+    function setScannerBatchMode(isBatch) { scannerBatchMode = !!isBatch; document.getElementById('tabScanSingle').classList.toggle('active', !scannerBatchMode); document.getElementById('tabScanBatch').classList.toggle('active', scannerBatchMode); }
+    function submitManualScannerCode() { const inp = document.getElementById('jtManualCodeInput'); if (!inp.value.trim()) return; handleDetectedBarcodeText(inp.value.trim()); inp.value = ''; }
 
     function handleDetectedBarcodeText(raw) {
       const code = extractStrictJmxCode(raw);
       if (!code) { playScanBeep(true); showToast('⛔ No es JMX + 12 dígitos', 'error'); return; }
       const now = Date.now();
-      const debounceMs = scannerTarget === 'inventory' ? 1800 : 900;
-      if (code === lastScannedValue && now - lastScannedTime < debounceMs) return;
+      if (code === lastScannedValue && now - lastScannedTime < (scannerTarget === 'inventory' ? 1800 : 900)) return;
       lastScannedValue = code; lastScannedTime = now;
-
-      if (scannerTarget === 'search') {
-        playScanBeep(false); closeBarcodeScanner();
-        document.getElementById('searchInput').value = code; executeSearch();
-      } else if (scannerTarget === 'register') {
-        playScanBeep(false);
-        const ta = document.getElementById('trackingNum');
-        const existing = ta.value.split(/[\n,;\s]+/).map(x => extractStrictJmxCode(x)).filter(Boolean);
-        if (!existing.includes(code)) { ta.value = ta.value.trim() ? `${ta.value.trim()}\n${code}` : code; updateTrackingPreview(); }
+      if (scannerTarget === 'search') { playScanBeep(false); closeBarcodeScanner(); document.getElementById('searchInput').value = code; executeSearch(); }
+      else if (scannerTarget === 'register') {
+        playScanBeep(false); const ta = document.getElementById('trackingNum');
+        const ex = ta.value.split(/[\n,;\s]+/).map(extractStrictJmxCode).filter(Boolean);
+        if (!ex.includes(code)) { ta.value = ta.value.trim() ? `${ta.value.trim()}\n${code}` : code; updateTrackingPreview(); }
         if (!scannerBatchMode) closeBarcodeScanner();
-        else showToast(`✅ Guía agregada: ${code}`, 'success');
       } else if (scannerTarget === 'inventory') {
-        if (scannedPhysicalTrackings.has(code)) {
-          playScanBeep(true); speakRepeatedGuide();
-          setScannerStatusLine(`🔁 Guía repetida: ${code}`, 'warn');
-          showToast(`🔁 Guía repetida: ${code}`, 'warn'); return;
-        }
+        if (scannedPhysicalTrackings.has(code)) { playScanBeep(true); speakRepeatedGuide(); setScannerStatusLine(`🔁 Guía repetida: ${code}`, 'warn'); return; }
         scannedPhysicalTrackings.add(code);
         localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
-        saveAuditSessionMeta();
-        renderScannedChips(); updateScannerCounterBadge();
-        const isRegistered = packageByTrackingMap.has(code);
+        saveAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge();
         const alertBox = document.getElementById('unregisteredScanAlert');
-        if (!isRegistered) {
-          playScanBeep(true); speakPhrase('guía no registrada', 1600);
-          setScannerStatusLine(`⚠️ Guía no registrada: ${code}`, 'warn');
-          alertBox.className = 'scan-alert-box show';
-          alertBox.innerHTML = `<div>🚨 No registrada: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`;
-        } else {
-          playScanBeep(false); setScannerStatusLine(`✅ Escaneada: ${code}`, 'ok');
-        }
+        if (!packageByTrackingMap.has(code)) { playScanBeep(true); speakPhrase('guía no registrada', 1600); setScannerStatusLine(`⚠️ Guía no registrada: ${code}`, 'warn'); alertBox.className = 'scan-alert-box show'; alertBox.innerHTML = `<div>🚨 No registrada: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`; }
+        else { playScanBeep(false); setScannerStatusLine(`✅ Escaneada: ${code}`, 'ok'); }
       }
     }
-
     async function setCameraZoom(z) {
       document.querySelectorAll('.jt-zoom-pill').forEach(b => b.classList.toggle('active-zoom', parseFloat(b.dataset.zoom) === z));
       if (!activeVideoTrack || !activeVideoTrack.getCapabilities) return;
-      try {
-        const caps = activeVideoTrack.getCapabilities();
-        if (caps.zoom) await activeVideoTrack.applyConstraints({ advanced: [{ zoom: Math.min(caps.zoom.max, Math.max(caps.zoom.min, z)) }] });
-      } catch (e) {}
+      try { const caps = activeVideoTrack.getCapabilities(); if (caps.zoom) await activeVideoTrack.applyConstraints({ advanced: [{ zoom: Math.min(caps.zoom.max, Math.max(caps.zoom.min, z)) }] }); } catch (e) {}
     }
 
-    function setCurrentDate() {
-      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      document.getElementById('entryDate').value = now.toISOString().slice(0, 16);
-    }
-
-    function jumpToRegisterForm() {
-      document.getElementById('registerCollapse').open = true;
-      document.getElementById('registerPackageCard').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function getParsedTrackings() {
-      return document.getElementById('trackingNum').value.split(/[\n,;\s]+/).map(x => extractStrictJmxCode(x)).filter(Boolean);
-    }
-    function updateTrackingPreview() {
-      const list = getParsedTrackings();
-      document.getElementById('trackingPreview').innerHTML = list.map(t => `<span class="tracking-chip">📦 ${t}</span>`).join('');
-    }
+    function setCurrentDate() { const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); document.getElementById('entryDate').value = now.toISOString().slice(0, 16); }
+    function jumpToRegisterForm() { document.getElementById('registerCollapse').open = true; document.getElementById('registerPackageCard').scrollIntoView({ behavior: 'smooth' }); }
+    function getParsedTrackings() { return document.getElementById('trackingNum').value.split(/[\n,;\s]+/).map(extractStrictJmxCode).filter(Boolean); }
+    function updateTrackingPreview() { document.getElementById('trackingPreview').innerHTML = getParsedTrackings().map(t => `<span class="tracking-chip">📦 ${t}</span>`).join(''); }
 
     function addPhysicalItem() {
-      const inp = document.getElementById('inventoryScanInput');
-      const code = extractStrictJmxCode(inp.value);
+      const inp = document.getElementById('inventoryScanInput'), code = extractStrictJmxCode(inp.value);
       if (!code) { showToast('⛔ Solo JMX + 12 dígitos', 'error'); return; }
-      if (scannedPhysicalTrackings.has(code)) {
-        playScanBeep(true); speakRepeatedGuide(); showToast(`🔁 Guía repetida: ${code}`, 'warn'); inp.value = ''; return;
-      }
+      if (scannedPhysicalTrackings.has(code)) { playScanBeep(true); speakRepeatedGuide(); showToast(`🔁 Guía repetida: ${code}`, 'warn'); inp.value = ''; return; }
       scannedPhysicalTrackings.add(code);
       localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
-      saveAuditSessionMeta();
-      inp.value = ''; renderScannedChips(); updateScannerCounterBadge();
+      saveAuditSessionMeta(); inp.value = ''; renderScannedChips(); updateScannerCounterBadge();
       const alertBox = document.getElementById('unregisteredScanAlert');
-      if (!packageByTrackingMap.has(code)) {
-        playScanBeep(true); speakPhrase('guía no registrada', 1600);
-        alertBox.className = 'scan-alert-box show';
-        alertBox.innerHTML = `<div>🚨 No registrado: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`;
-      } else {
-        playScanBeep(false); alertBox.className = 'scan-alert-box';
-      }
+      if (!packageByTrackingMap.has(code)) { playScanBeep(true); speakPhrase('guía no registrada', 1600); alertBox.className = 'scan-alert-box show'; alertBox.innerHTML = `<div>🚨 No registrado: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`; }
+      else { playScanBeep(false); alertBox.className = 'scan-alert-box'; }
     }
-
     function renderScannedChips() {
       const c = document.getElementById('scannedChipsContainer');
       if (!scannedPhysicalTrackings.size) { c.innerHTML = '<small style="color:#64748b;">Ninguna guía agregada.</small>'; return; }
       c.innerHTML = Array.from(scannedPhysicalTrackings).map(t => `<span class="inventory-chip ${packageByTrackingMap.has(t) ? '' : 'chip-unregistered'}">${t}</span>`).join('');
     }
-
     function clearInventoryAudit() {
-      scannedPhysicalTrackings.clear();
-      localStorage.removeItem('scannedPhysicalTrackings');
-      localStorage.removeItem(AUDIT_SESSION_KEY);
-      auditDismissedKeys.clear(); saveDismissedAuditKeys();
-      lastAuditMissingKeys = []; auditHasRun = false;
-      renderAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge();
-      document.getElementById('auditResults').style.display = 'none';
+      scannedPhysicalTrackings.clear(); localStorage.removeItem('scannedPhysicalTrackings'); localStorage.removeItem(AUDIT_SESSION_KEY);
+      auditDismissedKeys.clear(); saveDismissedAuditKeys(); lastAuditMissingKeys = []; auditHasRun = false;
+      renderAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge(); document.getElementById('auditResults').style.display = 'none';
     }
     function copyInventoryBackup() { copyTrackingCode(Array.from(scannedPhysicalTrackings).join('\n')); }
     function openPasteModal() { document.getElementById('pasteModal').style.display = 'flex'; }
@@ -1485,46 +1283,24 @@
     function processPastedTrackings() {
       document.getElementById('pasteTrackingsText').value.split(/[\n,;\s]+/).forEach(x => { const c = extractStrictJmxCode(x); if (c) scannedPhysicalTrackings.add(c); });
       localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
-      saveAuditSessionMeta();
-      renderScannedChips(); updateScannerCounterBadge(); closePasteModal();
+      saveAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge(); closePasteModal();
     }
-
     function renderMissingAuditRows() {
-      const container = document.getElementById('missingAuditContainer');
-      const tbody = document.getElementById('missingAuditTableBody');
-      const countEl = document.getElementById('countMissing');
-      const countTop = document.getElementById('countMissingTop');
+      const container = document.getElementById('missingAuditContainer'), tbody = document.getElementById('missingAuditTableBody');
       if (!container || !tbody) return;
-
-      const missing = lastAuditMissingKeys
-        .map(k => packages.find(p => p.firebaseKey === k))
-        .filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
-
-      if (countEl) countEl.textContent = missing.length;
-      if (countTop) countTop.textContent = missing.length;
+      const missing = lastAuditMissingKeys.map(k => packages.find(p => p.firebaseKey === k)).filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
+      document.getElementById('countMissing').textContent = missing.length;
+      document.getElementById('countMissingTop').textContent = missing.length;
       container.style.display = missing.length ? 'block' : 'none';
-      tbody.innerHTML = missing.map(p => `
-        <tr id="audit-missing-row-${p.firebaseKey}">
-          <td>${escapeHtml(p.tracking)}</td>
-          <td>${escapeHtml(p.person)}</td>
-          <td>${formatDate(p.entryDate)}</td>
-          <td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">Entregar</button></td>
-        </tr>`).join('');
+      tbody.innerHTML = missing.map(p => `<tr id="audit-missing-row-${p.firebaseKey}"><td>${escapeHtml(p.tracking)}</td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.entryDate)}</td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">Entregar</button></td></tr>`).join('');
     }
-
     function processInventoryAudit() {
       auditHasRun = true;
-      const active = packages.filter(p => p.status === 'Resguardado');
-      const set = new Set(active.map(p => (p.tracking || '').toUpperCase()));
-      let matched = 0;
-      const unreg = [];
-      scannedPhysicalTrackings.forEach(t => {
-        if (set.has(t)) matched++;
-        else if (!packageByTrackingMap.has(t)) unreg.push(t);
-      });
+      const active = packages.filter(p => p.status === 'Resguardado'), set = new Set(active.map(p => (p.tracking || '').toUpperCase()));
+      let matched = 0; const unreg = [];
+      scannedPhysicalTrackings.forEach(t => { if (set.has(t)) matched++; else if (!packageByTrackingMap.has(t)) unreg.push(t); });
       const missing = active.filter(p => !scannedPhysicalTrackings.has((p.tracking || '').toUpperCase()) && !auditDismissedKeys.has(p.firebaseKey));
       lastAuditMissingKeys = missing.map(p => p.firebaseKey);
-
       document.getElementById('auditResults').style.display = 'block';
       document.getElementById('auditTotalSystem').textContent = active.length;
       document.getElementById('auditTotalScanned').textContent = scannedPhysicalTrackings.size;
@@ -1534,67 +1310,34 @@
       document.getElementById('unregisteredAuditTableBody').innerHTML = unreg.map(t => `<tr><td>${t}</td><td>No reg.</td><td><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${t}')">➕</button></td></tr>`).join('');
       renderMissingAuditRows();
     }
-
     function openQuickRegisterModal(code) { document.getElementById('quickTracking').value = code; document.getElementById('quickRegisterModal').style.display = 'flex'; }
     function closeQuickRegisterModal() { document.getElementById('quickRegisterModal').style.display = 'none'; }
     function handleQuickRegisterSubmit(e) {
       e.preventDefault();
-      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); const nowStr = now.toISOString().slice(0, 16);
-      const t = extractStrictJmxCode(document.getElementById('quickTracking').value);
-      const status = document.getElementById('quickStatus').value;
+      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const t = extractStrictJmxCode(document.getElementById('quickTracking').value), status = document.getElementById('quickStatus').value;
       const existing = packageByTrackingMap.get(t);
       if (existing && existing.status !== 'Entregado' && !confirm(`La guía ${t} ya existe como ${existing.status}. ¿Registrar de todos modos?`)) return;
-      const ref = db.ref('packages').push({
-        id: Date.now(), tracking: t, person: document.getElementById('quickPerson').value.trim(),
-        phone: document.getElementById('quickPhone').value.trim(), status,
-        entryDate: nowStr, evidencePhoto: null,
-        auditLogs: { initial: buildAuditLogEntry('ALTA_RAPIDA', `Estado: ${status}`) }
-      }, () => { closeQuickRegisterModal(); showToast('✅ Registrado', 'success'); });
-      void ref;
+      db.ref('packages').push({ id: Date.now(), tracking: t, person: document.getElementById('quickPerson').value.trim(), phone: document.getElementById('quickPhone').value.trim(), status, entryDate: now.toISOString().slice(0, 16), evidencePhoto: null, packagePhoto: null, auditLogs: { initial: buildAuditLogEntry('ALTA_RAPIDA', `Estado: ${status}`) } }, () => { closeQuickRegisterModal(); showToast('✅ Registrado', 'success'); });
     }
 
-    function withTimeout(promise, ms, label) {
-      return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error(label || 'Tiempo agotado')), ms);
-        promise.then(val => { clearTimeout(timer); resolve(val); }, err => { clearTimeout(timer); reject(err); });
-      });
-    }
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function loadImageElement(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error('No se pudo decodificar la imagen'));
-        img.src = src;
-      });
-    }
+    function withTimeout(promise, ms, label) { return new Promise((resolve, reject) => { const timer = setTimeout(() => reject(new Error(label || 'Timeout')), ms); promise.then(v => { clearTimeout(timer); resolve(v); }, e => { clearTimeout(timer); reject(e); }); }); }
+    function readFileAsDataUrl(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('Error')); r.readAsDataURL(file); }); }
+    function loadImageElement(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error('Error')); img.src = src; }); }
 
     async function compressAndConvertImage(input) {
       const file = input && input.files && input.files[0];
       if (!file) return null;
-      const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 8000, 'Lectura de foto lenta');
+      const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 8000, 'Lectura lenta');
       let source = null, shouldCloseBitmap = false;
-      if (typeof createImageBitmap === 'function') {
-        try { source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 4000, 'Bitmap timeout'); shouldCloseBitmap = true; } catch (e) { source = null; }
-      }
+      if (typeof createImageBitmap === 'function') { try { source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 4000, 'Bitmap timeout'); shouldCloseBitmap = true; } catch (e) { source = null; } }
       if (!source) source = await withTimeout(loadImageElement(rawDataUrl), 6000, 'Imagen timeout');
       const w = source.width || source.naturalWidth || 800, h = source.height || source.naturalHeight || 800;
       let out = null;
       for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.58 }, { s: 480, q: 0.45 }]) {
         const sc = Math.min(1, opt.s / Math.max(w, h));
-        const cv = document.createElement('canvas');
-        cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
-        const ctx = cv.getContext('2d');
-        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(source, 0, 0, cv.width, cv.height);
+        const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+        const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(source, 0, 0, cv.width, cv.height);
         out = cv.toDataURL('image/jpeg', opt.q);
         if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
       }
@@ -1602,8 +1345,9 @@
       return out;
     }
 
-    document.getElementById('packageForm').addEventListener('submit', (e) => {
+    document.getElementById('packageForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSavingFormInProgress) return;
       const entryDate = document.getElementById('entryDate').value, status = document.getElementById('status').value;
       const list = getParsedTrackings(); const items = list.length ? list : [''];
       for (const t of items) {
@@ -1612,17 +1356,31 @@
           if (!confirm(`La guía ${t} ya está registrada (${prev.person} · ${prev.status}). ¿Guardar duplicado?`)) return;
         }
       }
+      isSavingFormInProgress = true;
+      const btn = document.getElementById('saveSubmitBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
+
+      let pkgPhoto = null;
+      if (status !== 'Entregado' && activeRegPkgPhotoInput && activeRegPkgPhotoInput.files && activeRegPkgPhotoInput.files[0]) {
+        try { pkgPhoto = await compressAndConvertImage(activeRegPkgPhotoInput); }
+        catch (err) { isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro'; showToast('⛔ No se pudo procesar la foto del paquete', 'error'); return; }
+      }
+
       items.forEach((t, i) => db.ref('packages').push({
         id: Date.now() + i, tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4),
         person: document.getElementById('personName').value.trim(), phone: document.getElementById('phone').value.trim(),
         altPhone: document.getElementById('altPhone').value.trim(), phone3: document.getElementById('phone3').value.trim(),
         status, isIndefinite: document.getElementById('isIndefinite').checked, entryDate,
         signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: null,
-        auditLogs: { initial: buildAuditLogEntry('ALTA', `Estado: ${status}`) }
+        packagePhoto: status === 'Entregado' ? null : pkgPhoto,
+        auditLogs: { initial: buildAuditLogEntry('ALTA', `Estado: ${status}${pkgPhoto ? ' · con foto paquete' : ''}`) }
       }));
+
       document.getElementById('packageForm').reset();
+      clearRegisterPkgPhoto(); togglePackagePhotoSection();
       hideSuggestions('phoneSuggestions'); hideSuggestions('nameSuggestions');
-      updateTrackingPreview(); setCurrentDate(); showToast('✅ Guardado', 'success');
+      updateTrackingPreview(); setCurrentDate();
+      isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro';
+      showToast('✅ Guardado', 'success');
     });
 
     function importDataToFirebase(ev) {
@@ -1647,27 +1405,39 @@
 
     function openEditModal(k) {
       const p = packages.find(x => x.firebaseKey === k); if (!p) return;
+      activeEditPkgPhotoInput = null; clearEditPkgPhotoRequested = false;
+      document.getElementById('editPkgCameraInput').value = ''; document.getElementById('editPkgGalleryInput').value = '';
       document.getElementById('editKey').value = k; document.getElementById('editStatus').value = p.status || 'Resguardado';
       document.getElementById('editTracking').value = p.tracking || ''; document.getElementById('editPerson').value = p.person || '';
       document.getElementById('editPhone').value = p.phone || ''; document.getElementById('editAltPhone').value = p.altPhone || '';
       document.getElementById('editPhone3').value = p.phone3 || '';
       document.getElementById('editIsIndefinite').checked = !!p.isIndefinite; document.getElementById('editEntryDate').value = p.entryDate || '';
+      renderEditPkgPhotoStatus(p.packagePhoto ? '📦 Tiene foto de identificación guardada' : 'Sin foto de identificación', !!p.packagePhoto);
       document.getElementById('editModal').style.display = 'flex';
     }
     function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
-    function savePackageEdit() {
+    async function savePackageEdit() {
       const k = document.getElementById('editKey').value, t = extractStrictJmxCode(document.getElementById('editTracking').value);
       if (!t) { showToast('⛔ Guía inválida', 'error'); return; }
       const newStatus = document.getElementById('editStatus').value;
-      db.ref('packages/' + k).update({
+      const btn = document.getElementById('saveEditBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
+      const patch = {
         tracking: t, person: document.getElementById('editPerson').value.trim(), phone: document.getElementById('editPhone').value.trim(),
         altPhone: document.getElementById('editAltPhone').value.trim(), phone3: document.getElementById('editPhone3').value.trim(),
-        isIndefinite: document.getElementById('editIsIndefinite').checked,
-        entryDate: document.getElementById('editEntryDate').value, status: newStatus,
-        description: null
-      }, () => {
+        isIndefinite: document.getElementById('editIsIndefinite').checked, entryDate: document.getElementById('editEntryDate').value,
+        status: newStatus, description: null
+      };
+      if (newStatus === 'Entregado') {
+        patch.packagePhoto = null;
+      } else if (activeEditPkgPhotoInput && activeEditPkgPhotoInput.files && activeEditPkgPhotoInput.files[0]) {
+        try { patch.packagePhoto = await compressAndConvertImage(activeEditPkgPhotoInput); }
+        catch (err) { btn.disabled = false; btn.textContent = 'Guardar'; showToast('⛔ Error al procesar foto', 'error'); return; }
+      } else if (clearEditPkgPhotoRequested) {
+        patch.packagePhoto = null;
+      }
+      db.ref('packages/' + k).update(patch, () => {
         appendAuditLog(k, 'EDICION', `Estado: ${newStatus}`);
-        closeEditModal(); showToast('✅ Actualizado', 'success');
+        btn.disabled = false; btn.textContent = 'Guardar'; closeEditModal(); showToast('✅ Actualizado', 'success');
       });
     }
 
@@ -1676,9 +1446,8 @@
       document.getElementById('deliverKey').value = k;
       document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = '';
       document.getElementById('deliverPhotoStatus').textContent = '';
-      const btn = document.getElementById('confirmDeliverBtn');
-      btn.disabled = false; btn.textContent = 'Entregar';
-      document.getElementById('deliverModalTitle').textContent = isUpdate ? '📷 Actualizar Foto' : '📦 Entregar Paquete';
+      const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = false; btn.textContent = 'Entregar';
+      document.getElementById('deliverModalTitle').textContent = isUpdate ? '📷 Actualizar Foto de Entrega' : '📦 Entregar Paquete';
       document.getElementById('deliverModal').style.display = 'flex';
     }
     function handleDeliverPhotoChange(inp) {
@@ -1691,17 +1460,14 @@
     }
     function closeDeliverModal() {
       isDeliveringInProgress = false;
-      const btn = document.getElementById('confirmDeliverBtn');
-      if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
+      const btn = document.getElementById('confirmDeliverBtn'); if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
       document.getElementById('deliverModal').style.display = 'none';
     }
     async function confirmDeliveryWithPhoto() {
       if (isDeliveringInProgress) return;
-      const k = document.getElementById('deliverKey').value;
-      if (!k) return;
+      const k = document.getElementById('deliverKey').value; if (!k) return;
       isDeliveringInProgress = true;
-      const btn = document.getElementById('confirmDeliverBtn');
-      btn.disabled = true; btn.textContent = 'Subiendo...';
+      const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
 
       const inp = activeDeliverPhotoInput
         || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : null)
@@ -1710,20 +1476,19 @@
       let photo = null;
       if (inp && inp.files && inp.files[0]) {
         try { photo = await compressAndConvertImage(inp); }
-        catch (err) {
-          isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar';
-          showToast('⛔ No se pudo procesar la foto. Intenta otra.', 'error'); return;
-        }
+        catch (err) { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; showToast('⛔ No se pudo procesar la foto.', 'error'); return; }
       }
 
       const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
       const signedDate = now.toISOString().slice(0, 16);
-      const payload = { status: 'Entregado', signedDate, photoPurgedAt: null };
+      const prevPkg = packages.find(x => x.firebaseKey === k);
+      const hadPackagePhoto = !!(prevPkg && prevPkg.packagePhoto);
+      const payload = { status: 'Entregado', signedDate, photoPurgedAt: null, packagePhoto: null };
       if (photo) payload.evidencePhoto = photo;
 
       try {
         await withTimeout(db.ref('packages/' + k).update(payload), 12000, 'Timeout Firebase');
-        appendAuditLog(k, photo ? 'ENTREGA_CON_FOTO' : 'ENTREGA_SIN_FOTO', `Fecha: ${signedDate}`);
+        appendAuditLog(k, photo ? 'ENTREGA_CON_FOTO' : 'ENTREGA_SIN_FOTO', hadPackagePhoto ? 'Foto paquete borrada al entregar' : `Fecha: ${signedDate}`);
         const idx = packages.findIndex(x => x.firebaseKey === k);
         if (idx !== -1) {
           packages[idx] = { ...packages[idx], ...payload };
@@ -1736,22 +1501,26 @@
         }
         auditDismissedKeys.add(k); saveDismissedAuditKeys();
         lastAuditMissingKeys = lastAuditMissingKeys.filter(id => id !== k);
-        const rowEl = document.getElementById('audit-missing-row-' + k);
-        if (rowEl) rowEl.remove();
-
+        const rowEl = document.getElementById('audit-missing-row-' + k); if (rowEl) rowEl.remove();
         lastPackagesSnapshotHash = '';
         rebuildIndexes(); renderGeneralCards(); renderMissingAuditRows(); executeSearch(); generateClientReport();
-
-        isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar';
-        closeDeliverModal();
-        showToast(photo ? '✅ Foto subida y quitado de faltantes' : '✅ Entregado y quitado de faltantes', 'success');
+        isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; closeDeliverModal();
+        showToast(photo ? '✅ Entrega guardada y foto del paquete borrada' : '✅ Entregado y foto del paquete borrada', 'success');
       } catch (err) {
         isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar';
-        showToast('⛔ Error al subir a la nube. Revisa tu conexión.', 'error');
+        showToast('⛔ Error al subir a la nube.', 'error');
       }
     }
 
-    function openPackagePhoto(k) { const p = packages.find(x => x.firebaseKey === k); if (p && p.evidencePhoto) { document.getElementById('modalPreviewImage').src = p.evidencePhoto; document.getElementById('viewPhotoModal').style.display = 'flex'; } }
+    function openPackagePhoto(k, type = 'evidence') {
+      const p = packages.find(x => x.firebaseKey === k);
+      if (!p) return;
+      const src = type === 'package' ? p.packagePhoto : p.evidencePhoto;
+      if (!src) return;
+      document.getElementById('viewPhotoModalTitle').textContent = type === 'package' ? `📦 Foto del Paquete · ${p.tracking || ''}` : `📷 Evidencia de Entrega · ${p.tracking || ''}`;
+      document.getElementById('modalPreviewImage').src = src;
+      document.getElementById('viewPhotoModal').style.display = 'flex';
+    }
     function closeViewPhotoModal() { document.getElementById('viewPhotoModal').style.display = 'none'; }
     function openLightbox(src) { document.getElementById('lightboxImage').src = src; document.getElementById('lightboxModal').style.display = 'flex'; }
     function closeLightbox() { document.getElementById('lightboxModal').style.display = 'none'; }
@@ -1778,29 +1547,15 @@
       return { cls, badge: `<span class="day-badge ${tone}">${diff <= 0 ? 'Hoy' : `${diff} d`}</span>`, compactCode: diff <= 0 ? 'Hoy' : `${diff}D`, tone };
     }
 
-    function getStatusPriority(status) {
-      if (status === 'Resguardado') return 0;
-      if (status === 'Anomalía') return 1;
-      if (status === 'Entregado') return 2;
-      return 3;
-    }
-
+    function getStatusPriority(status) { return status === 'Resguardado' ? 0 : (status === 'Anomalía' ? 1 : (status === 'Entregado' ? 2 : 3)); }
     function searchPackages() { executeSearch(); }
+
     function executeSearch() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const qDigits = normalizePhone(q);
-      const box = document.getElementById('searchResults');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase(), qDigits = normalizePhone(q), box = document.getElementById('searchResults');
       if (!q) { box.style.display = 'none'; return; }
       const list = packages
-        .filter(p => (p.person || '').toLowerCase().includes(q)
-          || (qDigits && normalizePhone(p.phone).includes(qDigits))
-          || (p.phone || '').toLowerCase().includes(q)
-          || (p.tracking || '').toLowerCase().includes(q))
-        .sort((a, b) => {
-          const prioDiff = getStatusPriority(a.status) - getStatusPriority(b.status);
-          if (prioDiff !== 0) return prioDiff;
-          return new Date(b.signedDate || b.entryDate || b.id || 0).getTime() - new Date(a.signedDate || a.entryDate || a.id || 0).getTime();
-        });
+        .filter(p => (p.person || '').toLowerCase().includes(q) || (qDigits && normalizePhone(p.phone).includes(qDigits)) || (p.phone || '').toLowerCase().includes(q) || (p.tracking || '').toLowerCase().includes(q))
+        .sort((a, b) => (getStatusPriority(a.status) - getStatusPriority(b.status)) || (new Date(b.signedDate || b.entryDate || b.id || 0).getTime() - new Date(a.signedDate || a.entryDate || a.id || 0).getTime()));
 
       box.style.display = 'block';
       document.getElementById('statAnomalies').textContent = list.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
@@ -1839,8 +1594,9 @@
             ${renderAuditLogsHtml(p)}
             <div class="search-item-actions">
               <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
+              ${!isDelivered && p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package')">📦 Foto Paquete</button>` : ''}
               ${isDelivered ? `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${p.firebaseKey}', true)">✏️ ${p.evidencePhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>` : `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅ Entregar</button>`}
-              ${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}')">📷 Ver Foto</button>` : ''}
+              ${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence')">📷 Ver Foto</button>` : ''}
               <button type="button" class="btn-delete" onclick="deleteRecord('${p.firebaseKey}')">🗑️</button>
             </div>
           </div>`;
@@ -1853,9 +1609,7 @@
       document.getElementById('activeResguardoCount').textContent = `Total: ${active.length}`;
       if (!active.length) { c.innerHTML = '<div style="text-align:center; padding:14px; color:#64748b;">Sin paquetes en resguardo.</div>'; return; }
       c.innerHTML = active.map((p, i) => {
-        const num = active.length - i;
-        const m = getClientMetricForPackage(p);
-        const dayInfo = getResguardoDaysInfo(p);
+        const num = active.length - i, m = getClientMetricForPackage(p), dayInfo = getResguardoDaysInfo(p);
         const collisionTag = m.hasNameCollision ? ' · ⚠️ Nombres distintos en tel.' : '';
         return `
           <div class="pkg-card ${dayInfo.cls}">
@@ -1868,6 +1622,7 @@
             <div class="pkg-card-bottom">
               <span class="pkg-meta-line">🕒 ${formatDate(p.entryDate)}</span>
               <div class="pkg-card-actions">
+                ${p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package')">📦 Foto</button>` : ''}
                 <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
                 <button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">Entregar</button>
               </div>
@@ -1877,13 +1632,12 @@
     }
 
     function generateClientReport() {
-      const q = document.getElementById('reportClientInput').value.trim().toLowerCase();
-      const tb = document.getElementById('reportTableBody');
+      const q = document.getElementById('reportClientInput').value.trim().toLowerCase(), tb = document.getElementById('reportTableBody');
       if (!q) { tb.innerHTML = ''; return; }
       const list = packages.filter(p => p.status === 'Entregado' && (p.person || '').toLowerCase().includes(q));
       const purgedCount = list.filter(p => !p.evidencePhoto && p.photoPurgedAt).length;
       document.getElementById('reportSummary').textContent = `Entregados: ${list.length}${purgedCount ? ` · Fotos purgadas (+60d): ${purgedCount}` : ''}`;
-      tb.innerHTML = list.map(p => `<tr><td><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.signedDate)}</td><td>${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}')">📷</button>` : (p.photoPurgedAt ? '<span class="badge-purged">60d</span>' : '---')}</td></tr>`).join('');
+      tb.innerHTML = list.map(p => `<tr><td><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.signedDate)}</td><td>${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence')">📷</button>` : (p.photoPurgedAt ? '<span class="badge-purged">60d</span>' : '---')}</td></tr>`).join('');
     }
   </script>
 </body>
