@@ -611,7 +611,7 @@
       void el.offsetWidth;
       el.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function playScanBeep(isError = false) {
@@ -751,7 +751,6 @@
         frameStep++;
 
         try {
-          // 1. Detección nativa por hardware sobre el frame completo (ultrasensible para QR y Barras)
           if (nativeBarcodeDetector) {
             const hits = await nativeBarcodeDetector.detect(videoEl);
             if (hits && hits.length > 0) {
@@ -765,7 +764,6 @@
             }
           }
 
-          // 2. Respaldo y refuerzo con ZXing en recorte central de alta nitidez (alternando contraste)
           if (canvas && ctx && zxingCanvasReader && typeof ZXing !== 'undefined') {
             const cropW = Math.round(vw * 0.92);
             const cropH = Math.round(vh * 0.56);
@@ -1082,20 +1080,74 @@
       }, () => { closeQuickRegisterModal(); showToast('✅ Registrado', 'success'); });
     }
 
+    function withTimeout(promise, ms, label) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(label || 'Tiempo agotado')), ms);
+        promise.then(
+          val => { clearTimeout(timer); resolve(val); },
+          err => { clearTimeout(timer); reject(err); }
+        );
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('No se pudo decodificar la imagen'));
+        img.src = src;
+      });
+    }
+
     async function compressAndConvertImage(input) {
-      const file = input && input.files && input.files[0]; if (!file) return null;
-      const bmp = typeof createImageBitmap === 'function' ? await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null) : null;
-      const src = bmp || await new Promise((res, rej) => { const r = new FileReader(); r.onload = e => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = e.target.result; }; r.readAsDataURL(file); });
-      const w = src.width || 800, h = src.height || 800;
+      const file = input && input.files && input.files[0];
+      if (!file) return null;
+
+      const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 8000, 'Lectura de foto lenta');
+      let source = null;
+      let shouldCloseBitmap = false;
+
+      if (typeof createImageBitmap === 'function') {
+        try {
+          source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 4000, 'Bitmap timeout');
+          shouldCloseBitmap = true;
+        } catch (e) {
+          source = null;
+        }
+      }
+      if (!source) {
+        source = await withTimeout(loadImageElement(rawDataUrl), 6000, 'Imagen timeout');
+      }
+
+      const w = source.width || source.naturalWidth || 800;
+      const h = source.height || source.naturalHeight || 800;
       let out = null;
-      for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.6 }, { s: 520, q: 0.5 }]) {
+
+      for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.58 }, { s: 480, q: 0.45 }]) {
         const sc = Math.min(1, opt.s / Math.max(w, h));
-        const cv = document.createElement('canvas'); cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
-        const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(src, 0, 0, cv.width, cv.height);
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w * sc));
+        cv.height = Math.max(1, Math.round(h * sc));
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(source, 0, 0, cv.width, cv.height);
         out = cv.toDataURL('image/jpeg', opt.q);
         if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
       }
-      if (bmp && bmp.close) bmp.close();
+
+      if (shouldCloseBitmap && source.close) {
+        try { source.close(); } catch (e) {}
+      }
       return out;
     }
 
@@ -1147,25 +1199,79 @@
       document.getElementById('deliverKey').value = k;
       document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = '';
       document.getElementById('deliverPhotoStatus').textContent = '';
+      const btn = document.getElementById('confirmDeliverBtn');
+      btn.disabled = false;
+      btn.textContent = 'Entregar';
       document.getElementById('deliverModalTitle').textContent = isUpdate ? '📷 Actualizar Foto' : '📦 Entregar Paquete';
       document.getElementById('deliverModal').style.display = 'flex';
     }
     function handleDeliverPhotoChange(inp) {
-      if (inp.files && inp.files[0]) { activeDeliverPhotoInput = inp; document.getElementById('deliverPhotoStatus').textContent = `✅ Lista: ${inp.files[0].name}`; }
+      if (inp.files && inp.files[0]) {
+        activeDeliverPhotoInput = inp;
+        const other = inp.id === 'deliverCameraInput' ? document.getElementById('deliverGalleryInput') : document.getElementById('deliverCameraInput');
+        if (other) other.value = '';
+        document.getElementById('deliverPhotoStatus').textContent = `✅ Lista: ${inp.files[0].name}`;
+      }
     }
-    function closeDeliverModal() { document.getElementById('deliverModal').style.display = 'none'; }
+    function closeDeliverModal() {
+      isDeliveringInProgress = false;
+      const btn = document.getElementById('confirmDeliverBtn');
+      if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
+      document.getElementById('deliverModal').style.display = 'none';
+    }
     async function confirmDeliveryWithPhoto() {
       if (isDeliveringInProgress) return;
-      const k = document.getElementById('deliverKey').value; if (!k) return;
+      const k = document.getElementById('deliverKey').value;
+      if (!k) return;
       isDeliveringInProgress = true;
-      const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
-      const inp = activeDeliverPhotoInput || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null));
+      const btn = document.getElementById('confirmDeliverBtn');
+      btn.disabled = true;
+      btn.textContent = 'Subiendo...';
+
+      const inp = activeDeliverPhotoInput
+        || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : null)
+        || (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null);
+
       let photo = null;
-      if (inp) { try { photo = await compressAndConvertImage(inp); } catch (e) { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; showToast('⛔ Error al leer foto', 'error'); return; } }
-      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      if (inp && inp.files && inp.files[0]) {
+        try {
+          photo = await compressAndConvertImage(inp);
+        } catch (err) {
+          isDeliveringInProgress = false;
+          btn.disabled = false;
+          btn.textContent = 'Entregar';
+          showToast('⛔ No se pudo procesar la foto. Intenta otra.', 'error');
+          return;
+        }
+      }
+
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
       const payload = { status: 'Entregado', signedDate: now.toISOString().slice(0, 16) };
       if (photo) payload.evidencePhoto = photo;
-      db.ref('packages/' + k).update(payload, () => { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; closeDeliverModal(); showToast('✅ Entregado', 'success'); });
+
+      try {
+        await withTimeout(db.ref('packages/' + k).update(payload), 12000, 'Timeout Firebase');
+        const idx = packages.findIndex(x => x.firebaseKey === k);
+        if (idx !== -1) {
+          packages[idx] = { ...packages[idx], ...payload };
+          lastPackagesSnapshotHash = '';
+          rebuildIndexes();
+          renderGeneralCards();
+          executeSearch();
+          generateClientReport();
+        }
+        isDeliveringInProgress = false;
+        btn.disabled = false;
+        btn.textContent = 'Entregar';
+        closeDeliverModal();
+        showToast(photo ? '✅ Foto subida y guardada' : '✅ Entregado', 'success');
+      } catch (err) {
+        isDeliveringInProgress = false;
+        btn.disabled = false;
+        btn.textContent = 'Entregar';
+        showToast('⛔ Error al subir a la nube. Revisa tu conexión.', 'error');
+      }
     }
 
     function openPackagePhoto(k) { const p = packages.find(x => x.firebaseKey === k); if (p && p.evidencePhoto) { document.getElementById('modalPreviewImage').src = p.evidencePhoto; document.getElementById('viewPhotoModal').style.display = 'flex'; } }
