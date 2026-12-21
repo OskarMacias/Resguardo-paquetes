@@ -33,7 +33,13 @@
       --pinch-text-adjust: 1;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
     html {
       font-size: calc(16px * var(--ui-scale) * var(--pinch-text-adjust));
       overflow-x: hidden;
@@ -124,6 +130,7 @@
       background-color: var(--primary); color: white; border: none;
       padding: 9px 12px; border-radius: 6px; cursor: pointer;
       font-weight: 700; width: 100%; font-size: 0.94rem;
+      user-select: none; -webkit-user-select: none;
     }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
@@ -147,9 +154,10 @@
     .pkg-card {
       background: #ffffff; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b;
       border-radius: 6px; padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; width: 100%;
+      user-select: none; -webkit-user-select: none;
     }
     .pkg-card.has-photo { cursor: pointer; }
-    .pkg-card.has-photo:active { filter: brightness(0.97); }
+    .pkg-card.has-photo:active { filter: brightness(0.98); }
     .pkg-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
     .pkg-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
     .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
@@ -162,7 +170,7 @@
       display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 800; font-size: 0.86rem; color: #0f172a; background: #ffffff;
       border: 1.5px solid #94a3b8; padding: 2px 8px; border-radius: 5px; cursor: pointer;
-      overflow-wrap: anywhere; word-break: break-all; user-select: all;
+      overflow-wrap: anywhere; word-break: break-all; user-select: none; -webkit-user-select: none;
     }
     .pkg-tracking-pill:active { background: #dbeafe; border-color: #2563eb; }
     .pkg-client-name { font-size: 1.05rem; font-weight: 800; color: #0f172a; line-height: 1.22; overflow-wrap: anywhere; }
@@ -228,9 +236,9 @@
 
     .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 980px; overflow-y: auto; }
     .search-count-note { font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
-    .search-item-card { position: relative; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 9px; display: flex; flex-direction: column; gap: 5px; }
+    .search-item-card { position: relative; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 9px; display: flex; flex-direction: column; gap: 5px; user-select: none; -webkit-user-select: none; }
     .search-item-card.has-photo { cursor: pointer; }
-    .search-item-card.has-photo:active { filter: brightness(0.97); }
+    .search-item-card.has-photo:active { filter: brightness(0.98); }
     .search-item-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
     .search-item-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
     .search-item-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
@@ -327,6 +335,9 @@
       padding: env(safe-area-inset-top, 12px) 8px env(safe-area-inset-bottom, 12px);
       overflow: auto;
       isolation: isolate;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
     .lightbox-modal.active { display: flex; }
     .lightbox-close-btn { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 10px); right: 12px; z-index: 5010; width: auto; padding: 8px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 0.92rem; }
@@ -342,6 +353,9 @@
       mix-blend-mode: normal;
       filter: none;
       opacity: 1;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
   </style>
 </head>
@@ -612,10 +626,10 @@
     </div>
   </div>
 
-  <div id="lightboxModal" class="lightbox-modal" onclick="handleLightboxBackdropClick(event)">
+  <div id="lightboxModal" class="lightbox-modal" onclick="handleLightboxBackdropClick(event)" ontouchend="handleLightboxTouchEnd(event)">
     <div id="lightboxCaption" class="lightbox-caption" onclick="event.stopPropagation()"></div>
     <button type="button" class="lightbox-close-btn" onclick="closeLightbox(event)">✕ Cerrar</button>
-    <img id="lightboxImage" src="" onclick="handleLightboxImageClick(event)">
+    <img id="lightboxImage" src="" draggable="false" onclick="handleLightboxImageClick(event)">
   </div>
 
   <script>
@@ -655,6 +669,20 @@
     let clearEditPkgPhotoRequested = false, isDeliveringInProgress = false, isSavingFormInProgress = false, purgedDescriptionDone = false;
     let lastScannedValue = '', lastScannedTime = 0, lastVoicePhrase = '', lastVoiceTime = 0, toastTimeout = null, audioCtx = null;
     let pinchScaleTimer = null;
+    let lightboxClosedAt = 0;
+
+    function clearSelectionNow() {
+      try {
+        if (window.getSelection) {
+          const sel = window.getSelection();
+          if (sel && sel.removeAllRanges) sel.removeAllRanges();
+        }
+        const active = document.activeElement;
+        if (active && active !== document.body && typeof active.blur === 'function' && !/INPUT|TEXTAREA|SELECT/.test(active.tagName)) {
+          active.blur();
+        }
+      } catch (e) {}
+    }
 
     function applyAutoViewportScale() {
       const vv = window.visualViewport;
@@ -949,6 +977,7 @@
 
     function copyTrackingCode(rawCode, ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
+      clearSelectionNow();
       const code = String(rawCode || '').trim();
       if (!code) return;
       const done = () => { if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} } showToast(`📋 Guía copiada: ${code}`, 'success'); };
@@ -1480,6 +1509,7 @@
 
     function openPackagePhoto(k, type = 'auto', ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (Date.now() - lightboxClosedAt < 350) return;
       const p = packages.find(x => x.firebaseKey === k);
       if (!p) return;
       let resolvedType = type;
@@ -1495,6 +1525,7 @@
     }
 
     function openCardPhoto(k, ev) {
+      if (Date.now() - lightboxClosedAt < 350) return;
       const p = packages.find(x => x.firebaseKey === k);
       if (!p) return;
       const hasPhoto = p.status === 'Entregado' ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
@@ -1503,6 +1534,7 @@
     }
 
     function openLightbox(src, caption = '') {
+      clearSelectionNow();
       const modal = document.getElementById('lightboxModal');
       const img = document.getElementById('lightboxImage');
       const cap = document.getElementById('lightboxCaption');
@@ -1515,8 +1547,18 @@
       modal.style.display = 'flex';
     }
 
+    function handleLightboxTouchEnd(ev) {
+      if (!ev) return;
+      if (ev.cancelable) ev.preventDefault();
+      ev.stopPropagation();
+      closeLightbox(ev);
+    }
+
     function handleLightboxImageClick(ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (ev) {
+        if (ev.preventDefault) ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
+      }
       closeLightbox(ev);
     }
 
@@ -1525,12 +1567,19 @@
     }
 
     function closeLightbox(ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (ev) {
+        if (ev.preventDefault) ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
+      }
+      lightboxClosedAt = Date.now();
       const modal = document.getElementById('lightboxModal');
       const img = document.getElementById('lightboxImage');
       img.src = '';
       modal.classList.remove('active');
       modal.style.display = 'none';
+      clearSelectionNow();
+      setTimeout(clearSelectionNow, 50);
+      setTimeout(clearSelectionNow, 250);
     }
 
     function deleteRecord(k, ev) {
