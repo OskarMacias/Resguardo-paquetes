@@ -24,7 +24,7 @@
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --card-bg: #ffffff;
       --text: #1e293b;
       --border: #e2e8f0;
@@ -34,16 +34,16 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html { font-size: 17px; overflow-x: hidden; max-width: 100%; }
+    html { font-size: 14.5px; overflow-x: hidden; max-width: 100%; }
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 8px;
+      padding: 6px;
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
-      padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 74px);
-      line-height: 1.35;
+      padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 64px);
+      line-height: 1.25;
       overflow-x: hidden;
     }
 
@@ -56,19 +56,19 @@
     }
 
     @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
-      body:not(.is-pwa-app) #appStage { max-width: 1360px; }
+      body:not(.is-pwa-app) #appStage { max-width: 1280px; }
     }
 
-    .app-header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 1.9rem; height: 1.9rem; object-fit: contain; border-radius: 7px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    h1 { color: #0f172a; font-size: 1.28rem; text-align: center; overflow-wrap: anywhere; }
-    .status-cloud { font-size: 0.84rem; text-align: center; margin-bottom: 8px; color: #16a34a; font-weight: 700; }
+    .app-header { display: flex; align-items: center; gap: 6px; margin-bottom: 1px; justify-content: center; flex-wrap: wrap; }
+    .app-logo { width: 1.55rem; height: 1.55rem; object-fit: contain; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    h1 { color: #0f172a; font-size: 1.15rem; text-align: center; overflow-wrap: anywhere; }
+    .status-cloud { font-size: 0.78rem; text-align: center; margin-bottom: 6px; color: #16a34a; font-weight: 700; }
 
     /* Por defecto: 1 columna (ideal para app de celular y PWA) */
     .two-column {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
+      gap: 7px;
       align-items: start;
       width: 100%;
       overflow-x: hidden;
@@ -76,8 +76,8 @@
 
     @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
       body:not(.is-pwa-app) .two-column {
-        grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
-        gap: 12px;
+        grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+        gap: 10px;
       }
     }
 
@@ -86,43 +86,43 @@
     }
     body.is-pwa-app .two-column { grid-template-columns: minmax(0, 1fr) !important; }
 
-    .col-stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; }
+    .col-stack { display: flex; flex-direction: column; gap: 7px; min-width: 0; max-width: 100%; }
 
     .card {
       background: var(--card-bg);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      border-radius: 10px;
+      padding: 9px 10px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
       min-width: 0;
       max-width: 100%;
       overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.12rem;
-      margin-bottom: 8px;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
       color: #0f172a;
-      border-bottom: 1.5px solid #f1f5f9;
-      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .section-header-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .section-header-right { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     .btn-jump-register {
       background-color: #16a34a;
       color: #ffffff;
       width: auto;
-      padding: 5px 11px;
-      font-size: 0.86rem;
+      padding: 4px 9px;
+      font-size: 0.8rem;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       white-space: nowrap;
     }
     .btn-jump-register:hover { background-color: #15803d; }
@@ -130,7 +130,7 @@
     details.section-collapse > summary {
       list-style: none;
       cursor: pointer;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #0f172a;
       display: flex;
@@ -140,117 +140,117 @@
     }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
     details.section-collapse[open] > summary {
-      margin-bottom: 10px;
-      border-bottom: 1.5px solid #f1f5f9;
-      padding-bottom: 6px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 5px;
     }
 
-    .form-group { margin-bottom: 9px; position: relative; min-width: 0; }
-    label { display: block; font-weight: 600; margin-bottom: 3px; font-size: 0.94rem; color: #334155; }
+    .form-group { margin-bottom: 6px; position: relative; min-width: 0; }
+    label { display: block; font-weight: 600; margin-bottom: 2px; font-size: 0.88rem; color: #334155; }
     input, select, textarea {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 9px 11px;
+      padding: 7px 9px;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 1rem;
+      border-radius: 7px;
+      font-size: 0.96rem;
       outline: none;
       background: #fff;
       color: #0f172a;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 54px; }
+    textarea { resize: vertical; min-height: 46px; }
 
     button {
       background-color: var(--primary);
       color: white;
       border: none;
-      padding: 9px 12px;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border-radius: 7px;
       cursor: pointer;
       font-weight: 600;
       width: 100%;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
     }
     button:hover { background-color: var(--primary-hover); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-scan {
       background-color: #0f766e;
-      padding: 9px 13px;
-      font-size: 0.9rem;
+      padding: 7px 10px;
+      font-size: 0.85rem;
       width: auto;
-      border-radius: 9px;
+      border-radius: 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .btn-scan:hover { background-color: #115e59; }
 
-    .photo-picker-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
-    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.92rem; flex: 1 1 130px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.92rem; flex: 1 1 130px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .photo-selected-status { font-size: 0.86rem; color: #15803d; font-weight: 600; margin-top: 5px; display: none; overflow-wrap: anywhere; }
+    .photo-picker-row { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+    .btn-camera-pick { background-color: #0284c7; padding: 8px 10px; font-size: 0.88rem; flex: 1 1 120px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .btn-gallery-pick { background-color: #7c3aed; padding: 8px 10px; font-size: 0.88rem; flex: 1 1 120px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .photo-selected-status { font-size: 0.82rem; color: #15803d; font-weight: 600; margin-top: 4px; display: none; overflow-wrap: anywhere; }
 
-    .btn-action { padding: 7px 12px; font-size: 0.88rem; width: auto; background-color: var(--success); border-radius: 8px; }
+    .btn-action { padding: 5px 10px; font-size: 0.84rem; width: auto; background-color: var(--success); border-radius: 6px; }
     .btn-action:hover { background-color: #15803d; }
-    .btn-edit { background-color: #0284c7; padding: 7px 12px; font-size: 0.88rem; width: auto; border-radius: 8px; }
+    .btn-edit { background-color: #0284c7; padding: 5px 10px; font-size: 0.84rem; width: auto; border-radius: 6px; }
     .btn-edit:hover { background-color: #0369a1; }
-    .btn-delete { background-color: var(--danger); padding: 7px 12px; font-size: 0.88rem; width: auto; color: white; border-radius: 8px; cursor: pointer; border: none; }
-    .btn-photo { background-color: #8b5cf6; padding: 7px 12px; font-size: 0.88rem; width: auto; color: white; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; text-decoration: none; border: none; }
-    .btn-upload-photo { background-color: #0284c7; padding: 7px 12px; font-size: 0.88rem; width: auto; color: white; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border: none; }
-    .btn-restore { background-color: #0284c7; padding: 10px 12px; font-size: 0.96rem; }
+    .btn-delete { background-color: var(--danger); padding: 5px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; cursor: pointer; border: none; }
+    .btn-photo { background-color: #8b5cf6; padding: 5px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; text-decoration: none; border: none; }
+    .btn-upload-photo { background-color: #0284c7; padding: 5px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: none; }
+    .btn-restore { background-color: #0284c7; padding: 8px 10px; font-size: 0.9rem; }
 
     .scan-alert-box {
       display: none;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
+      padding: 6px 9px;
+      border-radius: 7px;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       background: #fef2f2;
       border: 1px solid #fca5a5;
       color: #991b1b;
     }
     .scan-alert-box.show { display: flex; }
-    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 6px 11px; font-size: 0.84rem; border-radius: 7px; white-space: nowrap; }
+    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 5px 9px; font-size: 0.8rem; border-radius: 6px; white-space: nowrap; }
 
-    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
-    .stat-box { padding: 8px 5px; border-radius: 10px; text-align: center; font-size: 0.84rem; font-weight: 700; min-width: 0; }
+    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 7px; }
+    .stat-box { padding: 6px 4px; border-radius: 8px; text-align: center; font-size: 0.8rem; font-weight: 700; min-width: 0; }
     .stat-box.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .stat-box.warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
     .stat-box.success { background: #dcfce7; color: #14532d; border: 1px solid #bbf7d0; }
-    .stat-number { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+    .stat-number { font-size: 1.15rem; font-weight: 800; margin-top: 1px; }
 
-    .risk-banner { padding: 9px 11px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; margin-bottom: 9px; text-align: center; overflow-wrap: anywhere; line-height: 1.3; }
+    .risk-banner { padding: 7px 9px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; margin-bottom: 7px; text-align: center; overflow-wrap: anywhere; line-height: 1.25; }
     .risk-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    .search-results-list { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; overflow-x: hidden; padding-right: 2px; }
-    .search-item-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0; max-width: 100%; }
+    .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 440px; overflow-y: auto; overflow-x: hidden; padding-right: 1px; }
+    .search-item-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; min-width: 0; max-width: 100%; }
     .search-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
-    .search-item-client { font-size: 1.05rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
-    .search-item-dates { font-size: 0.86rem; color: #475569; line-height: 1.3; overflow-wrap: anywhere; }
-    .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+    .search-item-client { font-size: 1rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
+    .search-item-dates { font-size: 0.82rem; color: #475569; line-height: 1.25; overflow-wrap: anywhere; }
+    .search-item-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 4px; border-top: 1px dashed #cbd5e1; }
 
-    .pkg-cards-list { display: flex; flex-direction: column; gap: 7px; max-width: 100%; }
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 5px; max-width: 100%; }
     .pkg-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-left: 5px solid #94a3b8;
-      border-radius: 10px;
-      padding: 9px 10px;
+      border-left: 4px solid #94a3b8;
+      border-radius: 8px;
+      padding: 7px 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
       min-width: 0;
       max-width: 100%;
@@ -260,68 +260,68 @@
     .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fed7aa; }
     .pkg-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fecaca; }
 
-    .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
-    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-size: 0.84rem; }
+    .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .pkg-card-id-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 700; padding: 1px 6px; border-radius: 5px; font-size: 0.78rem; }
     .pkg-tracking-pill {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       color: #0f172a;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      padding: 2px 8px;
-      border-radius: 7px;
+      padding: 2px 7px;
+      border-radius: 6px;
       cursor: pointer;
       user-select: none;
       max-width: 100%;
       overflow-wrap: anywhere;
       word-break: break-all;
     }
-    .pkg-client-name { font-size: 1.08rem; font-weight: 700; color: #0f172a; line-height: 1.24; overflow-wrap: anywhere; }
-    .pkg-meta-line { font-size: 0.9rem; color: #475569; line-height: 1.28; overflow-wrap: anywhere; }
-    .client-stats { font-size: 0.86rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; overflow-wrap: anywhere; }
+    .pkg-client-name { font-size: 1rem; font-weight: 700; color: #0f172a; line-height: 1.2; overflow-wrap: anywhere; }
+    .pkg-meta-line { font-size: 0.84rem; color: #475569; line-height: 1.22; overflow-wrap: anywhere; }
+    .client-stats { font-size: 0.8rem; font-weight: 600; color: #334155; display: block; margin-top: 1px; overflow-wrap: anywhere; }
 
     .pkg-card-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
-      padding-top: 5px;
+      padding-top: 4px;
       border-top: 1px dashed rgba(100, 116, 139, 0.22);
     }
-    .pkg-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .pkg-card-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 
     .table-wrap-no-scroll { width: 100%; max-width: 100%; overflow-x: hidden; }
-    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.88rem; table-layout: fixed; }
-    th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
-    th { background-color: #f8fafc; color: #64748b; font-size: 0.84rem; }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 0.84rem; table-layout: fixed; }
+    th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
+    th { background-color: #f8fafc; color: #64748b; font-size: 0.8rem; }
 
-    .day-badge { padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; display: inline-block; white-space: nowrap; }
+    .day-badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; display: inline-block; white-space: nowrap; }
     .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
 
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; display: inline-block; white-space: nowrap; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: inline-block; white-space: nowrap; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
     .badge-anomalia { background: #fee2e2; color: #991b1b; }
-    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
 
-    .empty-message { text-align: center; color: #94a3b8; padding: 14px; font-size: 0.94rem; }
-    .section-subtitle { font-size: 0.96rem; font-weight: 700; margin-top: 8px; margin-bottom: 6px; color: #334155; border-left: 3px solid var(--primary); padding-left: 7px; overflow-wrap: anywhere; }
+    .empty-message { text-align: center; color: #94a3b8; padding: 12px; font-size: 0.9rem; }
+    .section-subtitle { font-size: 0.92rem; font-weight: 700; margin-top: 6px; margin-bottom: 5px; color: #334155; border-left: 3px solid var(--primary); padding-left: 6px; overflow-wrap: anywhere; }
 
-    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 0.84rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .inventory-chip .remove-chip { cursor: pointer; margin-left: 4px; color: #dc2626; font-weight: 700; }
-    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.84rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .inventory-chip .remove-chip { cursor: pointer; margin-left: 3px; color: #dc2626; font-weight: 700; }
+    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
 
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 8px 8px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 160px; overflow-y: auto; z-index: 2000; display: none; }
-    .autocomplete-item { padding: 9px 11px; cursor: pointer; font-size: 0.94rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
-    .checkbox-container { display: flex; align-items: center; gap: 7px; cursor: pointer; margin-top: 2px; font-size: 0.92rem; font-weight: 700; color: #1e3a8a; }
+    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 7px 7px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 150px; overflow-y: auto; z-index: 2000; display: none; }
+    .autocomplete-item { padding: 8px 10px; cursor: pointer; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
+    .checkbox-container { display: flex; align-items: center; gap: 6px; cursor: pointer; margin-top: 2px; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
     .checkbox-container input { width: auto; cursor: pointer; }
 
     .highlight-card { animation: highlightAnim 2.2s ease-out; }
@@ -331,10 +331,10 @@
       100% { box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
     }
 
-    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 14px; }
-    .modal-content { background-color: white; padding: 16px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
-    .modal-header { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
-    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 12px; }
+    .modal-content { background-color: white; padding: 14px; border-radius: 10px; width: 100%; max-width: 480px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
+    .modal-header { font-size: 1.04rem; font-weight: 700; margin-bottom: 10px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .modal-actions { display: flex; gap: 7px; margin-top: 10px; }
     .btn-cancel { background-color: #64748b; }
 
     /* Escáner Estilo J&T */
@@ -370,22 +370,22 @@
     .jt-mode-tab.active { color: #ffffff; }
     .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 2px; background: #ffffff; }
 
-    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
-    .preview-img { max-width: 100%; max-height: 360px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
+    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 8px; }
+    .preview-img { max-width: 100%; max-height: 360px; border-radius: 8px; margin: 8px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
     .lightbox-modal { display: none; position: fixed; z-index: 4000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
     .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
 
-    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; z-index: 4500; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease; max-width: 92vw; text-align: center; pointer-events: none; }
+    #toastBanner { position: fixed; top: 12px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #0f172a; color: #ffffff; padding: 9px 15px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; z-index: 4500; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease; max-width: 92vw; text-align: center; pointer-events: none; }
     #toastBanner.show { transform: translateX(-50%) translateY(0); }
     #toastBanner.toast-success { background: #15803d; }
     #toastBanner.toast-warn { background: #b45309; }
     #toastBanner.toast-error { background: #b91c1c; }
 
-    #installBanner { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; color: white; padding: 12px 16px; z-index: 3000; box-shadow: 0 -4px 12px rgba(0,0,0,0.25); align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    #installBanner { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; color: white; padding: 10px 14px; z-index: 3000; box-shadow: 0 -4px 12px rgba(0,0,0,0.25); align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     #installBanner.show { display: flex; }
-    #installBanner p { margin: 0; font-size: 0.92rem; flex: 1 1 180px; }
-    #installBanner button { width: auto; padding: 8px 16px; font-size: 0.86rem; background: #16a34a; }
-    #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 6px 10px; font-size: 1.1rem; width: auto; line-height: 1; }
+    #installBanner p { margin: 0; font-size: 0.88rem; flex: 1 1 180px; }
+    #installBanner button { width: auto; padding: 7px 14px; font-size: 0.84rem; background: #16a34a; }
+    #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 5px 8px; font-size: 1.05rem; width: auto; line-height: 1; }
   </style>
 </head>
 <body>
@@ -406,12 +406,12 @@
           <!-- 1. Buscador General -->
           <div class="card">
             <h2>🔍 Buscador General</h2>
-            <div class="form-group" style="display: flex; gap: 8px; align-items: center; margin-bottom: 0;">
+            <div class="form-group" style="display: flex; gap: 6px; align-items: center; margin-bottom: 0;">
               <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
               <button type="button" class="btn-scan" onclick="handleScanButtonClick('search')">📷 Escanear</button>
             </div>
 
-            <div id="searchResults" style="display: none; margin-top: 10px;">
+            <div id="searchResults" style="display: none; margin-top: 8px;">
               <div class="stats-container">
                 <div class="stat-box danger"><div>🚨 Anomalías</div><div class="stat-number" id="statAnomalies">0</div></div>
                 <div class="stat-box warning"><div>📦 Resguardos</div><div class="stat-number" id="statPending">0</div></div>
@@ -425,7 +425,7 @@
             </div>
           </div>
 
-          <!-- 2. Registrar Paquete(s) / Anomalía (Abierto por defecto como en la captura) -->
+          <!-- 2. Registrar Paquete(s) / Anomalía -->
           <div class="card" id="registerPackageCard">
             <details id="registerCollapse" class="section-collapse" open>
               <summary>➕ Registrar Paquete(s) / Anomalía <span>▾</span></summary>
@@ -452,7 +452,7 @@
                 </div>
 
                 <div class="form-group" id="trackingGroup">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; gap: 6px; flex-wrap: wrap;">
                     <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX + 12 dígitos)</small></label>
                     <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
                   </div>
@@ -502,42 +502,42 @@
         <!-- PARTE DERECHA: Inventario/Auditoría, Paquetes Activos y Reporte -->
         <div class="col-stack">
           <!-- 4. Control de Inventario / Auditoría Física -->
-          <div class="card" style="border-left: 5px solid #0284c7;">
+          <div class="card" style="border-left: 4px solid #0284c7;">
             <h2>🔍 Control de Inventario / Auditoría Física</h2>
-            <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 8px;">
+            <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 6px;">
               Solo se toman guías con formato <strong>JMX + 12 dígitos</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
             </p>
 
-            <div class="form-group" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-              <input type="text" id="inventoryScanInput" style="flex: 1 1 160px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
+            <div class="form-group" style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
+              <input type="text" id="inventoryScanInput" style="flex: 1 1 150px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
               <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
-              <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 13px; background-color: #0284c7; border-radius: 9px; font-size: 0.9rem; white-space: nowrap;">➕ Agregar</button>
+              <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 7px 11px; background-color: #0284c7; border-radius: 7px; font-size: 0.85rem; white-space: nowrap;">➕ Agregar</button>
             </div>
 
             <div id="unregisteredScanAlert" class="scan-alert-box"></div>
 
-            <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
-              <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.88rem; padding: 8px 10px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
-              <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.88rem; padding: 8px 10px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
+            <div style="display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap;">
+              <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.84rem; padding: 7px 9px; width: auto; flex: 1 1 110px;">📋 Copiar Guías</button>
+              <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.84rem; padding: 7px 9px; width: auto; flex: 1 1 110px;">📥 Pegar Bloque</button>
             </div>
 
-            <div id="scannedChipsContainer" style="margin-bottom: 8px; min-height: 36px; border: 1px dashed #cbd5e1; padding: 7px; border-radius: 9px; background: #f8fafc;">
+            <div id="scannedChipsContainer" style="margin-bottom: 6px; min-height: 32px; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 7px; background: #f8fafc;">
               <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
             </div>
 
-            <div style="display: flex; gap: 6px;">
+            <div style="display: flex; gap: 5px;">
               <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary); flex: 1;">📋 Comparar con Sistema</button>
-              <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 9px 14px;">Limpiar</button>
+              <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 8px 12px;">Limpiar</button>
             </div>
 
-            <div id="auditResults" style="display: none; margin-top: 10px;">
-              <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px;">
-                <strong style="color: #166534; font-size: 0.94rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
+            <div id="auditResults" style="display: none; margin-top: 8px;">
+              <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 7px 9px; border-radius: 7px; margin-bottom: 6px;">
+                <strong style="color: #166534; font-size: 0.88rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
               </div>
 
-              <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 10px;">
+              <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 8px;">
                 <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">❓ Escaneados en Físico pero NO Registrados en Sistema:</div>
-                <div class="table-wrap-no-scroll" style="max-height: 180px; overflow-y: auto;">
+                <div class="table-wrap-no-scroll" style="max-height: 170px; overflow-y: auto;">
                   <table>
                     <thead><tr><th>Guía Escaneada</th><th>Estado</th><th>Acción Rápida</th></tr></thead>
                     <tbody id="unregisteredAuditTableBody"></tbody>
@@ -548,9 +548,9 @@
               <div id="missingAuditContainer" style="display: none;">
                 <div class="section-subtitle" style="border-left-color: #dc2626; color: #991b1b; display: flex; justify-content: space-between; align-items: center;">
                   <span>⚠️ Paquetes Faltantes en Físico:</span>
-                  <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">0</span>
+                  <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 7px; border-radius: 10px; font-size: 0.76rem;">0</span>
                 </div>
-                <div class="table-wrap-no-scroll" style="max-height: 200px; overflow-y: auto;">
+                <div class="table-wrap-no-scroll" style="max-height: 190px; overflow-y: auto;">
                   <table>
                     <thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead>
                     <tbody id="missingAuditTableBody"></tbody>
@@ -566,7 +566,7 @@
               <span>📋 Paquetes Activos en Resguardo</span>
               <div class="section-header-right">
                 <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
-                <span style="background: #2563eb; color: white; padding: 3px 9px; border-radius: 999px; font-size: 0.86rem;" id="activeResguardoCount">Total: 0</span>
+                <span style="background: #2563eb; color: white; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem;" id="activeResguardoCount">Total: 0</span>
               </div>
             </h2>
             <div id="generalCardsContainer" class="pkg-cards-list"></div>
@@ -581,7 +581,7 @@
                 <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
                 <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
               </div>
-              <div id="reportSummary" style="font-weight: 700; margin-bottom: 8px; color: #1e3a8a; font-size: 0.9rem; overflow-wrap: anywhere;"></div>
+              <div id="reportSummary" style="font-weight: 700; margin-bottom: 6px; color: #1e3a8a; font-size: 0.86rem; overflow-wrap: anywhere;"></div>
               <div class="table-wrap-no-scroll">
                 <table>
                   <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Entrega</th><th>Evidencia</th></tr></thead>
