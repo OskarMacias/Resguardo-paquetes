@@ -52,7 +52,7 @@
     h1 { color: #0f172a; font-size: 1.3rem; text-align: center; overflow-wrap: anywhere; }
     .status-cloud { font-size: 0.78rem; text-align: center; margin-bottom: 14px; color: #16a34a; font-weight: 700; }
 
-    /* Distribución en dos partes */
+    /* Por defecto: 1 columna (ideal para app de celular y PWA) */
     .two-column {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -61,11 +61,24 @@
       width: 100%;
       overflow-x: hidden;
     }
-    @media (min-width: 768px) {
-      .two-column {
+
+    /* 2 columnas solo en explorador/escritorio ancho y NO en modo app instalada */
+    @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
+      body:not(.is-pwa-app) .two-column {
         grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
       }
     }
+
+    /* Forzar 1 columna siempre cuando corre como app instalada */
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      .two-column {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+    }
+    body.is-pwa-app .two-column {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
     .col-stack {
       display: flex;
       flex-direction: column;
@@ -725,7 +738,7 @@
   </div>
   <div class="status-cloud">☁️ Sincronización en Tiempo Real Activa</div>
 
-  <!-- DISTRIBUCIÓN EN DOS PARTES -->
+  <!-- DISTRIBUCIÓN: 1 columna en app de celular / 2 columnas en explorador -->
   <div class="two-column">
     <!-- PARTE IZQUIERDA: Buscador, Registro y Respaldo -->
     <div class="col-stack">
@@ -1190,7 +1203,20 @@
     window.addEventListener('appinstalled', () => {
       sessionStorage.setItem('installBannerDismissed', '1');
       installBanner.classList.remove('show');
+      syncLayoutModeClass();
     });
+
+    function isRunningAsInstalledApp() {
+      return (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function syncLayoutModeClass() {
+      document.body.classList.toggle('is-pwa-app', isRunningAsInstalledApp());
+    }
 
     function loadCachedPackagesInstantly() {
       try {
@@ -1214,6 +1240,13 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      syncLayoutModeClass();
+      window.addEventListener('resize', syncLayoutModeClass);
+      const displayMq = window.matchMedia('(display-mode: standalone)');
+      if (displayMq && displayMq.addEventListener) {
+        displayMq.addEventListener('change', syncLayoutModeClass);
+      }
+
       setCurrentDate();
       setDefaultReportDates();
       loadCachedPackagesInstantly();
@@ -1251,14 +1284,6 @@
         }
       });
     });
-
-    function isRunningAsInstalledApp() {
-      return (
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.matchMedia('(display-mode: fullscreen)').matches ||
-        window.navigator.standalone === true
-      );
-    }
 
     function handleScanButtonClick(target) {
       if (isRunningAsInstalledApp()) {
@@ -2453,7 +2478,7 @@
         const file = fileInput && fileInput.files ? fileInput.files[0] : null;
         if (!file) { resolve(null); return; }
 
-        const MAX_BASE64_CHARS = 190000; // ~140 KB aprox. para subida rápida en RTDB
+        const MAX_BASE64_CHARS = 190000;
         let settled = false;
         const finish = (result) => {
           if (settled) return;
