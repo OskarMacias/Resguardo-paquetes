@@ -285,9 +285,14 @@
       background: rgba(15, 23, 42, 0.88);
       display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff;
     }
-    .jt-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .jt-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
     .jt-back-btn { background: transparent; color: #ffffff; font-size: 2rem; line-height: 1; padding: 4px 8px; width: auto; }
-    .jt-top-title { font-size: 1.45rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .jt-top-title { font-size: 1.28rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .jt-scan-counter-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #16a34a; color: #ffffff; border: 1.5px solid #86efac;
+      border-radius: 999px; padding: 5px 12px; font-size: 0.96rem; font-weight: 900; white-space: nowrap;
+    }
     .jt-top-actions { display: flex; align-items: center; gap: 8px; }
     .jt-lens-btn {
       background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.35);
@@ -493,6 +498,7 @@
       <div class="jt-top-left">
         <button type="button" class="jt-back-btn" onclick="closeBarcodeScanner()" aria-label="Volver">←</button>
         <span class="jt-top-title" id="scannerModalTitle">Buscar guía por escáner</span>
+        <span id="scannerCounterBadge" class="jt-scan-counter-pill" style="display:none;">0 paquetes escaneados</span>
       </div>
       <div class="jt-top-actions">
         <button type="button" id="lensSwitchBtn" class="jt-lens-btn" onclick="switchCameraLens()">Lente 1</button>
@@ -618,7 +624,7 @@
     let scannerTarget = null, scannerBatchMode = false;
     let codeReader = null, zxingCanvasReader = null, nativeBarcodeDetector = null, fastScanLoopId = null;
     let activeDeliverPhotoInput = null, isDeliveringInProgress = false, purgedDescriptionDone = false;
-    let lastScannedValue = '', lastScannedTime = 0, toastTimeout = null, audioCtx = null;
+    let lastScannedValue = '', lastScannedTime = 0, lastRepeatedVoiceTime = 0, toastTimeout = null, audioCtx = null;
 
     document.addEventListener('DOMContentLoaded', () => {
       setCurrentDate();
@@ -628,12 +634,43 @@
       if (savedInv) {
         try { JSON.parse(savedInv).forEach(t => { const n = extractStrictJmxCode(t); if (n) scannedPhysicalTrackings.add(n); }); renderScannedChips(); } catch (e) {}
       }
+      updateScannerCounterBadge();
       document.getElementById('quickRegisterForm').addEventListener('submit', handleQuickRegisterSubmit);
       document.addEventListener('click', (e) => {
         if (!e.target.closest('#phone') && !e.target.closest('#phoneSuggestions')) hideSuggestions('phoneSuggestions');
         if (!e.target.closest('#personName') && !e.target.closest('#nameSuggestions')) hideSuggestions('nameSuggestions');
       });
     });
+
+    function updateScannerCounterBadge() {
+      const badge = document.getElementById('scannerCounterBadge');
+      if (!badge) return;
+      if (scannerTarget !== 'inventory') {
+        badge.style.display = 'none';
+        return;
+      }
+      const n = scannedPhysicalTrackings.size;
+      badge.textContent = `${n} ${n === 1 ? 'paquete escaneado' : 'paquetes escaneados'}`;
+      badge.style.display = 'inline-flex';
+    }
+
+    function speakRepeatedGuide() {
+      const now = Date.now();
+      if (now - lastRepeatedVoiceTime < 1500) return;
+      lastRepeatedVoiceTime = now;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance('guía repetida');
+        utter.lang = 'es-MX';
+        utter.rate = 1.05;
+        utter.volume = 1.0;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const esVoice = voices.find(v => /es(-|_)?(mx|us|419|es)/i.test(v.lang));
+        if (esVoice) utter.voice = esVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
 
     function showToast(msg, type = 'info') {
       const el = document.getElementById('toastBanner');
@@ -973,6 +1010,7 @@
       document.getElementById('torchBtn').classList.remove('flash-on');
       document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
       setScannerBatchMode(target === 'inventory');
+      updateScannerCounterBadge();
       document.getElementById('scannerModal').classList.add('active');
 
       nativeBarcodeDetector = await initNativeDetector();
@@ -1094,6 +1132,8 @@
     function closeBarcodeScanner() {
       stopCameraStreamOnly();
       torchEnabled = false;
+      scannerTarget = null;
+      updateScannerCounterBadge();
       document.getElementById('scannerModal').classList.remove('active');
     }
 
@@ -1113,19 +1153,21 @@
     function handleDetectedBarcodeText(raw) {
       const cleanRaw = String(raw || '').trim();
       if (!cleanRaw) return;
-      const now = Date.now();
-      if (cleanRaw === lastScannedValue && now - lastScannedTime < 900) return;
-      lastScannedValue = cleanRaw; lastScannedTime = now;
-
       const code = extractStrictJmxCode(cleanRaw);
       if (!code) { playScanBeep(true); showToast('⛔ No es JMX + 12 dígitos', 'error'); return; }
-      playScanBeep(false);
+
+      const now = Date.now();
+      const debounceMs = scannerTarget === 'inventory' ? 1800 : 900;
+      if (code === lastScannedValue && now - lastScannedTime < debounceMs) return;
+      lastScannedValue = code; lastScannedTime = now;
 
       if (scannerTarget === 'search') {
+        playScanBeep(false);
         closeBarcodeScanner();
         document.getElementById('searchInput').value = code;
         executeSearch();
       } else if (scannerTarget === 'register') {
+        playScanBeep(false);
         const ta = document.getElementById('trackingNum');
         const existing = ta.value.split(/[\n,;\s]+/).map(x => extractStrictJmxCode(x)).filter(Boolean);
         if (!existing.includes(code)) {
@@ -1135,9 +1177,19 @@
         if (!scannerBatchMode) closeBarcodeScanner();
         else showToast(`✅ Guía agregada: ${code}`, 'success');
       } else if (scannerTarget === 'inventory') {
+        if (scannedPhysicalTrackings.has(code)) {
+          playScanBeep(true);
+          speakRepeatedGuide();
+          document.getElementById('scannerStatus').textContent = `🔁 Guía repetida: ${code}`;
+          showToast(`🔁 Guía repetida: ${code}`, 'warn');
+          return;
+        }
+        playScanBeep(false);
         scannedPhysicalTrackings.add(code);
         localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
         renderScannedChips();
+        updateScannerCounterBadge();
+        document.getElementById('scannerStatus').textContent = `✅ Escaneada: ${code}`;
         if (!packageByTrackingMap.has(code)) { closeBarcodeScanner(); openQuickRegisterModal(code); }
         else if (!scannerBatchMode) closeBarcodeScanner();
         else showToast(`📦 Escaneada: ${code}`, 'success');
@@ -1175,10 +1227,18 @@
       const inp = document.getElementById('inventoryScanInput');
       const code = extractStrictJmxCode(inp.value);
       if (!code) { showToast('⛔ Solo JMX + 12 dígitos', 'error'); return; }
+      if (scannedPhysicalTrackings.has(code)) {
+        playScanBeep(true);
+        speakRepeatedGuide();
+        showToast(`🔁 Guía repetida: ${code}`, 'warn');
+        inp.value = '';
+        return;
+      }
       scannedPhysicalTrackings.add(code);
       localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
       inp.value = '';
       renderScannedChips();
+      updateScannerCounterBadge();
       const alertBox = document.getElementById('unregisteredScanAlert');
       if (!packageByTrackingMap.has(code)) {
         alertBox.className = 'scan-alert-box show';
@@ -1192,14 +1252,14 @@
       c.innerHTML = Array.from(scannedPhysicalTrackings).map(t => `<span class="inventory-chip ${packageByTrackingMap.has(t) ? '' : 'chip-unregistered'}">${t}</span>`).join('');
     }
 
-    function clearInventoryAudit() { scannedPhysicalTrackings.clear(); localStorage.removeItem('scannedPhysicalTrackings'); renderScannedChips(); document.getElementById('auditResults').style.display = 'none'; }
+    function clearInventoryAudit() { scannedPhysicalTrackings.clear(); localStorage.removeItem('scannedPhysicalTrackings'); renderScannedChips(); updateScannerCounterBadge(); document.getElementById('auditResults').style.display = 'none'; }
     function copyInventoryBackup() { copyTrackingCode(Array.from(scannedPhysicalTrackings).join('\n')); }
     function openPasteModal() { document.getElementById('pasteModal').style.display = 'flex'; }
     function closePasteModal() { document.getElementById('pasteModal').style.display = 'none'; }
     function processPastedTrackings() {
       document.getElementById('pasteTrackingsText').value.split(/[\n,;\s]+/).forEach(x => { const c = extractStrictJmxCode(x); if (c) scannedPhysicalTrackings.add(c); });
       localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
-      renderScannedChips(); closePasteModal();
+      renderScannedChips(); updateScannerCounterBadge(); closePasteModal();
     }
 
     function processInventoryAudit() {
