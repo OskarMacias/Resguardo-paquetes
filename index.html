@@ -305,9 +305,9 @@
     }
     .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 18px rgba(250, 204, 21, 0.95); }
 
-    .jt-scan-area-wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 16px; pointer-events: none; }
-    .jt-viewfinder { position: relative; width: 94%; max-width: 560px; height: 260px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42); }
-    .jt-corner { position: absolute; width: 40px; height: 34px; border-color: #ef4444; border-style: solid; }
+    .jt-scan-area-wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px; pointer-events: none; }
+    .jt-viewfinder { position: relative; width: 98.5%; max-width: none; height: 320px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42); }
+    .jt-corner { position: absolute; width: 44px; height: 38px; border-color: #ef4444; border-style: solid; }
     .jt-corner.tl { top: 0; left: 0; border-width: 5px 0 0 5px; }
     .jt-corner.tr { top: 0; right: 0; border-width: 5px 5px 0 0; }
     .jt-corner.bl { bottom: 0; left: 0; border-width: 0 0 5px 5px; }
@@ -326,6 +326,8 @@
       display: flex; flex-direction: column; gap: 14px;
     }
     .jt-status-line { text-align: center; font-size: 1.25rem; color: #fde047; font-weight: 800; }
+    .jt-status-line.status-warn { color: #fca5a5; }
+    .jt-status-line.status-ok { color: #86efac; }
     .jt-manual-row { display: flex; align-items: center; gap: 10px; width: 100%; }
     .jt-manual-input { flex: 1; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.65); border-radius: 6px; color: #ffffff; font-size: 1.22rem; padding: 11px 12px; }
     .jt-manual-ok { width: auto; background: #ef4444; color: #ffffff; padding: 11px 22px; font-size: 1.18rem; border-radius: 6px; }
@@ -624,7 +626,7 @@
     let scannerTarget = null, scannerBatchMode = false;
     let codeReader = null, zxingCanvasReader = null, nativeBarcodeDetector = null, fastScanLoopId = null;
     let activeDeliverPhotoInput = null, isDeliveringInProgress = false, purgedDescriptionDone = false;
-    let lastScannedValue = '', lastScannedTime = 0, lastRepeatedVoiceTime = 0, toastTimeout = null, audioCtx = null;
+    let lastScannedValue = '', lastScannedTime = 0, lastVoicePhrase = '', lastVoiceTime = 0, toastTimeout = null, audioCtx = null;
 
     document.addEventListener('DOMContentLoaded', () => {
       setCurrentDate();
@@ -654,14 +656,22 @@
       badge.style.display = 'inline-flex';
     }
 
-    function speakRepeatedGuide() {
+    function setScannerStatusLine(text, tone = '') {
+      const el = document.getElementById('scannerStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'jt-status-line' + (tone === 'warn' ? ' status-warn' : (tone === 'ok' ? ' status-ok' : ''));
+    }
+
+    function speakPhrase(phrase, minGapMs = 1500) {
       const now = Date.now();
-      if (now - lastRepeatedVoiceTime < 1500) return;
-      lastRepeatedVoiceTime = now;
+      if (phrase === lastVoicePhrase && now - lastVoiceTime < minGapMs) return;
+      lastVoicePhrase = phrase;
+      lastVoiceTime = now;
       try {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance('guía repetida');
+        const utter = new SpeechSynthesisUtterance(phrase);
         utter.lang = 'es-MX';
         utter.rate = 1.05;
         utter.volume = 1.0;
@@ -670,6 +680,10 @@
         if (esVoice) utter.voice = esVoice;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
+    }
+
+    function speakRepeatedGuide() {
+      speakPhrase('guía repetida', 1500);
     }
 
     function showToast(msg, type = 'info') {
@@ -966,8 +980,8 @@
           }
 
           if (canvas && ctx && zxingCanvasReader && typeof ZXing !== 'undefined') {
-            const cropW = Math.round(vw * 0.92);
-            const cropH = Math.round(vh * 0.56);
+            const cropW = Math.round(vw * 0.985);
+            const cropH = Math.round(vh * 0.72);
             const sx = Math.round((vw - cropW) / 2);
             const sy = Math.round((vh - cropH) / 2);
             canvas.width = cropW;
@@ -1026,7 +1040,6 @@
     async function startCameraStream() {
       stopCameraStreamOnly();
       const videoEl = document.getElementById('scannerVideo');
-      const statusEl = document.getElementById('scannerStatus');
       const lensBtn = document.getElementById('lensSwitchBtn');
 
       const chosen = backCameras[currentCameraIndex] || null;
@@ -1063,9 +1076,9 @@
         }
 
         startHighSensitivityLoop(videoEl);
-        statusEl.textContent = 'Apunta al QR o código de barras';
+        setScannerStatusLine('Apunta al QR o código de barras');
       } catch (e) {
-        statusEl.textContent = 'No se pudo abrir la cámara';
+        setScannerStatusLine('No se pudo abrir la cámara', 'warn');
       }
     }
 
@@ -1082,7 +1095,6 @@
 
     async function toggleTorch() {
       const btn = document.getElementById('torchBtn');
-      const statusEl = document.getElementById('scannerStatus');
       const track = activeVideoTrack || (activeStream && activeStream.getVideoTracks()[0]);
       if (!track) { showToast('Cámara no lista', 'warn'); return; }
 
@@ -1105,14 +1117,14 @@
       if (!ok) {
         torchEnabled = false;
         btn.classList.remove('flash-on');
-        statusEl.textContent = 'Toca "Lente" arriba para probar otro lente con flash';
+        setScannerStatusLine('Toca "Lente" arriba para probar otro lente con flash', 'warn');
         showToast('Flash bloqueado en este lente — prueba Lente', 'warn');
         return;
       }
 
       torchEnabled = nextState;
       btn.classList.toggle('flash-on', torchEnabled);
-      statusEl.textContent = torchEnabled ? '⚡ Flash encendido' : 'Flash apagado';
+      setScannerStatusLine(torchEnabled ? '⚡ Flash encendido' : 'Flash apagado');
     }
 
     function stopCameraStreamOnly() {
@@ -1180,19 +1192,30 @@
         if (scannedPhysicalTrackings.has(code)) {
           playScanBeep(true);
           speakRepeatedGuide();
-          document.getElementById('scannerStatus').textContent = `🔁 Guía repetida: ${code}`;
+          setScannerStatusLine(`🔁 Guía repetida: ${code}`, 'warn');
           showToast(`🔁 Guía repetida: ${code}`, 'warn');
           return;
         }
-        playScanBeep(false);
         scannedPhysicalTrackings.add(code);
         localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
         renderScannedChips();
         updateScannerCounterBadge();
-        document.getElementById('scannerStatus').textContent = `✅ Escaneada: ${code}`;
-        if (!packageByTrackingMap.has(code)) { closeBarcodeScanner(); openQuickRegisterModal(code); }
-        else if (!scannerBatchMode) closeBarcodeScanner();
-        else showToast(`📦 Escaneada: ${code}`, 'success');
+
+        const isRegistered = packageByTrackingMap.has(code);
+        const alertBox = document.getElementById('unregisteredScanAlert');
+        if (!isRegistered) {
+          playScanBeep(true);
+          speakPhrase('guía no registrada', 1600);
+          setScannerStatusLine(`⚠️ Guía no registrada: ${code}`, 'warn');
+          showToast(`⚠️ Guía no registrada: ${code}`, 'warn');
+          alertBox.className = 'scan-alert-box show';
+          alertBox.innerHTML = `<div>🚨 No registrada: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`;
+        } else {
+          playScanBeep(false);
+          speakPhrase('guía escaneada', 1200);
+          setScannerStatusLine(`✅ Guía escaneada: ${code}`, 'ok');
+          showToast(`📦 Escaneada: ${code}`, 'success');
+        }
       }
     }
 
@@ -1241,9 +1264,16 @@
       updateScannerCounterBadge();
       const alertBox = document.getElementById('unregisteredScanAlert');
       if (!packageByTrackingMap.has(code)) {
+        playScanBeep(true);
+        speakPhrase('guía no registrada', 1600);
+        showToast(`⚠️ Guía no registrada: ${code}`, 'warn');
         alertBox.className = 'scan-alert-box show';
         alertBox.innerHTML = `<div>🚨 No registrado: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`;
-      } else alertBox.className = 'scan-alert-box';
+      } else {
+        playScanBeep(false);
+        speakPhrase('guía escaneada', 1200);
+        alertBox.className = 'scan-alert-box';
+      }
     }
 
     function renderScannedChips() {
