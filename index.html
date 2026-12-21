@@ -59,12 +59,7 @@
       touch-action: pan-y pinch-zoom;
     }
 
-    #appViewport, #appStage {
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-      overflow-x: hidden;
-    }
+    #appViewport, #appStage { width: 100%; max-width: 100%; margin: 0; overflow-x: hidden; }
 
     .top-bar-strip { background: #ffffff; border-bottom: 1px solid var(--border); padding: 9px 11px; }
     .app-header { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
@@ -76,68 +71,33 @@
     .col-stack { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 
     .card {
-      background: var(--card-bg);
-      border-radius: 4px;
-      padding: 10px 11px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      width: 100%;
-      overflow-x: hidden;
+      background: var(--card-bg); border-radius: 4px; padding: 10px 11px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      width: 100%; overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.04rem;
-      margin-bottom: 7px;
-      color: #0f172a;
-      border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      font-size: 1.04rem; margin-bottom: 7px; color: #0f172a;
+      border-bottom: 1.5px solid #e2e8f0; padding-bottom: 5px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
     }
 
     .section-header-right { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .btn-jump-register { background-color: #16a34a; color: #ffffff; width: auto; padding: 6px 10px; font-size: 0.82rem; border-radius: 5px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .btn-export-excel { background-color: #0f766e; color: #ffffff; width: auto; padding: 6px 10px; font-size: 0.82rem; border-radius: 5px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
-    .btn-jump-register {
-      background-color: #16a34a; color: #ffffff; width: auto;
-      padding: 6px 10px; font-size: 0.82rem; border-radius: 5px;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
-    .btn-export-excel {
-      background-color: #0f766e; color: #ffffff; width: auto;
-      padding: 6px 10px; font-size: 0.82rem; border-radius: 5px;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
-
-    details.section-collapse > summary {
-      list-style: none; cursor: pointer; font-size: 1.03rem; font-weight: 700; color: #0f172a;
-      display: flex; justify-content: space-between; align-items: center; user-select: none;
-    }
+    details.section-collapse > summary { list-style: none; cursor: pointer; font-size: 1.03rem; font-weight: 700; color: #0f172a; display: flex; justify-content: space-between; align-items: center; user-select: none; }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
     details.section-collapse[open] > summary { margin-bottom: 8px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 5px; }
 
     .form-group { margin-bottom: 8px; position: relative; min-width: 0; }
     label { display: block; font-weight: 700; margin-bottom: 3px; font-size: 0.9rem; color: #1e293b; }
-    input, select, textarea {
-      width: 100%; max-width: 100%; min-width: 0;
-      padding: 9px 10px; border: 1.5px solid #94a3b8; border-radius: 6px;
-      font-size: 0.96rem; outline: none; background: #fff; color: #0f172a;
-    }
+    input, select, textarea { width: 100%; max-width: 100%; min-width: 0; padding: 9px 10px; border: 1.5px solid #94a3b8; border-radius: 6px; font-size: 0.96rem; outline: none; background: #fff; color: #0f172a; }
     textarea { resize: vertical; min-height: 60px; }
 
-    button {
-      background-color: var(--primary); color: white; border: none;
-      padding: 9px 12px; border-radius: 6px; cursor: pointer;
-      font-weight: 700; width: 100%; font-size: 0.94rem;
-      user-select: none; -webkit-user-select: none;
-    }
+    button { background-color: var(--primary); color: white; border: none; padding: 9px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; width: 100%; font-size: 0.94rem; user-select: none; -webkit-user-select: none; }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .btn-scan {
-      background-color: #0f766e; padding: 9px 12px; font-size: 0.88rem;
-      width: auto; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
+    .btn-scan { background-color: #0f766e; padding: 9px 12px; font-size: 0.88rem; width: auto; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
     .btn-action { padding: 7px 12px; font-size: 0.86rem; width: auto; background-color: var(--success); border-radius: 5px; }
     .btn-edit { background-color: #0284c7; padding: 7px 12px; font-size: 0.86rem; width: auto; border-radius: 5px; }
     .btn-delete { background-color: var(--danger); padding: 7px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 5px; }
@@ -157,7 +117,6 @@
       user-select: none; -webkit-user-select: none;
     }
     .pkg-card.has-photo { cursor: pointer; }
-    .pkg-card.has-photo:active { filter: brightness(0.98); }
     .pkg-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
     .pkg-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
     .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
@@ -176,25 +135,13 @@
     .pkg-client-name { font-size: 1.05rem; font-weight: 800; color: #0f172a; line-height: 1.22; overflow-wrap: anywhere; }
     .pkg-meta-line { font-size: 0.86rem; color: #334155; line-height: 1.28; overflow-wrap: anywhere; }
     .client-stats {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #1e293b;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 8px;
-      margin-top: 4px;
-      padding: 5px 7px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      border-radius: 5px;
-      width: 100%;
+      font-size: 0.8rem; font-weight: 700; color: #1e293b; display: flex; flex-wrap: wrap; gap: 4px 8px;
+      margin-top: 4px; padding: 5px 7px; background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.45); border-radius: 5px; width: 100%;
     }
     .client-stats span { white-space: nowrap; }
 
-    .pkg-card-bottom {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
-      padding-top: 6px; border-top: 1px dashed rgba(100, 116, 139, 0.35);
-    }
+    .pkg-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed rgba(100, 116, 139, 0.35); }
     .pkg-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .day-badge { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.78rem; }
@@ -203,9 +150,9 @@
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
-    .badge-resguardo { background: #fef3c7; color: #b45309; }
-    .badge-entregado { background: #dcfce7; color: #15803d; }
-    .badge-anomalia { background: #fee2e2; color: #991b1b; }
+    .badge-resguardo { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+    .badge-entregado { background: #15803d; color: #ffffff; border: 1px solid #14532d; }
+    .badge-anomalia { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
     .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
     .badge-purged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
 
@@ -216,16 +163,8 @@
     .stat-box.success { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
     .stat-number { font-size: 1.15rem; font-weight: 800; }
 
-    .audit-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-      gap: 5px;
-      margin-bottom: 7px;
-    }
-    .audit-pill-box {
-      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
-      padding: 6px 7px; text-align: center; font-size: 0.78rem; font-weight: 700; color: #1e293b;
-    }
+    .audit-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 5px; margin-bottom: 7px; }
+    .audit-pill-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 7px; text-align: center; font-size: 0.78rem; font-weight: 700; color: #1e293b; }
     .audit-pill-box strong { display: block; font-size: 1.05rem; color: #0f172a; }
     .audit-session-note { font-size: 0.78rem; color: #475569; margin-bottom: 6px; }
 
@@ -234,23 +173,48 @@
     .risk-medium { background: #fef3c7; color: #92400e; }
     .risk-high { background: #fee2e2; color: #991b1b; }
 
-    .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 980px; overflow-y: auto; }
+    .search-results-list { display: flex; flex-direction: column; gap: 7px; max-height: 980px; overflow-y: auto; }
     .search-count-note { font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
-    .search-item-card { position: relative; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 9px; display: flex; flex-direction: column; gap: 5px; user-select: none; -webkit-user-select: none; }
+    .search-item-card {
+      position: relative; background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 7px solid #d97706;
+      border-radius: 7px; padding: 10px; display: flex; flex-direction: column; gap: 5px;
+      user-select: none; -webkit-user-select: none;
+    }
     .search-item-card.has-photo { cursor: pointer; }
-    .search-item-card.has-photo:active { filter: brightness(0.98); }
     .search-item-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
     .search-item-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
     .search-item-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
     .search-item-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fca5a5; }
-    .search-item-card.status-delivered { background-color: #f8fafc; border-left-color: #16a34a; }
+    .search-item-card.status-anomaly { background-color: #fef2f2; border-left: 7px solid #dc2626; border-color: #f87171; }
+    .search-item-card.status-delivered {
+      background-color: #dcfce7;
+      border: 2px solid #22c55e;
+      border-left: 8px solid #15803d;
+      opacity: 0.92;
+    }
+    .search-delivered-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #15803d; color: #ffffff; font-size: 0.78rem; font-weight: 900;
+      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 5px; text-transform: uppercase;
+    }
+    .search-pending-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #b45309; color: #ffffff; font-size: 0.76rem; font-weight: 900;
+      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 5px; text-transform: uppercase;
+    }
+    .search-anomaly-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #b91c1c; color: #ffffff; font-size: 0.76rem; font-weight: 900;
+      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 5px; text-transform: uppercase;
+    }
+
     .search-guide-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .search-corner-counter { display: inline-flex; align-items: center; font-weight: 900; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.02em; }
     .search-item-meta { font-size: 0.84rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
     .search-item-badges { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .search-item-actions { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 5px; border-top: 1px dashed #cbd5e1; }
+    .search-item-actions { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 5px; border-top: 1px dashed rgba(15, 23, 42, 0.2); }
 
-    .history-box { background: #f1f5f9; border-radius: 5px; padding: 5px 7px; font-size: 0.76rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
+    .history-box { background: rgba(255,255,255,0.7); border-radius: 5px; padding: 5px 7px; font-size: 0.76rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
     .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; margin: 2px; word-break: break-all; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; margin: 2px; word-break: break-all; }
@@ -323,40 +287,15 @@
     #toastBanner.toast-error { background: #b91c1c; }
 
     .lightbox-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 5000;
-      background: #000000;
-      justify-content: center;
-      align-items: center;
+      display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 5000;
+      background: #000000; justify-content: center; align-items: center;
       padding: env(safe-area-inset-top, 12px) 8px env(safe-area-inset-bottom, 12px);
-      overflow: auto;
-      isolation: isolate;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
+      overflow: auto; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: manipulation;
     }
     .lightbox-modal.active { display: flex; }
     .lightbox-close-btn { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 10px); right: 12px; z-index: 5010; width: auto; padding: 8px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 0.92rem; }
     .lightbox-caption { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 12px); left: 12px; z-index: 5010; max-width: calc(100vw - 125px); padding: 6px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lightbox-modal img {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100dvh;
-      object-fit: contain;
-      cursor: pointer;
-      background: #000000;
-      mix-blend-mode: normal;
-      filter: none;
-      opacity: 1;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-user-drag: none;
-    }
+    .lightbox-modal img { width: 100%; height: 100%; max-width: 100vw; max-height: 100dvh; object-fit: contain; cursor: pointer; background: #000000; mix-blend-mode: normal; filter: none; opacity: 1; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
   </style>
 </head>
 <body>
@@ -376,7 +315,7 @@
       <div class="two-column">
         <div class="col-stack">
           <div class="card">
-            <h2>🔍 Buscador General</h2>
+            <h2>🔍 Buscador General (Buscar / Entregar)</h2>
             <div class="form-group" style="display: flex; gap: 6px; align-items: center; margin-bottom: 0;">
               <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
               <button type="button" class="btn-scan" onclick="openBarcodeScanner('search')">📷 Escanear</button>
@@ -668,44 +607,25 @@
     let activeDeliverPhotoInput = null, activeRegPkgPhotoInput = null, activeEditPkgPhotoInput = null;
     let clearEditPkgPhotoRequested = false, isDeliveringInProgress = false, isSavingFormInProgress = false, purgedDescriptionDone = false;
     let lastScannedValue = '', lastScannedTime = 0, lastVoicePhrase = '', lastVoiceTime = 0, toastTimeout = null, audioCtx = null;
-    let pinchScaleTimer = null;
-    let lightboxClosedAt = 0;
+    let pinchScaleTimer = null, lightboxClosedAt = 0;
 
     function clearSelectionNow() {
       try {
-        if (window.getSelection) {
-          const sel = window.getSelection();
-          if (sel && sel.removeAllRanges) sel.removeAllRanges();
-        }
+        if (window.getSelection) { const sel = window.getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges(); }
         const active = document.activeElement;
-        if (active && active !== document.body && typeof active.blur === 'function' && !/INPUT|TEXTAREA|SELECT/.test(active.tagName)) {
-          active.blur();
-        }
+        if (active && active !== document.body && typeof active.blur === 'function' && !/INPUT|TEXTAREA|SELECT/.test(active.tagName)) active.blur();
       } catch (e) {}
     }
 
     function applyAutoViewportScale() {
-      const vv = window.visualViewport;
-      const vw = (vv && vv.width) || window.innerWidth || 412;
-      const pinchScale = (vv && vv.scale) || 1;
-
+      const vv = window.visualViewport, vw = (vv && vv.width) || window.innerWidth || 412, pinchScale = (vv && vv.scale) || 1;
       let baseScale = 1;
-      if (vw >= 820) baseScale = 1.32;
-      else if (vw >= 680) baseScale = 1.24;
-      else if (vw < 350) baseScale = 0.96;
-
-      const pinchAdjust = pinchScale > 1.05
-        ? Math.max(0.72, Math.min(1, 1 / Math.pow(pinchScale, 0.55)))
-        : 1;
-
+      if (vw >= 820) baseScale = 1.32; else if (vw >= 680) baseScale = 1.24; else if (vw < 350) baseScale = 0.96;
+      const pinchAdjust = pinchScale > 1.05 ? Math.max(0.72, Math.min(1, 1 / Math.pow(pinchScale, 0.55))) : 1;
       document.documentElement.style.setProperty('--ui-scale', baseScale.toFixed(3));
       document.documentElement.style.setProperty('--pinch-text-adjust', pinchAdjust.toFixed(3));
     }
-
-    function scheduleViewportScale() {
-      clearTimeout(pinchScaleTimer);
-      pinchScaleTimer = setTimeout(applyAutoViewportScale, 60);
-    }
+    function scheduleViewportScale() { clearTimeout(pinchScaleTimer); pinchScaleTimer = setTimeout(applyAutoViewportScale, 60); }
 
     document.addEventListener('DOMContentLoaded', () => {
       applyAutoViewportScale();
@@ -715,18 +635,10 @@
         window.visualViewport.addEventListener('resize', scheduleViewportScale, { passive: true });
         window.visualViewport.addEventListener('scroll', scheduleViewportScale, { passive: true });
       }
-
-      setCurrentDate();
-      togglePackagePhotoSection();
-      loadCachedPackagesInstantly();
-      loadDismissedAuditKeys();
-      listenToFirebase();
+      setCurrentDate(); togglePackagePhotoSection(); loadCachedPackagesInstantly(); loadDismissedAuditKeys(); listenToFirebase();
       const savedInv = localStorage.getItem('scannedPhysicalTrackings');
-      if (savedInv) {
-        try { JSON.parse(savedInv).forEach(t => { const n = extractStrictJmxCode(t); if (n) scannedPhysicalTrackings.add(n); }); renderScannedChips(); } catch (e) {}
-      }
-      renderAuditSessionMeta();
-      updateScannerCounterBadge();
+      if (savedInv) { try { JSON.parse(savedInv).forEach(t => { const n = extractStrictJmxCode(t); if (n) scannedPhysicalTrackings.add(n); }); renderScannedChips(); } catch (e) {} }
+      renderAuditSessionMeta(); updateScannerCounterBadge();
       document.getElementById('quickRegisterForm').addEventListener('submit', handleQuickRegisterSubmit);
       document.addEventListener('click', (e) => {
         if (!e.target.closest('#phone') && !e.target.closest('#phoneSuggestions')) hideSuggestions('phoneSuggestions');
@@ -734,12 +646,7 @@
       });
     });
 
-    function togglePackagePhotoSection() {
-      const status = document.getElementById('status').value;
-      const grp = document.getElementById('registerPkgPhotoGroup');
-      if (grp) grp.style.display = status === 'Entregado' ? 'none' : 'block';
-    }
-
+    function togglePackagePhotoSection() { const grp = document.getElementById('registerPkgPhotoGroup'); if (grp) grp.style.display = document.getElementById('status').value === 'Entregado' ? 'none' : 'block'; }
     function handleRegisterPkgPhotoChange(inp) {
       if (inp.files && inp.files[0]) {
         activeRegPkgPhotoInput = inp;
@@ -751,97 +658,48 @@
     function renderRegPkgPhotoStatus(name) {
       const el = document.getElementById('regPkgPhotoStatus');
       if (!el) return;
-      if (!name) { el.innerHTML = ''; return; }
-      el.innerHTML = `<span>✅ Paquete: ${escapeHtml(name)}</span> <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="clearRegisterPkgPhoto()">Quitar</button>`;
+      el.innerHTML = name ? `<span>✅ Paquete: ${escapeHtml(name)}</span> <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="clearRegisterPkgPhoto()">Quitar</button>` : '';
     }
-    function clearRegisterPkgPhoto() {
-      activeRegPkgPhotoInput = null;
-      document.getElementById('regPkgCameraInput').value = '';
-      document.getElementById('regPkgGalleryInput').value = '';
-      renderRegPkgPhotoStatus('');
-    }
-
+    function clearRegisterPkgPhoto() { activeRegPkgPhotoInput = null; document.getElementById('regPkgCameraInput').value = ''; document.getElementById('regPkgGalleryInput').value = ''; renderRegPkgPhotoStatus(''); }
     function handleEditPkgPhotoChange(inp) {
       if (inp.files && inp.files[0]) {
-        activeEditPkgPhotoInput = inp;
-        clearEditPkgPhotoRequested = false;
+        activeEditPkgPhotoInput = inp; clearEditPkgPhotoRequested = false;
         const other = inp.id === 'editPkgCameraInput' ? document.getElementById('editPkgGalleryInput') : document.getElementById('editPkgCameraInput');
         if (other) other.value = '';
         renderEditPkgPhotoStatus(`✅ Nueva foto: ${inp.files[0].name}`, true);
       }
     }
-    function requestClearEditPkgPhoto() {
-      activeEditPkgPhotoInput = null;
-      document.getElementById('editPkgCameraInput').value = '';
-      document.getElementById('editPkgGalleryInput').value = '';
-      clearEditPkgPhotoRequested = true;
-      renderEditPkgPhotoStatus('🗑️ Se borrará la foto del paquete al guardar', false);
-    }
+    function requestClearEditPkgPhoto() { activeEditPkgPhotoInput = null; document.getElementById('editPkgCameraInput').value = ''; document.getElementById('editPkgGalleryInput').value = ''; clearEditPkgPhotoRequested = true; renderEditPkgPhotoStatus('🗑️ Se borrará la foto del paquete al guardar', false); }
     function renderEditPkgPhotoStatus(text, showClear) {
       const el = document.getElementById('editPkgPhotoStatus');
       if (!el) return;
-      if (!text) { el.innerHTML = ''; return; }
-      el.innerHTML = `<span>${escapeHtml(text)}</span>${showClear ? ` <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="requestClearEditPkgPhoto()">Quitar</button>` : ''}`;
+      el.innerHTML = text ? `<span>${escapeHtml(text)}</span>${showClear ? ` <button type="button" class="btn-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="requestClearEditPkgPhoto()">Quitar</button>` : ''}` : '';
     }
 
-    function normalizePhone(phone) {
-      const digits = String(phone || '').replace(/\D/g, '');
-      if (digits.length > 10 && digits.startsWith('52')) return digits.slice(2);
-      return digits;
-    }
-
-    function buildAuditLogEntry(action, detail = '') {
-      return { action, detail, actor: ACTOR_LABEL, at: new Date().toISOString() };
-    }
-
-    function appendAuditLog(firebaseKey, action, detail = '') {
-      if (!firebaseKey) return;
-      db.ref(`packages/${firebaseKey}/auditLogs`).push(buildAuditLogEntry(action, detail)).catch(() => {});
-    }
-
+    function normalizePhone(phone) { const d = String(phone || '').replace(/\D/g, ''); return (d.length > 10 && d.startsWith('52')) ? d.slice(2) : d; }
+    function buildAuditLogEntry(action, detail = '') { return { action, detail, actor: ACTOR_LABEL, at: new Date().toISOString() }; }
+    function appendAuditLog(firebaseKey, action, detail = '') { if (firebaseKey) db.ref(`packages/${firebaseKey}/auditLogs`).push(buildAuditLogEntry(action, detail)).catch(() => {}); }
     function saveAuditSessionMeta() {
-      const meta = {
-        date: new Date().toISOString().slice(0, 10),
-        updatedAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
-        count: scannedPhysicalTrackings.size
-      };
+      const meta = { date: new Date().toISOString().slice(0, 10), updatedAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }), count: scannedPhysicalTrackings.size };
       try { localStorage.setItem(AUDIT_SESSION_KEY, JSON.stringify(meta)); } catch (e) {}
       renderAuditSessionMeta(meta);
     }
-
     function renderAuditSessionMeta(override) {
-      const el = document.getElementById('auditSessionMeta');
-      if (!el) return;
-      let meta = override;
-      if (!meta) {
-        try { meta = JSON.parse(localStorage.getItem(AUDIT_SESSION_KEY) || 'null'); } catch (e) {}
-      }
+      const el = document.getElementById('auditSessionMeta'); if (!el) return;
+      let meta = override; if (!meta) { try { meta = JSON.parse(localStorage.getItem(AUDIT_SESSION_KEY) || 'null'); } catch (e) {} }
       if (!meta) { el.textContent = 'Corte: sin guardar'; return; }
       const today = new Date().toISOString().slice(0, 10);
-      const tag = meta.date === today ? 'Turno de hoy' : `Corte ${meta.date}`;
-      el.textContent = `${tag} · ${meta.count || scannedPhysicalTrackings.size} escaneadas · Últ. ${meta.updatedAt || '--:--'}`;
+      el.textContent = `${meta.date === today ? 'Turno de hoy' : `Corte ${meta.date}`} · ${meta.count || scannedPhysicalTrackings.size} escaneadas · Últ. ${meta.updatedAt || '--:--'}`;
     }
 
     async function purgeExpiredDeliveryPhotos(forceNotify = false) {
       if (photoPurgeInFlight || !packages.length) return;
       const nowMs = Date.now();
-      const expired = packages.filter(p => {
-        if (p.status !== 'Entregado' || !p.evidencePhoto) return false;
-        const refDate = p.signedDate || p.entryDate;
-        if (!refDate) return false;
-        const refMs = new Date(refDate).getTime();
-        if (Number.isNaN(refMs)) return false;
-        return (nowMs - refMs) >= PHOTO_RETENTION_MS;
-      });
+      const expired = packages.filter(p => p.status === 'Entregado' && p.evidencePhoto && (nowMs - new Date(p.signedDate || p.entryDate || 0).getTime()) >= PHOTO_RETENTION_MS);
       if (!expired.length) return;
-
       photoPurgeInFlight = true;
       const updates = {};
-      expired.forEach(p => {
-        updates[`${p.firebaseKey}/evidencePhoto`] = null;
-        updates[`${p.firebaseKey}/photoPurgedAt`] = new Date().toISOString();
-      });
-
+      expired.forEach(p => { updates[`${p.firebaseKey}/evidencePhoto`] = null; updates[`${p.firebaseKey}/photoPurgedAt`] = new Date().toISOString(); });
       try {
         await db.ref('packages').update(updates);
         expired.forEach(p => appendAuditLog(p.firebaseKey, 'FOTO_PURGADA_60D', 'Evidencia eliminada tras 60 días; registro conservado.'));
@@ -852,208 +710,114 @@
     function getDaysInResguardoNumber(p) {
       if (p.isIndefinite) return null;
       if (!p.entryDate) return 0;
-      const start = new Date(p.entryDate);
-      if (Number.isNaN(start.getTime())) return 0;
+      const start = new Date(p.entryDate); if (Number.isNaN(start.getTime())) return 0;
       const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
       const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
-      const diff = Math.round((todayStart - entryStart) / 86400000);
-      return diff < 0 ? 0 : diff;
+      return Math.max(0, Math.round((todayStart - entryStart) / 86400000));
     }
 
     function buildResguardoRowsSorted() {
-      const active = packages.filter(p => p.status === 'Resguardado');
-      const sorted = active.slice().sort((a, b) => {
+      return packages.filter(p => p.status === 'Resguardado').slice().sort((a, b) => {
         const da = getDaysInResguardoNumber(a), db = getDaysInResguardoNumber(b);
-        if (da === null && db === null) return 0;
-        if (da === null) return 1;
-        if (db === null) return -1;
-        if (da !== db) return da - db;
-        return new Date(b.entryDate || 0) - new Date(a.entryDate || 0);
-      });
-      return sorted.map(p => {
-        const days = getDaysInResguardoNumber(p);
-        return {
-          'Nombre': p.person || '',
-          'Número de Guía': p.tracking || '',
-          'Teléfono': p.phone || '',
-          'Fecha de Ingreso': formatDate(p.entryDate),
-          'Días en Resguardo': days === null ? 'Indefinido' : days
-        };
-      });
+        if (da === null && db === null) return 0; if (da === null) return 1; if (db === null) return -1;
+        return da !== db ? da - db : new Date(b.entryDate || 0) - new Date(a.entryDate || 0);
+      }).map(p => { const d = getDaysInResguardoNumber(p); return { 'Nombre': p.person || '', 'Número de Guía': p.tracking || '', 'Teléfono': p.phone || '', 'Fecha de Ingreso': formatDate(p.entryDate), 'Días en Resguardo': d === null ? 'Indefinido' : d }; });
     }
 
     function exportResguardoToExcel() {
       const rows = buildResguardoRowsSorted();
       if (!rows.length) { showToast('No hay paquetes en resguardo para exportar', 'warn'); return; }
       const buckets = { '0-1 días': 0, '2-6 días': 0, '7-9 días': 0, '10+ días': 0, 'Indefinido': 0 };
-      rows.forEach(r => {
-        const d = r['Días en Resguardo'];
-        if (d === 'Indefinido') buckets['Indefinido']++;
-        else if (d <= 1) buckets['0-1 días']++;
-        else if (d <= 6) buckets['2-6 días']++;
-        else if (d <= 9) buckets['7-9 días']++;
-        else buckets['10+ días']++;
-      });
-      const summaryRows = Object.keys(buckets).map(k => ({ 'Rango': k, 'Cantidad': buckets[k] }));
-      summaryRows.push({ 'Rango': 'Total Activos', 'Cantidad': rows.length });
-      const today = new Date().toISOString().slice(0, 10);
+      rows.forEach(r => { const d = r['Días en Resguardo']; if (d === 'Indefinido') buckets['Indefinido']++; else if (d <= 1) buckets['0-1 días']++; else if (d <= 6) buckets['2-6 días']++; else if (d <= 9) buckets['7-9 días']++; else buckets['10+ días']++; });
+      const summaryRows = Object.keys(buckets).map(k => ({ 'Rango': k, 'Cantidad': buckets[k] })); summaryRows.push({ 'Rango': 'Total Activos', 'Cantidad': rows.length });
       if (typeof XLSX !== 'undefined') {
-        const ws = XLSX.utils.json_to_sheet(rows);
-        ws['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 18 }];
-        const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
-        wsSummary['!cols'] = [{ wch: 20 }, { wch: 14 }];
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Resguardo');
-        XLSX.utils.book_append_sheet(wb, wsSummary, 'Resumen_Dias');
-        XLSX.writeFile(wb, `Resguardo_Paquetes_${today}.xlsx`);
+        const ws = XLSX.utils.json_to_sheet(rows); ws['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 18 }];
+        const wsSummary = XLSX.utils.json_to_sheet(summaryRows); wsSummary['!cols'] = [{ wch: 20 }, { wch: 14 }];
+        const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Resguardo'); XLSX.utils.book_append_sheet(wb, wsSummary, 'Resumen_Dias');
+        XLSX.writeFile(wb, `Resguardo_Paquetes_${new Date().toISOString().slice(0, 10)}.xlsx`);
         showToast(`✅ Excel descargado (${rows.length} paquetes)`, 'success');
       }
     }
 
     function exportMissingAuditToExcel() {
-      const missing = lastAuditMissingKeys
-        .map(k => packages.find(p => p.firebaseKey === k))
-        .filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
+      const missing = lastAuditMissingKeys.map(k => packages.find(p => p.firebaseKey === k)).filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
       if (!missing.length) { showToast('No hay faltantes para exportar', 'warn'); return; }
-      const rows = missing.map(p => {
-        const d = getDaysInResguardoNumber(p);
-        return { 'Nombre': p.person || '', 'Número de Guía': p.tracking || '', 'Teléfono': p.phone || '', 'Fecha de Ingreso': formatDate(p.entryDate), 'Días en Resguardo': d === null ? 'Indefinido' : d };
-      });
-      const today = new Date().toISOString().slice(0, 10);
+      const rows = missing.map(p => { const d = getDaysInResguardoNumber(p); return { 'Nombre': p.person || '', 'Número de Guía': p.tracking || '', 'Teléfono': p.phone || '', 'Fecha de Ingreso': formatDate(p.entryDate), 'Días en Resguardo': d === null ? 'Indefinido' : d }; });
       if (typeof XLSX !== 'undefined') {
-        const ws = XLSX.utils.json_to_sheet(rows);
-        ws['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 18 }];
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Faltantes_Auditoria');
-        XLSX.writeFile(wb, `Faltantes_Auditoria_${today}.xlsx`);
+        const ws = XLSX.utils.json_to_sheet(rows); ws['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 20 }, { wch: 18 }];
+        const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Faltantes_Auditoria');
+        XLSX.writeFile(wb, `Faltantes_Auditoria_${new Date().toISOString().slice(0, 10)}.xlsx`);
         showToast(`✅ Faltantes exportados (${rows.length})`, 'success');
       }
     }
 
-    function loadDismissedAuditKeys() {
-      try { const raw = sessionStorage.getItem(AUDIT_DISMISSED_KEY); if (raw) JSON.parse(raw).forEach(k => { if (k) auditDismissedKeys.add(String(k)); }); } catch (e) {}
-    }
-    function saveDismissedAuditKeys() {
-      try { sessionStorage.setItem(AUDIT_DISMISSED_KEY, JSON.stringify(Array.from(auditDismissedKeys))); } catch (e) {}
-    }
+    function loadDismissedAuditKeys() { try { const raw = sessionStorage.getItem(AUDIT_DISMISSED_KEY); if (raw) JSON.parse(raw).forEach(k => { if (k) auditDismissedKeys.add(String(k)); }); } catch (e) {} }
+    function saveDismissedAuditKeys() { try { sessionStorage.setItem(AUDIT_DISMISSED_KEY, JSON.stringify(Array.from(auditDismissedKeys))); } catch (e) {} }
 
     function updateScannerCounterBadge() {
-      const badge = document.getElementById('scannerCounterBadge');
-      if (!badge) return;
+      const badge = document.getElementById('scannerCounterBadge'); if (!badge) return;
       if (scannerTarget !== 'inventory') { badge.style.display = 'none'; return; }
       const n = scannedPhysicalTrackings.size;
       badge.textContent = `${n} ${n === 1 ? 'paquete escaneado' : 'paquetes escaneados'}`;
       badge.style.display = 'inline-flex';
     }
-
-    function setScannerStatusLine(text, tone = '') {
-      const el = document.getElementById('scannerStatus');
-      if (!el) return;
-      el.textContent = text;
-      el.className = 'jt-status-line' + (tone === 'warn' ? ' status-warn' : (tone === 'ok' ? ' status-ok' : ''));
-    }
-
+    function setScannerStatusLine(text, tone = '') { const el = document.getElementById('scannerStatus'); if (!el) return; el.textContent = text; el.className = 'jt-status-line' + (tone === 'warn' ? ' status-warn' : (tone === 'ok' ? ' status-ok' : '')); }
     function speakPhrase(phrase, minGapMs = 1500) {
-      const now = Date.now();
-      if (phrase === lastVoicePhrase && now - lastVoiceTime < minGapMs) return;
+      const now = Date.now(); if (phrase === lastVoicePhrase && now - lastVoiceTime < minGapMs) return;
       lastVoicePhrase = phrase; lastVoiceTime = now;
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(phrase);
-        utter.lang = 'es-MX'; utter.rate = 1.05; utter.volume = 1.0;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
+      try { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(phrase); u.lang = 'es-MX'; u.rate = 1.05; window.speechSynthesis.speak(u); } } catch (e) {}
     }
     function speakRepeatedGuide() { speakPhrase('guía repetida', 1500); }
-
     function showToast(msg, type = 'info') {
-      const el = document.getElementById('toastBanner');
-      el.textContent = msg;
+      const el = document.getElementById('toastBanner'); el.textContent = msg;
       el.className = type === 'success' ? 'toast-success' : (type === 'warn' ? 'toast-warn' : (type === 'error' ? 'toast-error' : ''));
-      void el.offsetWidth; el.classList.add('show');
-      clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+      void el.offsetWidth; el.classList.add('show'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
     }
-
     function copyTrackingCode(rawCode, ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
-      clearSelectionNow();
-      const code = String(rawCode || '').trim();
-      if (!code) return;
+      if (ev && ev.stopPropagation) ev.stopPropagation(); clearSelectionNow();
+      const code = String(rawCode || '').trim(); if (!code) return;
       const done = () => { if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} } showToast(`📋 Guía copiada: ${code}`, 'success'); };
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyText(code, done));
-      else fallbackCopyText(code, done);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyText(code, done)); else fallbackCopyText(code, done);
     }
-
     function fallbackCopyText(text, onDone) {
-      try {
-        const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed'; ta.style.top = '-9999px'; document.body.appendChild(ta);
-        ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-        if (onDone) onDone();
-      } catch (e) { showToast('⛔ No se pudo copiar la guía', 'error'); }
+      try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); if (onDone) onDone(); } catch (e) {}
     }
-
     function playScanBeep(isError = false) {
       try {
         if (navigator.vibrate) navigator.vibrate(isError ? [90, 50, 90] : 55);
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === 'suspended') audioCtx.resume();
         const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.type = 'sine'; osc.frequency.value = isError ? 320 : 1320; gain.gain.value = 0.09;
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
       } catch (e) {}
     }
-
     function extractStrictJmxCode(raw) {
-      const text = String(raw || '').trim().toUpperCase();
-      if (!text) return null;
-      if (text.startsWith('{') && text.endsWith('}')) {
-        try { const p = JSON.parse(text); const m = String(p.CCI || p.cci || p.tracking || p.waybill || '').toUpperCase().match(/\bJMX\d{12}\b/); if (m) return m[0]; } catch (e) {}
-      }
-      const m = text.match(/JMX\d{12}/);
-      return m ? m[0] : null;
+      const text = String(raw || '').trim().toUpperCase(); if (!text) return null;
+      if (text.startsWith('{') && text.endsWith('}')) { try { const p = JSON.parse(text); const m = String(p.CCI || p.cci || p.tracking || p.waybill || '').toUpperCase().match(/\bJMX\d{12}\b/); if (m) return m[0]; } catch (e) {} }
+      const m = text.match(/JMX\d{12}/); return m ? m[0] : null;
     }
 
     function loadCachedPackagesInstantly() {
       try {
-        const raw = localStorage.getItem(PACKAGES_CACHE_KEY);
-        if (!raw) return;
+        const raw = localStorage.getItem(PACKAGES_CACHE_KEY); if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) {
-          packages = parsed.map(({ description, evidencePhoto, packagePhoto, ...rest }) => rest);
-          rebuildIndexes(); renderGeneralCards(); renderScannedChips();
-        }
+        if (Array.isArray(parsed) && parsed.length) { packages = parsed.map(({ description, evidencePhoto, packagePhoto, ...r }) => r); rebuildIndexes(); renderGeneralCards(); renderScannedChips(); }
       } catch (e) {}
     }
-
-    function savePackagesCache(list) {
-      try { localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(list.map(({ description, evidencePhoto, packagePhoto, ...r }) => r))); } catch (e) {}
-    }
-
+    function savePackagesCache(list) { try { localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(list.map(({ description, evidencePhoto, packagePhoto, ...r }) => r))); } catch (e) {} }
     function purgeLegacyDescriptionsInFirebase(data) {
-      if (purgedDescriptionDone || !data || typeof data !== 'object') return;
-      purgedDescriptionDone = true;
-      const updates = {};
-      Object.keys(data).forEach((key) => { if (data[key] && Object.prototype.hasOwnProperty.call(data[key], 'description')) updates[`${key}/description`] = null; });
+      if (purgedDescriptionDone || !data || typeof data !== 'object') return; purgedDescriptionDone = true;
+      const updates = {}; Object.keys(data).forEach((k) => { if (data[k] && Object.prototype.hasOwnProperty.call(data[k], 'description')) updates[`${k}/description`] = null; });
       if (Object.keys(updates).length) db.ref('packages').update(updates).catch(() => {});
     }
-
     function listenToFirebase() {
       db.ref('packages').on('value', (snap) => {
-        const data = snap.val();
-        purgeLegacyDescriptionsInFirebase(data);
-        const ser = JSON.stringify(data || {});
-        if (ser === lastPackagesSnapshotHash) return;
-        lastPackagesSnapshotHash = ser;
+        const data = snap.val(); purgeLegacyDescriptionsInFirebase(data);
+        const ser = JSON.stringify(data || {}); if (ser === lastPackagesSnapshotHash) return; lastPackagesSnapshotHash = ser;
         packages = data ? Object.keys(data).map(k => { const { description, ...clean } = data[k] || {}; return { firebaseKey: k, ...clean }; }) : [];
-        savePackagesCache(packages);
-        rebuildIndexes(); renderGeneralCards(); renderScannedChips(); executeSearch(); generateClientReport();
-        if (auditHasRun) renderMissingAuditRows();
-        purgeExpiredDeliveryPhotos(false);
+        savePackagesCache(packages); rebuildIndexes(); renderGeneralCards(); renderScannedChips(); executeSearch(); generateClientReport();
+        if (auditHasRun) renderMissingAuditRows(); purgeExpiredDeliveryPhotos(false);
       });
     }
 
@@ -1061,84 +825,52 @@
       packageByTrackingMap.clear(); clientMetricsMap.clear(); clientDirectory = [];
       const grouped = new Map();
       packages.forEach(p => {
-        const t = String(p.tracking || '').trim().toUpperCase();
-        if (t && !packageByTrackingMap.has(t)) packageByTrackingMap.set(t, p);
+        const t = String(p.tracking || '').trim().toUpperCase(); if (t && !packageByTrackingMap.has(t)) packageByTrackingMap.set(t, p);
         const normPhone = normalizePhone(p.phone);
         const k = normPhone ? `tel_${normPhone}` : ((p.person || '').trim().toLowerCase() || `pkg_${p.firebaseKey}`);
-        if (!grouped.has(k)) grouped.set(k, []);
-        grouped.get(k).push(p);
+        if (!grouped.has(k)) grouped.set(k, []); grouped.get(k).push(p);
       });
       grouped.forEach((list, k) => {
         const phones = new Set(), alt = new Set(), dates = new Set(), names = new Set();
         let ent = 0, anom = 0, resg = 0, bestName = '';
         list.forEach(p => {
           if (p.person && String(p.person).trim()) { names.add(String(p.person).trim().toLowerCase()); if (String(p.person).trim().length > bestName.length) bestName = String(p.person).trim(); }
-          if (p.phone) phones.add(String(p.phone).trim());
-          if (p.altPhone) alt.add(String(p.altPhone).trim());
-          if (p.phone3) alt.add(String(p.phone3).trim());
-          if (p.status === 'Entregado') ent++;
-          if (p.status === 'Anomalía' || p.anomalyDate) anom++;
+          if (p.phone) phones.add(String(p.phone).trim()); if (p.altPhone) alt.add(String(p.altPhone).trim()); if (p.phone3) alt.add(String(p.phone3).trim());
+          if (p.status === 'Entregado') ent++; if (p.status === 'Anomalía' || p.anomalyDate) anom++;
           if (p.status === 'Resguardado') { resg++; if (p.entryDate) dates.add(p.entryDate.slice(0, 10)); }
         });
-        const arr = Array.from(phones), mainPhone = arr[0] || list[0].phone || '';
-        const sec = Array.from(alt).filter(x => x && x !== mainPhone);
+        const arr = Array.from(phones), mainPhone = arr[0] || list[0].phone || '', sec = Array.from(alt).filter(x => x && x !== mainPhone);
         const allPhones = [mainPhone, ...sec, ...arr.slice(1)].filter(Boolean);
         clientMetricsMap.set(k, { mainPhone: mainPhone || '---', secondaryPhones: sec, deliveredCount: ent, anomalyCount: anom, activeResguardoCount: resg, resguardoDaysCount: dates.size, hasNameCollision: names.size > 1 });
-        if (bestName || mainPhone) {
-          clientDirectory.push({ key: k, name: bestName || 'Sin nombre', phone: mainPhone, altPhone: sec[0] || '', phone3: sec[1] || '', searchPhones: allPhones.map(normalizePhone).join(' '), searchName: (bestName || '').toLowerCase(), total: list.length });
-        }
+        if (bestName || mainPhone) clientDirectory.push({ key: k, name: bestName || 'Sin nombre', phone: mainPhone, altPhone: sec[0] || '', phone3: sec[1] || '', searchPhones: allPhones.map(normalizePhone).join(' '), searchName: (bestName || '').toLowerCase(), total: list.length });
       });
     }
-
     function getClientMetricForPackage(p) {
       const normPhone = normalizePhone(p.phone);
       const k = normPhone ? `tel_${normPhone}` : ((p.person || '').trim().toLowerCase() || `pkg_${p.firebaseKey}`);
       return clientMetricsMap.get(k) || { mainPhone: p.phone || '---', secondaryPhones: [], deliveredCount: 0, anomalyCount: 0, activeResguardoCount: 0, resguardoDaysCount: 0, hasNameCollision: false };
     }
-
     function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-    function hideSuggestions(listId) { const box = document.getElementById(listId); if (box) box.style.display = 'none'; }
-
+    function hideSuggestions(id) { const b = document.getElementById(id); if (b) b.style.display = 'none'; }
     function showClientSuggestions(field) {
-      const isPhone = field === 'phone';
-      const input = document.getElementById(isPhone ? 'phone' : 'personName');
-      const box = document.getElementById(isPhone ? 'phoneSuggestions' : 'nameSuggestions');
+      const isPhone = field === 'phone', input = document.getElementById(isPhone ? 'phone' : 'personName'), box = document.getElementById(isPhone ? 'phoneSuggestions' : 'nameSuggestions');
       hideSuggestions(isPhone ? 'nameSuggestions' : 'phoneSuggestions');
-      const q = (input.value || '').trim().toLowerCase();
-      if (q.length < 2) { box.style.display = 'none'; return; }
+      const q = (input.value || '').trim().toLowerCase(); if (q.length < 2) { box.style.display = 'none'; return; }
       const qDigits = normalizePhone(q);
       const matches = clientDirectory.filter(c => isPhone ? (qDigits ? c.searchPhones.replace(/\D/g, '').includes(qDigits) : c.searchPhones.includes(q)) : c.searchName.includes(q)).slice(0, 5);
       if (!matches.length) { box.style.display = 'none'; return; }
-      box.innerHTML = matches.map((c, idx) => {
-        const extra = [c.altPhone, c.phone3].filter(Boolean).join(', ');
-        return `<div class="autocomplete-item" onclick="selectClientSuggestion('${field}', ${idx})"><span class="autocomplete-item-name">${escapeHtml(c.name)}</span><span class="autocomplete-item-meta">📱 ${escapeHtml(c.phone || '---')}${extra ? ` · Alt: ${escapeHtml(extra)}` : ''} · ${c.total} reg.</span></div>`;
-      }).join('');
+      box.innerHTML = matches.map((c, idx) => `<div class="autocomplete-item" onclick="selectClientSuggestion('${field}', ${idx})"><span class="autocomplete-item-name">${escapeHtml(c.name)}</span><span class="autocomplete-item-meta">📱 ${escapeHtml(c.phone || '---')} · ${c.total} reg.</span></div>`).join('');
       box._matches = matches; box.style.display = 'block';
     }
-
     function selectClientSuggestion(field, idx) {
-      const box = document.getElementById(field === 'phone' ? 'phoneSuggestions' : 'nameSuggestions');
-      const c = box && box._matches ? box._matches[idx] : null;
-      if (!c) return;
+      const box = document.getElementById(field === 'phone' ? 'phoneSuggestions' : 'nameSuggestions'), c = box && box._matches ? box._matches[idx] : null; if (!c) return;
       document.getElementById('phone').value = c.phone || ''; document.getElementById('personName').value = c.name || '';
       document.getElementById('altPhone').value = c.altPhone || ''; document.getElementById('phone3').value = c.phone3 || '';
-      hideSuggestions('phoneSuggestions'); hideSuggestions('nameSuggestions');
-      showToast(`✅ Datos cargados: ${c.name}`, 'success');
-      const el = document.getElementById('trackingNum'); if (el) el.focus();
+      hideSuggestions('phoneSuggestions'); hideSuggestions('nameSuggestions'); showToast(`✅ Datos cargados: ${c.name}`, 'success');
     }
 
-    function buildZxingHints() {
-      const hints = new Map();
-      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      if (ZXing.DecodeHintType.ALSO_INVERTED) hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
-      return hints;
-    }
-
-    async function initNativeDetector() {
-      if (!('BarcodeDetector' in window)) return null;
-      try { return new BarcodeDetector({ formats: ['code_128', 'code_39', 'qr_code', 'data_matrix', 'ean_13'] }); } catch (e) { return null; }
-    }
-
+    function buildZxingHints() { const h = new Map(); h.set(ZXing.DecodeHintType.TRY_HARDER, true); if (ZXing.DecodeHintType.ALSO_INVERTED) h.set(ZXing.DecodeHintType.ALSO_INVERTED, true); return h; }
+    async function initNativeDetector() { if (!('BarcodeDetector' in window)) return null; try { return new BarcodeDetector({ formats: ['code_128', 'code_39', 'qr_code', 'data_matrix', 'ean_13'] }); } catch (e) { return null; } }
     function stopHighSensitivityLoop() { if (fastScanLoopId) { clearInterval(fastScanLoopId); fastScanLoopId = null; } }
     function startHighSensitivityLoop(videoEl) {
       stopHighSensitivityLoop();
@@ -1146,17 +878,12 @@
       let busy = false, frameStep = 0;
       fastScanLoopId = setInterval(async () => {
         if (busy || !videoEl || videoEl.readyState < 2) return;
-        const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
-        if (!vw || !vh) return;
+        const vw = videoEl.videoWidth, vh = videoEl.videoHeight; if (!vw || !vh) return;
         busy = true; frameStep++;
         try {
-          if (nativeBarcodeDetector) {
-            const hits = await nativeBarcodeDetector.detect(videoEl);
-            if (hits && hits.length) { for (const h of hits) { if (h && h.rawValue) { handleDetectedBarcodeText(h.rawValue); busy = false; return; } } }
-          }
+          if (nativeBarcodeDetector) { const hits = await nativeBarcodeDetector.detect(videoEl); if (hits && hits.length) { for (const h of hits) { if (h && h.rawValue) { handleDetectedBarcodeText(h.rawValue); busy = false; return; } } } }
           if (canvas && ctx && zxingCanvasReader && typeof ZXing !== 'undefined') {
-            const cropW = Math.round(vw * 0.985), cropH = Math.round(vh * 0.72);
-            canvas.width = cropW; canvas.height = cropH;
+            const cropW = Math.round(vw * 0.985), cropH = Math.round(vh * 0.72); canvas.width = cropW; canvas.height = cropH;
             ctx.filter = frameStep % 2 === 0 ? 'contrast(1.55) grayscale(1)' : 'none';
             ctx.drawImage(videoEl, Math.round((vw - cropW) / 2), Math.round((vh - cropH) / 2), cropW, cropH, 0, 0, cropW, cropH);
             const res = zxingCanvasReader.decodeBitmap(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(canvas))));
@@ -1165,20 +892,12 @@
         } catch (e) {} finally { busy = false; }
       }, 50);
     }
-
-    async function discoverBackCameras() {
-      try {
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const vids = devices.filter(d => d.kind === 'videoinput');
-        const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label));
-        backCameras = rear.length ? rear : vids;
-      } catch (e) { backCameras = []; }
-    }
+    async function discoverBackCameras() { try { const devs = await navigator.mediaDevices.enumerateDevices(); const vids = devs.filter(d => d.kind === 'videoinput'); const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label)); backCameras = rear.length ? rear : vids; } catch (e) { backCameras = []; } }
 
     async function openBarcodeScanner(target) {
       scannerTarget = target; torchEnabled = false; lastScannedValue = ''; lastScannedTime = 0;
       document.getElementById('torchBtn').classList.remove('flash-on');
-      document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
+      document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía para entregar (no suma a inventario)' : 'Escaneo del número de guía';
       setScannerBatchMode(target === 'inventory'); updateScannerCounterBadge();
       document.getElementById('scannerModal').classList.add('active');
       nativeBarcodeDetector = await initNativeDetector();
@@ -1188,21 +907,17 @@
 
     async function startCameraStream() {
       stopCameraStreamOnly();
-      const videoEl = document.getElementById('scannerVideo'), lensBtn = document.getElementById('lensSwitchBtn');
-      const chosen = backCameras[currentCameraIndex] || null;
+      const videoEl = document.getElementById('scannerVideo'), lensBtn = document.getElementById('lensSwitchBtn'), chosen = backCameras[currentCameraIndex] || null;
       lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
       try {
         activeStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: chosen && chosen.deviceId ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } } : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
-        videoEl.srcObject = activeStream; await videoEl.play();
-        activeVideoTrack = activeStream.getVideoTracks()[0] || null;
+        videoEl.srcObject = activeStream; await videoEl.play(); activeVideoTrack = activeStream.getVideoTracks()[0] || null;
         startHighSensitivityLoop(videoEl); setScannerStatusLine('Apunta al QR o código de barras');
       } catch (e) { setScannerStatusLine('No se pudo abrir la cámara', 'warn'); }
     }
-
     async function switchCameraLens() { if (backCameras.length <= 1) return; currentCameraIndex = (currentCameraIndex + 1) % backCameras.length; await startCameraStream(); }
     async function toggleTorch() {
-      const btn = document.getElementById('torchBtn'), track = activeVideoTrack || (activeStream && activeStream.getVideoTracks()[0]);
-      if (!track) return;
+      const btn = document.getElementById('torchBtn'), track = activeVideoTrack || (activeStream && activeStream.getVideoTracks()[0]); if (!track) return;
       const nextState = !torchEnabled;
       try { await track.applyConstraints({ advanced: [{ torch: nextState }] }); torchEnabled = nextState; btn.classList.toggle('flash-on', torchEnabled); } catch (e) { showToast('Flash bloqueado', 'warn'); }
     }
@@ -1213,7 +928,7 @@
       activeStream = null; activeVideoTrack = null;
     }
     function closeBarcodeScanner() { stopCameraStreamOnly(); scannerTarget = null; updateScannerCounterBadge(); document.getElementById('scannerModal').classList.remove('active'); }
-    function setScannerBatchMode(isBatch) { scannerBatchMode = !!isBatch; document.getElementById('tabScanSingle').classList.toggle('active', !scannerBatchMode); document.getElementById('tabScanBatch').classList.toggle('active', scannerBatchMode); }
+    function setScannerBatchMode(isBatch) { scannerBatchMode = scannerTarget === 'inventory' ? !!isBatch : false; document.getElementById('tabScanSingle').classList.toggle('active', !scannerBatchMode); document.getElementById('tabScanBatch').classList.toggle('active', scannerBatchMode); }
     function submitManualScannerCode() { const inp = document.getElementById('jtManualCodeInput'); if (!inp.value.trim()) return; handleDetectedBarcodeText(inp.value.trim()); inp.value = ''; }
 
     function handleDetectedBarcodeText(raw) {
@@ -1222,8 +937,14 @@
       const now = Date.now();
       if (code === lastScannedValue && now - lastScannedTime < (scannerTarget === 'inventory' ? 1800 : 900)) return;
       lastScannedValue = code; lastScannedTime = now;
-      if (scannerTarget === 'search') { playScanBeep(false); closeBarcodeScanner(); document.getElementById('searchInput').value = code; executeSearch(); }
-      else if (scannerTarget === 'register') {
+
+      if (scannerTarget === 'search') {
+        playScanBeep(false);
+        closeBarcodeScanner();
+        document.getElementById('searchInput').value = code;
+        executeSearch();
+        showToast(`🔍 Buscando guía ${code} (sin agregar a inventario)`, 'success');
+      } else if (scannerTarget === 'register') {
         playScanBeep(false); const ta = document.getElementById('trackingNum');
         const ex = ta.value.split(/[\n,;\s]+/).map(extractStrictJmxCode).filter(Boolean);
         if (!ex.includes(code)) { ta.value = ta.value.trim() ? `${ta.value.trim()}\n${code}` : code; updateTrackingPreview(); }
@@ -1279,11 +1000,9 @@
       saveAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge(); closePasteModal();
     }
     function renderMissingAuditRows() {
-      const container = document.getElementById('missingAuditContainer'), tbody = document.getElementById('missingAuditTableBody');
-      if (!container || !tbody) return;
+      const container = document.getElementById('missingAuditContainer'), tbody = document.getElementById('missingAuditTableBody'); if (!container || !tbody) return;
       const missing = lastAuditMissingKeys.map(k => packages.find(p => p.firebaseKey === k)).filter(p => p && p.status === 'Resguardado' && !auditDismissedKeys.has(p.firebaseKey));
-      document.getElementById('countMissing').textContent = missing.length;
-      document.getElementById('countMissingTop').textContent = missing.length;
+      document.getElementById('countMissing').textContent = missing.length; document.getElementById('countMissingTop').textContent = missing.length;
       container.style.display = missing.length ? 'block' : 'none';
       tbody.innerHTML = missing.map(p => `<tr id="audit-missing-row-${p.firebaseKey}"><td>${escapeHtml(p.tracking)}</td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.entryDate)}</td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">Entregar</button></td></tr>`).join('');
     }
@@ -1295,10 +1014,8 @@
       const missing = active.filter(p => !scannedPhysicalTrackings.has((p.tracking || '').toUpperCase()) && !auditDismissedKeys.has(p.firebaseKey));
       lastAuditMissingKeys = missing.map(p => p.firebaseKey);
       document.getElementById('auditResults').style.display = 'block';
-      document.getElementById('auditTotalSystem').textContent = active.length;
-      document.getElementById('auditTotalScanned').textContent = scannedPhysicalTrackings.size;
-      document.getElementById('countMatched').textContent = matched;
-      document.getElementById('auditTotalUnreg').textContent = unreg.length;
+      document.getElementById('auditTotalSystem').textContent = active.length; document.getElementById('auditTotalScanned').textContent = scannedPhysicalTrackings.size;
+      document.getElementById('countMatched').textContent = matched; document.getElementById('auditTotalUnreg').textContent = unreg.length;
       document.getElementById('unregisteredAuditContainer').style.display = unreg.length ? 'block' : 'none';
       document.getElementById('unregisteredAuditTableBody').innerHTML = unreg.map(t => `<tr><td>${t}</td><td>No reg.</td><td><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${t}')">➕</button></td></tr>`).join('');
       renderMissingAuditRows();
@@ -1306,8 +1023,7 @@
     function openQuickRegisterModal(code) { document.getElementById('quickTracking').value = code; document.getElementById('quickRegisterModal').style.display = 'flex'; }
     function closeQuickRegisterModal() { document.getElementById('quickRegisterModal').style.display = 'none'; }
     function handleQuickRegisterSubmit(e) {
-      e.preventDefault();
-      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      e.preventDefault(); const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
       const t = extractStrictJmxCode(document.getElementById('quickTracking').value), status = document.getElementById('quickStatus').value;
       const existing = packageByTrackingMap.get(t);
       if (existing && existing.status !== 'Entregado' && !confirm(`La guía ${t} ya existe como ${existing.status}. ¿Registrar de todos modos?`)) return;
@@ -1317,10 +1033,8 @@
     function withTimeout(promise, ms, label) { return new Promise((resolve, reject) => { const timer = setTimeout(() => reject(new Error(label || 'Timeout')), ms); promise.then(v => { clearTimeout(timer); resolve(v); }, e => { clearTimeout(timer); reject(e); }); }); }
     function readFileAsDataUrl(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('Error')); r.readAsDataURL(file); }); }
     function loadImageElement(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error('Error')); img.src = src; }); }
-
     async function compressAndConvertImage(input) {
-      const file = input && input.files && input.files[0];
-      if (!file) return null;
+      const file = input && input.files && input.files[0]; if (!file) return null;
       const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 8000, 'Lectura lenta');
       let source = null, shouldCloseBitmap = false;
       if (typeof createImageBitmap === 'function') { try { source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 4000, 'Bitmap timeout'); shouldCloseBitmap = true; } catch (e) { source = null; } }
@@ -1328,68 +1042,41 @@
       const w = source.width || source.naturalWidth || 800, h = source.height || source.naturalHeight || 800;
       let out = null;
       for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.58 }, { s: 480, q: 0.45 }]) {
-        const sc = Math.min(1, opt.s / Math.max(w, h));
-        const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+        const sc = Math.min(1, opt.s / Math.max(w, h)), cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
         const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(source, 0, 0, cv.width, cv.height);
-        out = cv.toDataURL('image/jpeg', opt.q);
-        if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
+        out = cv.toDataURL('image/jpeg', opt.q); if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
       }
       if (shouldCloseBitmap && source.close) { try { source.close(); } catch (e) {} }
       return out;
     }
 
     document.getElementById('packageForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (isSavingFormInProgress) return;
-      const entryDate = document.getElementById('entryDate').value, status = document.getElementById('status').value;
-      const list = getParsedTrackings(); const items = list.length ? list : [''];
-      for (const t of items) {
-        if (t && packageByTrackingMap.has(t)) {
-          const prev = packageByTrackingMap.get(t);
-          if (!confirm(`La guía ${t} ya está registrada (${prev.person} · ${prev.status}). ¿Guardar duplicado?`)) return;
-        }
-      }
-      isSavingFormInProgress = true;
-      const btn = document.getElementById('saveSubmitBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
-
+      e.preventDefault(); if (isSavingFormInProgress) return;
+      const entryDate = document.getElementById('entryDate').value, status = document.getElementById('status').value, list = getParsedTrackings(), items = list.length ? list : [''];
+      for (const t of items) { if (t && packageByTrackingMap.has(t)) { const prev = packageByTrackingMap.get(t); if (!confirm(`La guía ${t} ya está registrada (${prev.person} · ${prev.status}). ¿Guardar duplicado?`)) return; } }
+      isSavingFormInProgress = true; const btn = document.getElementById('saveSubmitBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
       let pkgPhoto = null;
       if (status !== 'Entregado' && activeRegPkgPhotoInput && activeRegPkgPhotoInput.files && activeRegPkgPhotoInput.files[0]) {
-        try { pkgPhoto = await compressAndConvertImage(activeRegPkgPhotoInput); }
-        catch (err) { isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro'; showToast('⛔ No se pudo procesar la foto del paquete', 'error'); return; }
+        try { pkgPhoto = await compressAndConvertImage(activeRegPkgPhotoInput); } catch (err) { isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro'; showToast('⛔ No se pudo procesar la foto del paquete', 'error'); return; }
       }
-
       items.forEach((t, i) => db.ref('packages').push({
-        id: Date.now() + i, tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4),
-        person: document.getElementById('personName').value.trim(), phone: document.getElementById('phone').value.trim(),
-        altPhone: document.getElementById('altPhone').value.trim(), phone3: document.getElementById('phone3').value.trim(),
-        status, isIndefinite: document.getElementById('isIndefinite').checked, entryDate,
-        signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: null,
-        packagePhoto: status === 'Entregado' ? null : pkgPhoto,
-        auditLogs: { initial: buildAuditLogEntry('ALTA', `Estado: ${status}${pkgPhoto ? ' · con foto paquete' : ''}`) }
+        id: Date.now() + i, tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4), person: document.getElementById('personName').value.trim(),
+        phone: document.getElementById('phone').value.trim(), altPhone: document.getElementById('altPhone').value.trim(), phone3: document.getElementById('phone3').value.trim(),
+        status, isIndefinite: document.getElementById('isIndefinite').checked, entryDate, signedDate: status === 'Entregado' ? entryDate : null,
+        evidencePhoto: null, packagePhoto: status === 'Entregado' ? null : pkgPhoto, auditLogs: { initial: buildAuditLogEntry('ALTA', `Estado: ${status}`) }
       }));
-
-      document.getElementById('packageForm').reset();
-      clearRegisterPkgPhoto(); togglePackagePhotoSection();
-      hideSuggestions('phoneSuggestions'); hideSuggestions('nameSuggestions');
-      updateTrackingPreview(); setCurrentDate();
-      isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro';
-      showToast('✅ Guardado', 'success');
+      document.getElementById('packageForm').reset(); clearRegisterPkgPhoto(); togglePackagePhotoSection(); updateTrackingPreview(); setCurrentDate();
+      isSavingFormInProgress = false; btn.disabled = false; btn.textContent = 'Guardar Registro'; showToast('✅ Guardado', 'success');
     });
 
     function importDataToFirebase(ev) {
-      const f = ev.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = e => {
+      const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
+      r.onload = e => {
         try {
-          const arr = JSON.parse(e.target.result);
-          if (!Array.isArray(arr)) { showToast('⛔ JSON inválido', 'error'); return; }
+          const arr = JSON.parse(e.target.result); if (!Array.isArray(arr)) { showToast('⛔ JSON inválido', 'error'); return; }
           let added = 0, skipped = 0;
-          arr.forEach(p => {
-            const t = extractStrictJmxCode(p.tracking);
-            if (!t || packageByTrackingMap.has(t)) { skipped++; return; }
-            const { description, ...clean } = p;
-            db.ref('packages').push({ ...clean, tracking: t, auditLogs: { imp: buildAuditLogEntry('IMPORT_JSON', 'Respaldo') } });
-            added++;
-          });
+          arr.forEach(p => { const t = extractStrictJmxCode(p.tracking); if (!t || packageByTrackingMap.has(t)) { skipped++; return; } const { description, ...clean } = p; db.ref('packages').push({ ...clean, tracking: t, auditLogs: { imp: buildAuditLogEntry('IMPORT_JSON', 'Respaldo') } }); added++; });
           showToast(`✅ Importados: ${added} · Omitidos: ${skipped}`, 'success');
         } catch (err) { showToast('⛔ Error al leer JSON', 'error'); }
       };
@@ -1397,217 +1084,90 @@
     }
 
     function openEditModal(k, ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
-      const p = packages.find(x => x.firebaseKey === k); if (!p) return;
+      if (ev && ev.stopPropagation) ev.stopPropagation(); const p = packages.find(x => x.firebaseKey === k); if (!p) return;
       activeEditPkgPhotoInput = null; clearEditPkgPhotoRequested = false;
       document.getElementById('editPkgCameraInput').value = ''; document.getElementById('editPkgGalleryInput').value = '';
       document.getElementById('editKey').value = k; document.getElementById('editStatus').value = p.status || 'Resguardado';
       document.getElementById('editTracking').value = p.tracking || ''; document.getElementById('editPerson').value = p.person || '';
-      document.getElementById('editPhone').value = p.phone || ''; document.getElementById('editAltPhone').value = p.altPhone || '';
-      document.getElementById('editPhone3').value = p.phone3 || '';
+      document.getElementById('editPhone').value = p.phone || ''; document.getElementById('editAltPhone').value = p.altPhone || ''; document.getElementById('editPhone3').value = p.phone3 || '';
       document.getElementById('editIsIndefinite').checked = !!p.isIndefinite; document.getElementById('editEntryDate').value = p.entryDate || '';
       renderEditPkgPhotoStatus(p.packagePhoto ? '📦 Tiene foto de identificación guardada' : 'Sin foto de identificación', !!p.packagePhoto);
       document.getElementById('editModal').style.display = 'flex';
     }
     function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
     async function savePackageEdit() {
-      const k = document.getElementById('editKey').value, t = extractStrictJmxCode(document.getElementById('editTracking').value);
-      if (!t) { showToast('⛔ Guía inválida', 'error'); return; }
-      const newStatus = document.getElementById('editStatus').value;
-      const btn = document.getElementById('saveEditBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
-      const patch = {
-        tracking: t, person: document.getElementById('editPerson').value.trim(), phone: document.getElementById('editPhone').value.trim(),
-        altPhone: document.getElementById('editAltPhone').value.trim(), phone3: document.getElementById('editPhone3').value.trim(),
-        isIndefinite: document.getElementById('editIsIndefinite').checked, entryDate: document.getElementById('editEntryDate').value,
-        status: newStatus, description: null
-      };
-      if (newStatus === 'Entregado') {
-        patch.packagePhoto = null;
-      } else if (activeEditPkgPhotoInput && activeEditPkgPhotoInput.files && activeEditPkgPhotoInput.files[0]) {
-        try { patch.packagePhoto = await compressAndConvertImage(activeEditPkgPhotoInput); }
-        catch (err) { btn.disabled = false; btn.textContent = 'Guardar'; showToast('⛔ Error al procesar foto', 'error'); return; }
-      } else if (clearEditPkgPhotoRequested) {
-        patch.packagePhoto = null;
-      }
-      db.ref('packages/' + k).update(patch, () => {
-        appendAuditLog(k, 'EDICION', `Estado: ${newStatus}`);
-        btn.disabled = false; btn.textContent = 'Guardar'; closeEditModal(); showToast('✅ Actualizado', 'success');
-      });
+      const k = document.getElementById('editKey').value, t = extractStrictJmxCode(document.getElementById('editTracking').value); if (!t) { showToast('⛔ Guía inválida', 'error'); return; }
+      const newStatus = document.getElementById('editStatus').value, btn = document.getElementById('saveEditBtn'); btn.disabled = true; btn.textContent = 'Guardando...';
+      const patch = { tracking: t, person: document.getElementById('editPerson').value.trim(), phone: document.getElementById('editPhone').value.trim(), altPhone: document.getElementById('editAltPhone').value.trim(), phone3: document.getElementById('editPhone3').value.trim(), isIndefinite: document.getElementById('editIsIndefinite').checked, entryDate: document.getElementById('editEntryDate').value, status: newStatus, description: null };
+      if (newStatus === 'Entregado') patch.packagePhoto = null;
+      else if (activeEditPkgPhotoInput && activeEditPkgPhotoInput.files && activeEditPkgPhotoInput.files[0]) { try { patch.packagePhoto = await compressAndConvertImage(activeEditPkgPhotoInput); } catch (err) { btn.disabled = false; btn.textContent = 'Guardar'; showToast('⛔ Error al procesar foto', 'error'); return; } }
+      else if (clearEditPkgPhotoRequested) patch.packagePhoto = null;
+      db.ref('packages/' + k).update(patch, () => { appendAuditLog(k, 'EDICION', `Estado: ${newStatus}`); btn.disabled = false; btn.textContent = 'Guardar'; closeEditModal(); showToast('✅ Actualizado', 'success'); });
     }
 
     function markAsDelivered(k, isUpdate = false, ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
-      isDeliveringInProgress = false; activeDeliverPhotoInput = null;
-      document.getElementById('deliverKey').value = k;
-      document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = '';
-      document.getElementById('deliverPhotoStatus').textContent = '';
+      if (ev && ev.stopPropagation) ev.stopPropagation(); isDeliveringInProgress = false; activeDeliverPhotoInput = null;
+      document.getElementById('deliverKey').value = k; document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = ''; document.getElementById('deliverPhotoStatus').textContent = '';
       const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = false; btn.textContent = 'Entregar';
       document.getElementById('deliverModalTitle').textContent = isUpdate ? '📷 Actualizar Foto de Entrega' : '📦 Entregar Paquete';
       document.getElementById('deliverModal').style.display = 'flex';
     }
-    function handleDeliverPhotoChange(inp) {
-      if (inp.files && inp.files[0]) {
-        activeDeliverPhotoInput = inp;
-        const other = inp.id === 'deliverCameraInput' ? document.getElementById('deliverGalleryInput') : document.getElementById('deliverCameraInput');
-        if (other) other.value = '';
-        document.getElementById('deliverPhotoStatus').textContent = `✅ Lista: ${inp.files[0].name}`;
-      }
-    }
-    function closeDeliverModal() {
-      isDeliveringInProgress = false;
-      const btn = document.getElementById('confirmDeliverBtn'); if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
-      document.getElementById('deliverModal').style.display = 'none';
-    }
+    function handleDeliverPhotoChange(inp) { if (inp.files && inp.files[0]) { activeDeliverPhotoInput = inp; const other = inp.id === 'deliverCameraInput' ? document.getElementById('deliverGalleryInput') : document.getElementById('deliverCameraInput'); if (other) other.value = ''; document.getElementById('deliverPhotoStatus').textContent = `✅ Lista: ${inp.files[0].name}`; } }
+    function closeDeliverModal() { isDeliveringInProgress = false; const btn = document.getElementById('confirmDeliverBtn'); if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; } document.getElementById('deliverModal').style.display = 'none'; }
     async function confirmDeliveryWithPhoto() {
-      if (isDeliveringInProgress) return;
-      const k = document.getElementById('deliverKey').value; if (!k) return;
-      isDeliveringInProgress = true;
-      const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
-
-      const inp = activeDeliverPhotoInput
-        || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : null)
-        || (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null);
-
+      if (isDeliveringInProgress) return; const k = document.getElementById('deliverKey').value; if (!k) return;
+      isDeliveringInProgress = true; const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
+      const inp = activeDeliverPhotoInput || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null));
       let photo = null;
-      if (inp && inp.files && inp.files[0]) {
-        try { photo = await compressAndConvertImage(inp); }
-        catch (err) { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; showToast('⛔ No se pudo procesar la foto.', 'error'); return; }
-      }
-
-      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      const signedDate = now.toISOString().slice(0, 16);
-      const prevPkg = packages.find(x => x.firebaseKey === k);
-      const hadPackagePhoto = !!(prevPkg && prevPkg.packagePhoto);
-      const payload = { status: 'Entregado', signedDate, photoPurgedAt: null, packagePhoto: null };
-      if (photo) payload.evidencePhoto = photo;
-
+      if (inp && inp.files && inp.files[0]) { try { photo = await compressAndConvertImage(inp); } catch (err) { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; showToast('⛔ No se pudo procesar la foto.', 'error'); return; } }
+      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); const signedDate = now.toISOString().slice(0, 16);
+      const payload = { status: 'Entregado', signedDate, photoPurgedAt: null, packagePhoto: null }; if (photo) payload.evidencePhoto = photo;
       try {
         await withTimeout(db.ref('packages/' + k).update(payload), 12000, 'Timeout Firebase');
-        appendAuditLog(k, photo ? 'ENTREGA_CON_FOTO' : 'ENTREGA_SIN_FOTO', hadPackagePhoto ? 'Foto paquete borrada al entregar' : `Fecha: ${signedDate}`);
+        appendAuditLog(k, photo ? 'ENTREGA_CON_FOTO' : 'ENTREGA_SIN_FOTO', `Fecha: ${signedDate}`);
         const idx = packages.findIndex(x => x.firebaseKey === k);
-        if (idx !== -1) {
-          packages[idx] = { ...packages[idx], ...payload };
-          const code = extractStrictJmxCode(packages[idx].tracking);
-          if (code && !scannedPhysicalTrackings.has(code)) {
-            scannedPhysicalTrackings.add(code);
-            localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
-            saveAuditSessionMeta(); renderScannedChips(); updateScannerCounterBadge();
-          }
-        }
-        auditDismissedKeys.add(k); saveDismissedAuditKeys();
-        lastAuditMissingKeys = lastAuditMissingKeys.filter(id => id !== k);
+        if (idx !== -1) packages[idx] = { ...packages[idx], ...payload };
+        auditDismissedKeys.add(k); saveDismissedAuditKeys(); lastAuditMissingKeys = lastAuditMissingKeys.filter(id => id !== k);
         const rowEl = document.getElementById('audit-missing-row-' + k); if (rowEl) rowEl.remove();
-        lastPackagesSnapshotHash = '';
-        rebuildIndexes(); renderGeneralCards(); renderMissingAuditRows(); executeSearch(); generateClientReport();
+        lastPackagesSnapshotHash = ''; rebuildIndexes(); renderGeneralCards(); renderMissingAuditRows(); executeSearch(); generateClientReport();
         isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; closeDeliverModal();
-        showToast(photo ? '✅ Entrega guardada y foto del paquete borrada' : '✅ Entregado y foto del paquete borrada', 'success');
-      } catch (err) {
-        isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar';
-        showToast('⛔ Error al subir a la nube.', 'error');
-      }
+        showToast('✅ Entregado (no se agregó al control de inventario)', 'success');
+      } catch (err) { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; showToast('⛔ Error al subir a la nube.', 'error'); }
     }
 
     function openPackagePhoto(k, type = 'auto', ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
-      if (Date.now() - lightboxClosedAt < 350) return;
-      const p = packages.find(x => x.firebaseKey === k);
-      if (!p) return;
-      let resolvedType = type;
-      let src = null;
-      if (type === 'package') src = p.packagePhoto;
-      else if (type === 'evidence') src = p.evidencePhoto;
-      else {
-        if (p.status === 'Entregado') { src = p.evidencePhoto; resolvedType = 'evidence'; }
-        else { src = p.packagePhoto || p.evidencePhoto; resolvedType = p.packagePhoto ? 'package' : 'evidence'; }
-      }
+      if (ev && ev.stopPropagation) ev.stopPropagation(); if (Date.now() - lightboxClosedAt < 350) return;
+      const p = packages.find(x => x.firebaseKey === k); if (!p) return;
+      let resolvedType = type, src = null;
+      if (type === 'package') src = p.packagePhoto; else if (type === 'evidence') src = p.evidencePhoto;
+      else { if (p.status === 'Entregado') { src = p.evidencePhoto; resolvedType = 'evidence'; } else { src = p.packagePhoto || p.evidencePhoto; resolvedType = p.packagePhoto ? 'package' : 'evidence'; } }
       if (!src) return;
       openLightbox(src, resolvedType === 'package' ? `📦 Paquete · ${p.tracking || ''}` : `📷 Entrega · ${p.tracking || ''}`);
     }
-
-    function openCardPhoto(k, ev) {
-      if (Date.now() - lightboxClosedAt < 350) return;
-      const p = packages.find(x => x.firebaseKey === k);
-      if (!p) return;
-      const hasPhoto = p.status === 'Entregado' ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
-      if (!hasPhoto) return;
-      openPackagePhoto(k, 'auto', ev);
-    }
-
-    function openLightbox(src, caption = '') {
-      clearSelectionNow();
-      const modal = document.getElementById('lightboxModal');
-      const img = document.getElementById('lightboxImage');
-      const cap = document.getElementById('lightboxCaption');
-      img.style.filter = 'none';
-      img.style.mixBlendMode = 'normal';
-      img.style.opacity = '1';
-      img.src = src;
-      cap.textContent = caption || 'Vista completa';
-      modal.classList.add('active');
-      modal.style.display = 'flex';
-    }
-
-    function handleLightboxTouchEnd(ev) {
-      if (!ev) return;
-      if (ev.cancelable) ev.preventDefault();
-      ev.stopPropagation();
-      closeLightbox(ev);
-    }
-
-    function handleLightboxImageClick(ev) {
-      if (ev) {
-        if (ev.preventDefault) ev.preventDefault();
-        if (ev.stopPropagation) ev.stopPropagation();
-      }
-      closeLightbox(ev);
-    }
-
-    function handleLightboxBackdropClick(ev) {
-      if (ev && ev.target && ev.target.id === 'lightboxModal') closeLightbox(ev);
-    }
-
+    function openCardPhoto(k, ev) { if (Date.now() - lightboxClosedAt < 350) return; const p = packages.find(x => x.firebaseKey === k); if (!p) return; const hasPhoto = p.status === 'Entregado' ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto); if (hasPhoto) openPackagePhoto(k, 'auto', ev); }
+    function openLightbox(src, caption = '') { clearSelectionNow(); const m = document.getElementById('lightboxModal'), img = document.getElementById('lightboxImage'); img.style.filter = 'none'; img.style.mixBlendMode = 'normal'; img.style.opacity = '1'; img.src = src; document.getElementById('lightboxCaption').textContent = caption || 'Vista completa'; m.classList.add('active'); m.style.display = 'flex'; }
+    function handleLightboxTouchEnd(ev) { if (ev && ev.cancelable) ev.preventDefault(); if (ev && ev.stopPropagation) ev.stopPropagation(); closeLightbox(ev); }
+    function handleLightboxImageClick(ev) { if (ev && ev.preventDefault) ev.preventDefault(); if (ev && ev.stopPropagation) ev.stopPropagation(); closeLightbox(ev); }
+    function handleLightboxBackdropClick(ev) { if (ev && ev.target && ev.target.id === 'lightboxModal') closeLightbox(ev); }
     function closeLightbox(ev) {
-      if (ev) {
-        if (ev.preventDefault) ev.preventDefault();
-        if (ev.stopPropagation) ev.stopPropagation();
-      }
-      lightboxClosedAt = Date.now();
-      const modal = document.getElementById('lightboxModal');
-      const img = document.getElementById('lightboxImage');
-      img.src = '';
-      modal.classList.remove('active');
-      modal.style.display = 'none';
-      clearSelectionNow();
-      setTimeout(clearSelectionNow, 50);
-      setTimeout(clearSelectionNow, 250);
+      if (ev && ev.preventDefault) ev.preventDefault(); if (ev && ev.stopPropagation) ev.stopPropagation();
+      lightboxClosedAt = Date.now(); const m = document.getElementById('lightboxModal'), img = document.getElementById('lightboxImage');
+      img.src = ''; m.classList.remove('active'); m.style.display = 'none'; clearSelectionNow(); setTimeout(clearSelectionNow, 50); setTimeout(clearSelectionNow, 250);
     }
 
-    function deleteRecord(k, ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
-      if (confirm('¿Eliminar?')) db.ref('packages/' + k).remove();
-    }
+    function deleteRecord(k, ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); if (confirm('¿Eliminar?')) db.ref('packages/' + k).remove(); }
     function formatDate(d) { return d ? new Date(d).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '---'; }
-
-    function renderAuditLogsHtml(p) {
-      if (!p.auditLogs || typeof p.auditLogs !== 'object') return '';
-      const entries = Object.values(p.auditLogs).slice(-2);
-      if (!entries.length) return '';
-      return `<div class="history-box">${entries.map(e => `<span>• ${escapeHtml(e.action)} (${escapeHtml(e.actor || '')}) · ${formatDate(e.at)}</span>`).join('')}</div>`;
-    }
-
+    function renderAuditLogsHtml(p) { if (!p.auditLogs || typeof p.auditLogs !== 'object') return ''; const e = Object.values(p.auditLogs).slice(-2); return e.length ? `<div class="history-box">${e.map(x => `<span>• ${escapeHtml(x.action)} (${escapeHtml(x.actor || '')}) · ${formatDate(x.at)}</span>`).join('')}</div>` : ''; }
     function getResguardoDaysInfo(p) {
       if (p.isIndefinite) return { cls: '', badge: '<span class="badge-indefinido">♾️ Indefinido</span>', compactCode: '♾️', tone: 'info' };
       if (!p.entryDate) return { cls: '', badge: '', compactCode: '', tone: '' };
-      const start = new Date(p.entryDate);
-      if (Number.isNaN(start.getTime())) return { cls: '', badge: '', compactCode: '', tone: '' };
-      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
-      const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
+      const start = new Date(p.entryDate); if (Number.isNaN(start.getTime())) return { cls: '', badge: '', compactCode: '', tone: '' };
+      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0); const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
       const diff = Math.round((todayStart - entryStart) / 86400000);
       const cls = diff >= 10 ? 'status-red' : (diff >= 7 ? 'status-orange' : (diff >= 2 ? 'status-yellow' : (diff === 1 ? 'status-green' : '')));
       const tone = diff >= 10 ? 'red' : (diff >= 7 ? 'orange' : (diff >= 2 ? 'yellow' : 'green'));
       return { cls, badge: `<span class="day-badge ${tone}">${diff <= 0 ? 'Hoy' : `${diff} d`}</span>`, compactCode: diff <= 0 ? 'Hoy' : `${diff}D`, tone };
     }
-
     function getStatusPriority(status) { return status === 'Resguardado' ? 0 : (status === 'Anomalía' ? 1 : (status === 'Entregado' ? 2 : 3)); }
     function searchPackages() { executeSearch(); }
 
@@ -1634,19 +1194,26 @@
         const isDelivered = p.status === 'Entregado', isAnomaly = p.status === 'Anomalía';
         const dayInfo = getResguardoDaysInfo(p);
         const hasPhoto = isDelivered ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
-        const cardCls = `${isDelivered ? 'status-delivered' : dayInfo.cls} ${hasPhoto ? 'has-photo' : ''}`.trim();
+        const cardCls = isDelivered ? 'status-delivered' : (isAnomaly ? 'status-anomaly' : dayInfo.cls);
         const purgedBadge = (isDelivered && !p.evidencePhoto && p.photoPurgedAt) ? '<span class="badge-purged">🧹 Foto purgada (60d)</span>' : '';
         const statusBadge = `<span class="badge badge-${isDelivered ? 'entregado' : (isAnomaly ? 'anomalia' : 'resguardo')}">${p.status}</span>`;
-        const rightBadges = isDelivered ? `${purgedBadge} ${statusBadge}` : `${dayInfo.badge} ${statusBadge}`;
+        const bannerHtml = isDelivered
+          ? `<div class="search-delivered-banner"><span>✅ YA ENTREGADO</span><span>${escapeHtml(formatDate(p.signedDate))}</span></div>`
+          : (isAnomaly
+            ? `<div class="search-anomaly-banner"><span>🚨 ANOMALÍA</span><span>NO ENTREGADO</span></div>`
+            : `<div class="search-pending-banner"><span>📦 PENDIENTE DE ENTREGA</span><span>${escapeHtml(dayInfo.compactCode || 'RESGUARDO')}</span></div>`);
         const phoneLine = `📱 Tel 1: ${p.phone || '---'}${p.altPhone ? ` · Tel 2: ${p.altPhone}` : ''}${p.phone3 ? ` · Tel 3: ${p.phone3}` : ''}`;
-        const cornerCounter = dayInfo.compactCode ? `<span class="search-corner-counter ${dayInfo.tone === 'info' ? 'badge-indefinido' : `day-badge ${dayInfo.tone}`}">${dayInfo.compactCode}</span>` : '';
-        const datesLine = isDelivered ? `✅ Entregado: ${formatDate(p.signedDate)}${p.entryDate ? ` · 🕒 Resguardado: ${formatDate(p.entryDate)}` : ''}` : `🕒 Resguardado: ${formatDate(p.entryDate)}`;
+        const cornerCounter = (!isDelivered && dayInfo.compactCode) ? `<span class="search-corner-counter ${dayInfo.tone === 'info' ? 'badge-indefinido' : `day-badge ${dayInfo.tone}`}">${dayInfo.compactCode}</span>` : '';
+        const datesLine = isDelivered
+          ? `✅ Entregado: ${formatDate(p.signedDate)}${p.entryDate ? ` · 🕒 Ingresó: ${formatDate(p.entryDate)}` : ''}`
+          : `🕒 En resguardo desde: ${formatDate(p.entryDate)}`;
 
         return `
-          <div class="search-item-card ${cardCls}" onclick="openCardPhoto('${p.firebaseKey}', event)">
+          <div class="search-item-card ${cardCls} ${hasPhoto ? 'has-photo' : ''}" onclick="openCardPhoto('${p.firebaseKey}', event)">
+            ${bannerHtml}
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
               <strong>${escapeHtml(p.person)}</strong>
-              <div class="search-item-badges">${rightBadges}</div>
+              <div class="search-item-badges">${purgedBadge} ${statusBadge}</div>
             </div>
             <div class="search-guide-row">
               <span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}', event)" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span>
