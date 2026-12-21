@@ -204,6 +204,43 @@
     .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .btn-cancel { background-color: #64748b; }
 
+    /* Recuadro Entregar Paquete ampliado sin alterar el resto de modales */
+    #deliverModal .modal-content {
+      width: 96vw;
+      max-width: 680px;
+      padding: 24px 20px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #deliverModal .modal-header {
+      font-size: 1.4rem;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    #deliverModal label {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    #deliverModal .form-group > div[style*="display:flex"] {
+      gap: 12px !important;
+      flex-wrap: wrap;
+    }
+    #deliverModal .form-group > div[style*="display:flex"] button {
+      flex: 1 1 200px;
+      padding: 15px 14px;
+      font-size: 1.12rem;
+    }
+    #deliverModal .modal-actions {
+      gap: 12px;
+      margin-top: 22px;
+    }
+    #deliverModal .modal-actions button {
+      padding: 15px 14px;
+      font-size: 1.14rem;
+    }
+
     /* Escáner pantalla completa con textos grandes y controles táctiles amplios */
     .jt-scanner-screen {
       display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
@@ -644,7 +681,6 @@
         const devices = await navigator.mediaDevices.enumerateDevices();
         const vids = devices.filter(d => d.kind === 'videoinput');
         const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label));
-        // Priorizar lentes que no digan ultra/0.5/0.6 si hay más de uno
         const mainFirst = rear.slice().sort((a, b) => {
           const aUltra = /ultra|0\.5|0\.6|wide/i.test(a.label) ? 1 : 0;
           const bUltra = /ultra|0\.5|0\.6|wide/i.test(b.label) ? 1 : 0;
@@ -686,7 +722,6 @@
         await discoverBackCameras();
         if (backCameras.length > 1) lensBtn.textContent = `Lente ${currentCameraIndex + 1}/${backCameras.length}`;
 
-        // Intentar activar torch automáticamente si el lente lo soporta
         if (activeVideoTrack && activeVideoTrack.getCapabilities) {
           const caps = activeVideoTrack.getCapabilities();
           if (caps.zoom) {
