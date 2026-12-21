@@ -142,6 +142,8 @@
       background: #ffffff; border: 1.5px solid #cbd5e1; border-left: 6px solid #64748b;
       border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 6px; width: 100%;
     }
+    .pkg-card.has-photo { cursor: pointer; }
+    .pkg-card.has-photo:active { filter: brightness(0.97); }
     .pkg-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
     .pkg-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
     .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
@@ -227,6 +229,8 @@
     .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 980px; overflow-y: auto; }
     .search-count-note { font-size: 0.88rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
     .search-item-card { position: relative; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .search-item-card.has-photo { cursor: pointer; }
+    .search-item-card.has-photo:active { filter: brightness(0.97); }
     .search-item-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
     .search-item-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
     .search-item-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
@@ -452,15 +456,7 @@
       max-width: 100vw;
       max-height: 100dvh;
       object-fit: contain;
-      transition: transform 0.18s ease;
-      transform-origin: center center;
-    }
-    .lightbox-modal img.zoomed {
-      width: auto;
-      height: auto;
-      max-width: none;
-      max-height: none;
-      transform: scale(1.75);
+      cursor: pointer;
     }
   </style>
 </head>
@@ -735,9 +731,9 @@
   </div>
 
   <div id="lightboxModal" class="lightbox-modal" onclick="handleLightboxBackdropClick(event)">
-    <div id="lightboxCaption" class="lightbox-caption"></div>
-    <button type="button" class="lightbox-close-btn" onclick="closeLightbox()">✕ Cerrar</button>
-    <img id="lightboxImage" src="" onclick="toggleLightboxZoom(event)">
+    <div id="lightboxCaption" class="lightbox-caption" onclick="event.stopPropagation()"></div>
+    <button type="button" class="lightbox-close-btn" onclick="closeLightbox(event)">✕ Cerrar</button>
+    <img id="lightboxImage" src="" onclick="handleLightboxImageClick(event)">
   </div>
 
   <script>
@@ -1037,7 +1033,8 @@
       clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    function copyTrackingCode(rawCode) {
+    function copyTrackingCode(rawCode, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
       const code = String(rawCode || '').trim();
       if (!code) return;
       const done = () => { if (navigator.vibrate) { try { navigator.vibrate(40); } catch (e) {} } showToast(`📋 Guía copiada: ${code}`, 'success'); };
@@ -1345,7 +1342,7 @@
       document.getElementById('countMissing').textContent = missing.length;
       document.getElementById('countMissingTop').textContent = missing.length;
       container.style.display = missing.length ? 'block' : 'none';
-      tbody.innerHTML = missing.map(p => `<tr id="audit-missing-row-${p.firebaseKey}"><td>${escapeHtml(p.tracking)}</td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.entryDate)}</td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">Entregar</button></td></tr>`).join('');
+      tbody.innerHTML = missing.map(p => `<tr id="audit-missing-row-${p.firebaseKey}"><td>${escapeHtml(p.tracking)}</td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.entryDate)}</td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">Entregar</button></td></tr>`).join('');
     }
     function processInventoryAudit() {
       auditHasRun = true;
@@ -1456,7 +1453,8 @@
       r.readAsText(f);
     }
 
-    function openEditModal(k) {
+    function openEditModal(k, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
       const p = packages.find(x => x.firebaseKey === k); if (!p) return;
       activeEditPkgPhotoInput = null; clearEditPkgPhotoRequested = false;
       document.getElementById('editPkgCameraInput').value = ''; document.getElementById('editPkgGalleryInput').value = '';
@@ -1494,7 +1492,8 @@
       });
     }
 
-    function markAsDelivered(k, isUpdate = false) {
+    function markAsDelivered(k, isUpdate = false, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
       isDeliveringInProgress = false; activeDeliverPhotoInput = null;
       document.getElementById('deliverKey').value = k;
       document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = '';
@@ -1565,47 +1564,72 @@
       }
     }
 
-    function openPackagePhoto(k, type = 'evidence') {
+    function openPackagePhoto(k, type = 'auto', ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
       const p = packages.find(x => x.firebaseKey === k);
       if (!p) return;
-      const src = type === 'package' ? p.packagePhoto : p.evidencePhoto;
+      let resolvedType = type;
+      let src = null;
+      if (type === 'package') {
+        src = p.packagePhoto;
+      } else if (type === 'evidence') {
+        src = p.evidencePhoto;
+      } else {
+        if (p.status === 'Entregado') {
+          src = p.evidencePhoto;
+          resolvedType = 'evidence';
+        } else {
+          src = p.packagePhoto || p.evidencePhoto;
+          resolvedType = p.packagePhoto ? 'package' : 'evidence';
+        }
+      }
       if (!src) return;
-      const label = type === 'package'
+      const label = resolvedType === 'package'
         ? `📦 Paquete · ${p.tracking || ''}`
         : `📷 Entrega · ${p.tracking || ''}`;
       openLightbox(src, label);
+    }
+
+    function openCardPhoto(k, ev) {
+      const p = packages.find(x => x.firebaseKey === k);
+      if (!p) return;
+      const hasPhoto = p.status === 'Entregado' ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
+      if (!hasPhoto) return;
+      openPackagePhoto(k, 'auto', ev);
     }
 
     function openLightbox(src, caption = '') {
       const modal = document.getElementById('lightboxModal');
       const img = document.getElementById('lightboxImage');
       const cap = document.getElementById('lightboxCaption');
-      img.classList.remove('zoomed');
       img.src = src;
       cap.textContent = caption || 'Vista completa';
       modal.classList.add('active');
       modal.style.display = 'flex';
     }
 
-    function toggleLightboxZoom(e) {
-      e.stopPropagation();
-      const img = document.getElementById('lightboxImage');
-      img.classList.toggle('zoomed');
+    function handleLightboxImageClick(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      closeLightbox(ev);
     }
 
-    function handleLightboxBackdropClick(e) {
-      if (e.target && e.target.id === 'lightboxModal') closeLightbox();
+    function handleLightboxBackdropClick(ev) {
+      if (ev && ev.target && ev.target.id === 'lightboxModal') closeLightbox(ev);
     }
 
-    function closeLightbox() {
+    function closeLightbox(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
       const modal = document.getElementById('lightboxModal');
       const img = document.getElementById('lightboxImage');
-      img.classList.remove('zoomed');
+      img.src = '';
       modal.classList.remove('active');
       modal.style.display = 'none';
     }
 
-    function deleteRecord(k) { if (confirm('¿Eliminar?')) db.ref('packages/' + k).remove(); }
+    function deleteRecord(k, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (confirm('¿Eliminar?')) db.ref('packages/' + k).remove();
+    }
     function formatDate(d) { return d ? new Date(d).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '---'; }
 
     function renderAuditLogsHtml(p) {
@@ -1653,7 +1677,8 @@
       document.getElementById('searchResultsBody').innerHTML = countNote + visibleList.map(p => {
         const isDelivered = p.status === 'Entregado', isAnomaly = p.status === 'Anomalía';
         const dayInfo = getResguardoDaysInfo(p);
-        const cardCls = isDelivered ? 'status-delivered' : dayInfo.cls;
+        const hasPhoto = isDelivered ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
+        const cardCls = `${isDelivered ? 'status-delivered' : dayInfo.cls} ${hasPhoto ? 'has-photo' : ''}`.trim();
         const purgedBadge = (isDelivered && !p.evidencePhoto && p.photoPurgedAt) ? '<span class="badge-purged">🧹 Foto purgada (60d)</span>' : '';
         const statusBadge = `<span class="badge badge-${isDelivered ? 'entregado' : (isAnomaly ? 'anomalia' : 'resguardo')}">${p.status}</span>`;
         const rightBadges = isDelivered ? `${purgedBadge} ${statusBadge}` : `${dayInfo.badge} ${statusBadge}`;
@@ -1662,23 +1687,23 @@
         const datesLine = isDelivered ? `✅ Entregado: ${formatDate(p.signedDate)}${p.entryDate ? ` · 🕒 Resguardado: ${formatDate(p.entryDate)}` : ''}` : `🕒 Resguardado: ${formatDate(p.entryDate)}`;
 
         return `
-          <div class="search-item-card ${cardCls}">
+          <div class="search-item-card ${cardCls}" onclick="openCardPhoto('${p.firebaseKey}', event)">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
               <strong>${escapeHtml(p.person)}</strong>
               <div class="search-item-badges">${rightBadges}</div>
             </div>
             <div class="search-guide-row">
-              <span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span>
+              <span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}', event)" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span>
               ${cornerCounter}
             </div>
             <div class="search-item-meta"><span>${escapeHtml(phoneLine)}</span><span>${escapeHtml(datesLine)}</span></div>
             ${renderAuditLogsHtml(p)}
             <div class="search-item-actions">
-              <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
-              ${!isDelivered && p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package')">📦 Foto Paquete</button>` : ''}
-              ${isDelivered ? `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${p.firebaseKey}', true)">✏️ ${p.evidencePhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>` : `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅ Entregar</button>`}
-              ${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence')">📷 Ver Foto</button>` : ''}
-              <button type="button" class="btn-delete" onclick="deleteRecord('${p.firebaseKey}')">🗑️</button>
+              <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}', event)">✏️ Editar</button>
+              ${!isDelivered && p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package', event)">📦 Foto Paquete</button>` : ''}
+              ${isDelivered ? `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${p.firebaseKey}', true, event)">✏️ ${p.evidencePhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>` : `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">✅ Entregar</button>`}
+              ${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence', event)">📷 Ver Foto</button>` : ''}
+              <button type="button" class="btn-delete" onclick="deleteRecord('${p.firebaseKey}', event)">🗑️</button>
             </div>
           </div>`;
       }).join('');
@@ -1692,10 +1717,11 @@
       c.innerHTML = active.map((p, i) => {
         const num = active.length - i, m = getClientMetricForPackage(p), dayInfo = getResguardoDaysInfo(p);
         const collisionTag = m.hasNameCollision ? ' · ⚠️ Nombres distintos en tel.' : '';
+        const hasPhoto = !!(p.packagePhoto || p.evidencePhoto);
         return `
-          <div class="pkg-card ${dayInfo.cls}">
+          <div class="pkg-card ${dayInfo.cls} ${hasPhoto ? 'has-photo' : ''}" onclick="openCardPhoto('${p.firebaseKey}', event)">
             <div class="pkg-card-top">
-              <div class="pkg-card-id-group"><span class="pkg-number">#${num}</span><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></div>
+              <div class="pkg-card-id-group"><span class="pkg-number">#${num}</span><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}', event)" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></div>
               ${dayInfo.badge}
             </div>
             <div class="pkg-client-name">${escapeHtml(p.person)}</div>
@@ -1703,9 +1729,9 @@
             <div class="pkg-card-bottom">
               <span class="pkg-meta-line">🕒 ${formatDate(p.entryDate)}</span>
               <div class="pkg-card-actions">
-                ${p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package')">📦 Foto</button>` : ''}
-                <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
-                <button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">Entregar</button>
+                ${p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package', event)">📦 Foto</button>` : ''}
+                <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}', event)">✏️ Editar</button>
+                <button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">Entregar</button>
               </div>
             </div>
           </div>`;
@@ -1718,7 +1744,7 @@
       const list = packages.filter(p => p.status === 'Entregado' && (p.person || '').toLowerCase().includes(q));
       const purgedCount = list.filter(p => !p.evidencePhoto && p.photoPurgedAt).length;
       document.getElementById('reportSummary').textContent = `Entregados: ${list.length}${purgedCount ? ` · Fotos purgadas (+60d): ${purgedCount}` : ''}`;
-      tb.innerHTML = list.map(p => `<tr><td><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.signedDate)}</td><td>${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence')">📷</button>` : (p.photoPurgedAt ? '<span class="badge-purged">60d</span>' : '---')}</td></tr>`).join('');
+      tb.innerHTML = list.map(p => `<tr><td><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}', event)" title="Toca para copiar guía">${escapeHtml(p.tracking)}</span></td><td>${escapeHtml(p.person)}</td><td>${formatDate(p.signedDate)}</td><td>${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'evidence', event)">📷</button>` : (p.photoPurgedAt ? '<span class="badge-purged">60d</span>' : '---')}</td></tr>`).join('');
     }
   </script>
 </body>
