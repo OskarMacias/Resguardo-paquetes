@@ -122,6 +122,8 @@
     .btn-action { padding: 8px 13px; font-size: 0.95rem; width: auto; background-color: var(--success); border-radius: 6px; }
     .btn-edit { background-color: #0284c7; padding: 8px 13px; font-size: 0.95rem; width: auto; border-radius: 6px; }
     .btn-delete { background-color: var(--danger); padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
+    .btn-photo { background-color: #8b5cf6; padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
+    .btn-upload-photo { background-color: #0284c7; padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
     .btn-restore { background-color: #0284c7; padding: 11px 13px; font-size: 1rem; border-radius: 6px; }
 
     .pkg-cards-list { display: flex; flex-direction: column; gap: 7px; width: 100%; }
@@ -178,7 +180,14 @@
     .risk-high { background: #fee2e2; color: #991b1b; }
 
     .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 460px; overflow-y: auto; }
-    .search-item-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .search-item-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .search-item-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
+    .search-item-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
+    .search-item-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
+    .search-item-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fca5a5; }
+    .search-item-card.status-delivered { background-color: #f8fafc; border-left-color: #16a34a; }
+    .search-item-meta { font-size: 0.92rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
+    .search-item-badges { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
 
     .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 9px; border-radius: 5px; font-size: 0.9rem; font-weight: 700; margin: 2px; word-break: break-all; }
@@ -201,6 +210,23 @@
     .modal-header { font-size: 1.16rem; font-weight: 800; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
     .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .btn-cancel { background-color: #64748b; }
+
+    /* Recuadro Entregar Paquete ampliado */
+    #deliverModal .modal-content {
+      width: 96vw;
+      max-width: 680px;
+      padding: 24px 20px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #deliverModal .modal-header { font-size: 1.4rem; padding-bottom: 12px; margin-bottom: 16px; }
+    #deliverModal label { font-size: 1.15rem; margin-bottom: 10px; }
+    #deliverModal .form-group > div[style*="display:flex"] { gap: 12px !important; flex-wrap: wrap; }
+    #deliverModal .form-group > div[style*="display:flex"] button { flex: 1 1 200px; padding: 15px 14px; font-size: 1.12rem; }
+    #deliverModal .modal-actions { gap: 12px; margin-top: 22px; }
+    #deliverModal .modal-actions button { padding: 15px 14px; font-size: 1.14rem; }
 
     /* Escáner pantalla completa */
     .jt-scanner-screen {
@@ -270,6 +296,10 @@
     #toastBanner.toast-success { background: #15803d; }
     #toastBanner.toast-warn { background: #b45309; }
     #toastBanner.toast-error { background: #b91c1c; }
+
+    .preview-img { max-width: 100%; max-height: 360px; border-radius: 6px; margin: 8px auto; display: block; }
+    .lightbox-modal { display: none; position: fixed; z-index: 4000; inset: 0; background: rgba(0,0,0,0.92); justify-content: center; align-items: center; }
+    .lightbox-modal img { max-width: 95%; max-height: 95%; }
   </style>
 </head>
 <body>
@@ -400,7 +430,7 @@
               <div class="form-group"><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
               <div id="reportSummary" style="font-weight:700; margin-bottom:6px;"></div>
               <div class="table-wrap-no-scroll">
-                <table><thead><tr><th>Guía</th><th>Cliente</th><th>Fecha</th></tr></thead><tbody id="reportTableBody"></tbody></table>
+                <table><thead><tr><th>Guía</th><th>Cliente</th><th>Fecha</th><th>Foto</th></tr></thead><tbody id="reportTableBody"></tbody></table>
               </div>
             </details>
           </div>
@@ -455,9 +485,18 @@
     <div class="modal-content">
       <div class="modal-header" id="deliverModalTitle">📦 Entregar Paquete</div>
       <input type="hidden" id="deliverKey">
-      <p style="color:#334155; font-size:1rem;">¿Confirmar entrega de este paquete?</p>
+      <div class="form-group">
+        <label>Evidencia de Entrega (Opcional)</label>
+        <input type="file" id="deliverCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleDeliverPhotoChange(this)">
+        <input type="file" id="deliverGalleryInput" accept="image/*" style="display:none;" onchange="handleDeliverPhotoChange(this)">
+        <div style="display:flex; gap:6px;">
+          <button type="button" style="background:#0284c7;" onclick="document.getElementById('deliverCameraInput').click()">📷 Tomar Foto</button>
+          <button type="button" style="background:#7c3aed;" onclick="document.getElementById('deliverGalleryInput').click()">🖼️ Subir Foto</button>
+        </div>
+        <div id="deliverPhotoStatus" style="margin-top:6px; font-weight:700; color:#15803d;"></div>
+      </div>
       <div class="modal-actions">
-        <button type="button" id="confirmDeliverBtn" onclick="confirmDelivery()">Entregar</button>
+        <button type="button" id="confirmDeliverBtn" onclick="confirmDeliveryWithPhoto()">Entregar</button>
         <button type="button" class="btn-cancel" onclick="closeDeliverModal()">Cancelar</button>
       </div>
     </div>
@@ -500,6 +539,15 @@
     </div>
   </div>
 
+  <div id="viewPhotoModal" class="modal">
+    <div class="modal-content" style="text-align:center;">
+      <div class="modal-header">📷 Evidencia</div>
+      <img id="modalPreviewImage" class="preview-img" src="" onclick="openLightbox(this.src)">
+      <button type="button" class="btn-cancel" onclick="closeViewPhotoModal()">Cerrar</button>
+    </div>
+  </div>
+  <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()"><img id="lightboxImage" src=""></div>
+
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyBnRRdSKC6v4LV0b9rTmyI1c9P-_A-sP-o",
@@ -515,6 +563,7 @@
     const db = firebase.database();
 
     const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
+    const MAX_PHOTO_BASE64_LENGTH = 550000;
 
     let packages = [], lastPackagesSnapshotHash = '';
     let packageByTrackingMap = new Map(), clientMetricsMap = new Map();
@@ -523,7 +572,7 @@
     let activeStream = null, activeVideoTrack = null, torchEnabled = false;
     let scannerTarget = null, scannerBatchMode = false;
     let codeReader = null, zxingCanvasReader = null, nativeBarcodeDetector = null, fastScanLoopId = null;
-    let isDeliveringInProgress = false, purgedDescriptionDone = false;
+    let activeDeliverPhotoInput = null, isDeliveringInProgress = false, purgedDescriptionDone = false;
     let lastScannedValue = '', lastScannedTime = 0, toastTimeout = null, audioCtx = null;
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -640,9 +689,6 @@
         if (row && Object.prototype.hasOwnProperty.call(row, 'description')) {
           updates[`${key}/description`] = null;
         }
-        if (row && Object.prototype.hasOwnProperty.call(row, 'evidencePhoto')) {
-          updates[`${key}/evidencePhoto`] = null;
-        }
       });
       if (Object.keys(updates).length) {
         db.ref('packages').update(updates).catch(() => {});
@@ -657,7 +703,7 @@
         if (ser === lastPackagesSnapshotHash) return;
         lastPackagesSnapshotHash = ser;
         packages = data ? Object.keys(data).map(k => {
-          const { description, evidencePhoto, ...clean } = data[k] || {};
+          const { description, ...clean } = data[k] || {};
           return { firebaseKey: k, ...clean };
         }) : [];
         savePackagesCache(packages);
@@ -879,18 +925,8 @@
       const nextState = !torchEnabled;
       let ok = false;
 
-      try {
-        await track.applyConstraints({ advanced: [{ torch: nextState }] });
-        ok = true;
-      } catch (e) {}
-
-      if (!ok) {
-        try {
-          await track.applyConstraints({ torch: nextState });
-          ok = true;
-        } catch (e) {}
-      }
-
+      try { await track.applyConstraints({ advanced: [{ torch: nextState }] }); ok = true; } catch (e) {}
+      if (!ok) { try { await track.applyConstraints({ torch: nextState }); ok = true; } catch (e) {} }
       if (!ok && typeof ImageCapture !== 'undefined') {
         try {
           const ic = new ImageCapture(track);
@@ -956,12 +992,7 @@
       lastScannedValue = cleanRaw; lastScannedTime = now;
 
       const code = extractStrictJmxCode(cleanRaw);
-      if (!code) {
-        playScanBeep(true);
-        showToast('⛔ No es JMX + 12 dígitos', 'error');
-        return;
-      }
-
+      if (!code) { playScanBeep(true); showToast('⛔ No es JMX + 12 dígitos', 'error'); return; }
       playScanBeep(false);
 
       if (scannerTarget === 'search') {
@@ -1068,8 +1099,75 @@
       db.ref('packages').push({
         id: Date.now(), tracking: t, person: document.getElementById('quickPerson').value.trim(),
         phone: document.getElementById('quickPhone').value.trim(), status: document.getElementById('quickStatus').value,
-        entryDate: nowStr
+        entryDate: nowStr, evidencePhoto: null
       }, () => { closeQuickRegisterModal(); showToast('✅ Registrado', 'success'); });
+    }
+
+    function withTimeout(promise, ms, label) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(label || 'Tiempo agotado')), ms);
+        promise.then(
+          val => { clearTimeout(timer); resolve(val); },
+          err => { clearTimeout(timer); reject(err); }
+        );
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('No se pudo decodificar la imagen'));
+        img.src = src;
+      });
+    }
+
+    async function compressAndConvertImage(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return null;
+
+      const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 8000, 'Lectura de foto lenta');
+      let source = null;
+      let shouldCloseBitmap = false;
+
+      if (typeof createImageBitmap === 'function') {
+        try {
+          source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 4000, 'Bitmap timeout');
+          shouldCloseBitmap = true;
+        } catch (e) { source = null; }
+      }
+      if (!source) {
+        source = await withTimeout(loadImageElement(rawDataUrl), 6000, 'Imagen timeout');
+      }
+
+      const w = source.width || source.naturalWidth || 800;
+      const h = source.height || source.naturalHeight || 800;
+      let out = null;
+
+      for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.58 }, { s: 480, q: 0.45 }]) {
+        const sc = Math.min(1, opt.s / Math.max(w, h));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w * sc));
+        cv.height = Math.max(1, Math.round(h * sc));
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(source, 0, 0, cv.width, cv.height);
+        out = cv.toDataURL('image/jpeg', opt.q);
+        if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
+      }
+
+      if (shouldCloseBitmap && source.close) { try { source.close(); } catch (e) {} }
+      return out;
     }
 
     document.getElementById('packageForm').addEventListener('submit', (e) => {
@@ -1081,7 +1179,7 @@
         person: document.getElementById('personName').value.trim(), phone: document.getElementById('phone').value.trim(),
         altPhone: document.getElementById('altPhone').value.trim(), phone3: document.getElementById('phone3').value.trim(),
         status, isIndefinite: document.getElementById('isIndefinite').checked, entryDate,
-        signedDate: status === 'Entregado' ? entryDate : null
+        signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: null
       }));
       document.getElementById('packageForm').reset(); updateTrackingPreview(); setCurrentDate(); showToast('✅ Guardado', 'success');
     });
@@ -1092,7 +1190,7 @@
         JSON.parse(e.target.result).forEach(p => {
           const t = extractStrictJmxCode(p.tracking);
           if (t) {
-            const { description, evidencePhoto, ...clean } = p;
+            const { description, ...clean } = p;
             db.ref('packages').push({ ...clean, tracking: t });
           }
         });
@@ -1119,18 +1217,28 @@
         altPhone: document.getElementById('editAltPhone').value.trim(), phone3: document.getElementById('editPhone3').value.trim(),
         isIndefinite: document.getElementById('editIsIndefinite').checked,
         entryDate: document.getElementById('editEntryDate').value, status: document.getElementById('editStatus').value,
-        description: null, evidencePhoto: null
+        description: null
       }, () => { closeEditModal(); showToast('✅ Actualizado', 'success'); });
     }
 
-    function markAsDelivered(k) {
-      isDeliveringInProgress = false;
+    function markAsDelivered(k, isUpdate = false) {
+      isDeliveringInProgress = false; activeDeliverPhotoInput = null;
       document.getElementById('deliverKey').value = k;
+      document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = '';
+      document.getElementById('deliverPhotoStatus').textContent = '';
       const btn = document.getElementById('confirmDeliverBtn');
       btn.disabled = false;
       btn.textContent = 'Entregar';
-      document.getElementById('deliverModalTitle').textContent = '📦 Entregar Paquete';
+      document.getElementById('deliverModalTitle').textContent = isUpdate ? '📷 Actualizar Foto' : '📦 Entregar Paquete';
       document.getElementById('deliverModal').style.display = 'flex';
+    }
+    function handleDeliverPhotoChange(inp) {
+      if (inp.files && inp.files[0]) {
+        activeDeliverPhotoInput = inp;
+        const other = inp.id === 'deliverCameraInput' ? document.getElementById('deliverGalleryInput') : document.getElementById('deliverCameraInput');
+        if (other) other.value = '';
+        document.getElementById('deliverPhotoStatus').textContent = `✅ Lista: ${inp.files[0].name}`;
+      }
     }
     function closeDeliverModal() {
       isDeliveringInProgress = false;
@@ -1138,40 +1246,110 @@
       if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
       document.getElementById('deliverModal').style.display = 'none';
     }
-    async function confirmDelivery() {
+    async function confirmDeliveryWithPhoto() {
       if (isDeliveringInProgress) return;
       const k = document.getElementById('deliverKey').value;
       if (!k) return;
       isDeliveringInProgress = true;
       const btn = document.getElementById('confirmDeliverBtn');
       btn.disabled = true;
-      btn.textContent = 'Guardando...';
+      btn.textContent = 'Subiendo...';
+
+      const inp = activeDeliverPhotoInput
+        || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : null)
+        || (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null);
+
+      let photo = null;
+      if (inp && inp.files && inp.files[0]) {
+        try {
+          photo = await compressAndConvertImage(inp);
+        } catch (err) {
+          isDeliveringInProgress = false;
+          btn.disabled = false;
+          btn.textContent = 'Entregar';
+          showToast('⛔ No se pudo procesar la foto. Intenta otra.', 'error');
+          return;
+        }
+      }
+
       const now = new Date();
       now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const payload = { status: 'Entregado', signedDate: now.toISOString().slice(0, 16) };
+      if (photo) payload.evidencePhoto = photo;
+
       try {
-        await db.ref('packages/' + k).update({ status: 'Entregado', signedDate: now.toISOString().slice(0, 16), evidencePhoto: null });
+        await withTimeout(db.ref('packages/' + k).update(payload), 12000, 'Timeout Firebase');
+        const idx = packages.findIndex(x => x.firebaseKey === k);
+        if (idx !== -1) {
+          packages[idx] = { ...packages[idx], ...payload };
+          lastPackagesSnapshotHash = '';
+          rebuildIndexes();
+          renderGeneralCards();
+          executeSearch();
+          generateClientReport();
+        }
         isDeliveringInProgress = false;
         btn.disabled = false;
         btn.textContent = 'Entregar';
         closeDeliverModal();
-        showToast('✅ Entregado', 'success');
+        showToast(photo ? '✅ Foto subida y guardada' : '✅ Entregado', 'success');
       } catch (err) {
         isDeliveringInProgress = false;
         btn.disabled = false;
         btn.textContent = 'Entregar';
-        showToast('⛔ Error al actualizar', 'error');
+        showToast('⛔ Error al subir a la nube. Revisa tu conexión.', 'error');
       }
     }
 
+    function openPackagePhoto(k) { const p = packages.find(x => x.firebaseKey === k); if (p && p.evidencePhoto) { document.getElementById('modalPreviewImage').src = p.evidencePhoto; document.getElementById('viewPhotoModal').style.display = 'flex'; } }
+    function closeViewPhotoModal() { document.getElementById('viewPhotoModal').style.display = 'none'; }
+    function openLightbox(src) { document.getElementById('lightboxImage').src = src; document.getElementById('lightboxModal').style.display = 'flex'; }
+    function closeLightbox() { document.getElementById('lightboxModal').style.display = 'none'; }
     function deleteRecord(k) { if (confirm('¿Eliminar?')) db.ref('packages/' + k).remove(); }
     function formatDate(d) { return d ? new Date(d).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '---'; }
+
+    function getResguardoDaysInfo(p) {
+      if (p.isIndefinite) {
+        return { cls: '', badge: '<span class="badge-indefinido">♾️ Indefinido</span>' };
+      }
+      if (!p.entryDate) {
+        return { cls: '', badge: '' };
+      }
+      const start = new Date(p.entryDate);
+      if (Number.isNaN(start.getTime())) {
+        return { cls: '', badge: '' };
+      }
+      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+      const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
+      const diff = Math.round((todayStart - entryStart) / 86400000);
+      const cls = diff >= 10 ? 'status-red' : (diff >= 7 ? 'status-orange' : (diff >= 2 ? 'status-yellow' : (diff === 1 ? 'status-green' : '')));
+      const tone = diff >= 10 ? 'red' : (diff >= 7 ? 'orange' : (diff >= 2 ? 'yellow' : 'green'));
+      const label = diff <= 0 ? 'Hoy' : `${diff} d`;
+      return { cls, badge: `<span class="day-badge ${tone}">${label}</span>` };
+    }
+
+    function getStatusPriority(status) {
+      if (status === 'Resguardado') return 0;
+      if (status === 'Anomalía') return 1;
+      if (status === 'Entregado') return 2;
+      return 3;
+    }
 
     function searchPackages() { executeSearch(); }
     function executeSearch() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const box = document.getElementById('searchResults');
       if (!q) { box.style.display = 'none'; return; }
-      const list = packages.filter(p => (p.person || '').toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q) || (p.tracking || '').toLowerCase().includes(q));
+      const list = packages
+        .filter(p => (p.person || '').toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q) || (p.tracking || '').toLowerCase().includes(q))
+        .sort((a, b) => {
+          const prioDiff = getStatusPriority(a.status) - getStatusPriority(b.status);
+          if (prioDiff !== 0) return prioDiff;
+          const dateA = new Date(a.signedDate || a.entryDate || a.id || 0).getTime();
+          const dateB = new Date(b.signedDate || b.entryDate || b.id || 0).getTime();
+          return dateB - dateA;
+        });
+
       box.style.display = 'block';
       document.getElementById('statAnomalies').textContent = list.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
       document.getElementById('statPending').textContent = list.filter(p => p.status === 'Resguardado').length;
@@ -1180,16 +1358,37 @@
       const anom = list.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
       rb.className = 'risk-banner ' + (anom >= 3 ? 'risk-high' : (anom >= 1 ? 'risk-medium' : 'risk-low'));
       rb.textContent = anom >= 3 ? '🚨 Reincidencia alta' : (anom >= 1 ? '⚠️ Anomalía previa' : '🟢 Dentro de límites');
-      document.getElementById('searchResultsBody').innerHTML = list.slice(0, 40).map(p => `
-        <div class="search-item-card">
-          <div style="display:flex; justify-content:space-between; gap:6px;"><strong>${p.person}</strong><span class="badge badge-${p.status === 'Entregado' ? 'entregado' : (p.status === 'Anomalía' ? 'anomalia' : 'resguardo')}">${p.status}</span></div>
-          <div><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${p.tracking}</span></div>
-          <div class="search-item-actions">
-            <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
-            ${p.status !== 'Entregado' ? `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅ Entregar</button>` : ''}
-            <button type="button" class="btn-delete" onclick="deleteRecord('${p.firebaseKey}')">🗑️</button>
-          </div>
-        </div>`).join('');
+
+      document.getElementById('searchResultsBody').innerHTML = list.slice(0, 40).map(p => {
+        const isDelivered = p.status === 'Entregado';
+        const isAnomaly = p.status === 'Anomalía';
+        const dayInfo = getResguardoDaysInfo(p);
+        const cardCls = isDelivered ? 'status-delivered' : dayInfo.cls;
+        const statusBadge = `<span class="badge badge-${isDelivered ? 'entregado' : (isAnomaly ? 'anomalia' : 'resguardo')}">${p.status}</span>`;
+        const rightBadges = isDelivered
+          ? statusBadge
+          : `${dayInfo.badge} ${statusBadge}`;
+
+        const datesLine = isDelivered
+          ? `✅ Entregado: ${formatDate(p.signedDate)}${p.entryDate ? ` · 🕒 Resguardado: ${formatDate(p.entryDate)}` : ''}`
+          : `🕒 Resguardado: ${formatDate(p.entryDate)}`;
+
+        return `
+          <div class="search-item-card ${cardCls}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong>${p.person}</strong>
+              <div class="search-item-badges">${rightBadges}</div>
+            </div>
+            <div><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${p.tracking}</span></div>
+            <div class="search-item-meta"><span>${datesLine}</span></div>
+            <div class="search-item-actions">
+              <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
+              ${isDelivered ? `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${p.firebaseKey}', true)">✏️ ${p.evidencePhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>` : `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅ Entregar</button>`}
+              ${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}')">📷 Ver Foto</button>` : ''}
+              <button type="button" class="btn-delete" onclick="deleteRecord('${p.firebaseKey}')">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function renderGeneralCards() {
@@ -1200,14 +1399,12 @@
       c.innerHTML = active.map((p, i) => {
         const num = active.length - i;
         const m = clientMetricsMap.get((p.person || '').trim().toLowerCase() || (p.phone || '').trim() || `pkg_${p.firebaseKey}`) || { mainPhone: p.phone || '---', secondaryPhones: [], deliveredCount: 0, anomalyCount: 0, activeResguardoCount: 0, resguardoDaysCount: 0 };
-        const diff = p.isIndefinite ? -1 : Math.round((new Date().setHours(0,0,0,0) - new Date(p.entryDate || Date.now()).setHours(0,0,0,0)) / 86400000);
-        const cls = diff >= 10 ? 'status-red' : (diff >= 7 ? 'status-orange' : (diff >= 2 ? 'status-yellow' : (diff === 1 ? 'status-green' : '')));
-        const badge = p.isIndefinite ? '<span class="badge-indefinido">♾️ Indefinido</span>' : `<span class="day-badge ${diff >= 10 ? 'red' : (diff >= 7 ? 'orange' : (diff >= 2 ? 'yellow' : 'green'))}">${diff <= 0 ? 'Hoy' : diff + ' d'}</span>`;
+        const dayInfo = getResguardoDaysInfo(p);
         return `
-          <div class="pkg-card ${cls}">
+          <div class="pkg-card ${dayInfo.cls}">
             <div class="pkg-card-top">
               <div class="pkg-card-id-group"><span class="pkg-number">#${num}</span><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${p.tracking}</span></div>
-              ${badge}
+              ${dayInfo.badge}
             </div>
             <div class="pkg-client-name">${p.person}</div>
             <div class="pkg-meta-line">📱 Tel 1: ${m.mainPhone}<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) · ✅ ${m.deliveredCount} ent. · 🚨 ${m.anomalyCount} anom.</span></div>
@@ -1228,7 +1425,7 @@
       if (!q) { tb.innerHTML = ''; return; }
       const list = packages.filter(p => p.status === 'Entregado' && (p.person || '').toLowerCase().includes(q));
       document.getElementById('reportSummary').textContent = `Entregados: ${list.length}`;
-      tb.innerHTML = list.map(p => `<tr><td><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${p.tracking}</span></td><td>${p.person}</td><td>${formatDate(p.signedDate)}</td></tr>`).join('');
+      tb.innerHTML = list.map(p => `<tr><td><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${p.tracking}</span></td><td>${p.person}</td><td>${formatDate(p.signedDate)}</td><td>${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}')">📷</button>` : '---'}</td></tr>`).join('');
     }
   </script>
 </body>
