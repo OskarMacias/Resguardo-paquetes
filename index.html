@@ -218,7 +218,33 @@
     table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.94rem; table-layout: fixed; }
     th, td { text-align: left; padding: 7px 5px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--border); z-index: 2000; display: none; max-height: 170px; overflow-y: auto; }
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      z-index: 2500;
+      display: none;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .autocomplete-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:active, .autocomplete-item:hover { background: #eff6ff; }
+    .autocomplete-item-name { font-weight: 800; font-size: 0.98rem; color: #0f172a; }
+    .autocomplete-item-meta { font-size: 0.86rem; color: #475569; }
     .checkbox-container { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; font-weight: 700; color: #1e3a8a; }
     .checkbox-container input { width: auto; }
 
@@ -367,11 +393,13 @@
                 </div>
                 <div class="form-group">
                   <label>Teléfono 1 (Principal)</label>
-                  <input type="tel" id="phone" required placeholder="Ej: 6671234567">
+                  <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="showClientSuggestions('phone')" onfocus="showClientSuggestions('phone')" autocomplete="off">
+                  <div id="phoneSuggestions" class="autocomplete-list"></div>
                 </div>
                 <div class="form-group">
                   <label>Nombre de la persona</label>
-                  <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez">
+                  <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="showClientSuggestions('name')" onfocus="showClientSuggestions('name')" autocomplete="off">
+                  <div id="nameSuggestions" class="autocomplete-list"></div>
                 </div>
                 <div class="form-group" id="trackingGroup">
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
@@ -583,7 +611,7 @@
     const MAX_PHOTO_BASE64_LENGTH = 550000;
 
     let packages = [], lastPackagesSnapshotHash = '';
-    let packageByTrackingMap = new Map(), clientMetricsMap = new Map();
+    let packageByTrackingMap = new Map(), clientMetricsMap = new Map(), clientDirectory = [];
     let scannedPhysicalTrackings = new Set();
     let backCameras = [], currentCameraIndex = 0;
     let activeStream = null, activeVideoTrack = null, torchEnabled = false;
@@ -601,6 +629,10 @@
         try { JSON.parse(savedInv).forEach(t => { const n = extractStrictJmxCode(t); if (n) scannedPhysicalTrackings.add(n); }); renderScannedChips(); } catch (e) {}
       }
       document.getElementById('quickRegisterForm').addEventListener('submit', handleQuickRegisterSubmit);
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#phone') && !e.target.closest('#phoneSuggestions')) hideSuggestions('phoneSuggestions');
+        if (!e.target.closest('#personName') && !e.target.closest('#nameSuggestions')) hideSuggestions('nameSuggestions');
+      });
     });
 
     function showToast(msg, type = 'info') {
@@ -733,7 +765,9 @@
     }
 
     function rebuildIndexes() {
-      packageByTrackingMap.clear(); clientMetricsMap.clear();
+      packageByTrackingMap.clear();
+      clientMetricsMap.clear();
+      clientDirectory = [];
       const grouped = new Map();
       packages.forEach(p => {
         const t = String(p.tracking || '').trim().toUpperCase();
@@ -745,7 +779,9 @@
       grouped.forEach((list, k) => {
         const phones = new Set(), alt = new Set(), dates = new Set();
         let ent = 0, anom = 0, resg = 0;
+        let bestName = '';
         list.forEach(p => {
+          if (p.person && String(p.person).trim().length > bestName.length) bestName = String(p.person).trim();
           if (p.phone) phones.add(String(p.phone).trim());
           if (p.altPhone) alt.add(String(p.altPhone).trim());
           if (p.phone3) alt.add(String(p.phone3).trim());
@@ -754,10 +790,83 @@
           if (p.status === 'Resguardado') { resg++; if (p.entryDate) dates.add(p.entryDate.slice(0, 10)); }
         });
         const arr = Array.from(phones);
-        const mainPhone = arr[0] || list[0].phone || '---';
+        const mainPhone = arr[0] || list[0].phone || '';
         const sec = Array.from(alt).filter(x => x && x !== mainPhone);
-        clientMetricsMap.set(k, { mainPhone, secondaryPhones: sec, deliveredCount: ent, anomalyCount: anom, activeResguardoCount: resg, resguardoDaysCount: dates.size });
+        const allPhones = [mainPhone, ...sec, ...arr.slice(1)].filter(Boolean);
+        clientMetricsMap.set(k, { mainPhone: mainPhone || '---', secondaryPhones: sec, deliveredCount: ent, anomalyCount: anom, activeResguardoCount: resg, resguardoDaysCount: dates.size });
+        if (bestName || mainPhone) {
+          clientDirectory.push({
+            key: k,
+            name: bestName || 'Sin nombre',
+            phone: mainPhone,
+            altPhone: sec[0] || '',
+            phone3: sec[1] || '',
+            searchPhones: allPhones.join(' ').toLowerCase(),
+            searchName: (bestName || '').toLowerCase(),
+            total: list.length
+          });
+        }
       });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function hideSuggestions(listId) {
+      const box = document.getElementById(listId);
+      if (box) box.style.display = 'none';
+    }
+
+    function showClientSuggestions(field) {
+      const isPhone = field === 'phone';
+      const input = document.getElementById(isPhone ? 'phone' : 'personName');
+      const box = document.getElementById(isPhone ? 'phoneSuggestions' : 'nameSuggestions');
+      const otherBoxId = isPhone ? 'nameSuggestions' : 'phoneSuggestions';
+      hideSuggestions(otherBoxId);
+
+      const q = (input.value || '').trim().toLowerCase();
+      if (q.length < 2) {
+        box.style.display = 'none';
+        return;
+      }
+      const qDigits = q.replace(/\D/g, '');
+      const matches = clientDirectory
+        .filter(c => isPhone
+          ? (qDigits ? c.searchPhones.replace(/\D/g, '').includes(qDigits) : c.searchPhones.includes(q))
+          : c.searchName.includes(q))
+        .slice(0, 5);
+
+      if (!matches.length) {
+        box.style.display = 'none';
+        return;
+      }
+
+      box.innerHTML = matches.map((c, idx) => {
+        const extra = [c.altPhone, c.phone3].filter(Boolean).join(', ');
+        return `
+          <div class="autocomplete-item" data-idx="${idx}" onclick="selectClientSuggestion('${field}', ${idx})">
+            <span class="autocomplete-item-name">${escapeHtml(c.name)}</span>
+            <span class="autocomplete-item-meta">📱 ${escapeHtml(c.phone || '---')}${extra ? ` · Alt: ${escapeHtml(extra)}` : ''} · ${c.total} reg.</span>
+          </div>`;
+      }).join('');
+      box._matches = matches;
+      box.style.display = 'block';
+    }
+
+    function selectClientSuggestion(field, idx) {
+      const box = document.getElementById(field === 'phone' ? 'phoneSuggestions' : 'nameSuggestions');
+      const c = box && box._matches ? box._matches[idx] : null;
+      if (!c) return;
+      document.getElementById('phone').value = c.phone || '';
+      document.getElementById('personName').value = c.name || '';
+      document.getElementById('altPhone').value = c.altPhone || '';
+      document.getElementById('phone3').value = c.phone3 || '';
+      hideSuggestions('phoneSuggestions');
+      hideSuggestions('nameSuggestions');
+      showToast(`✅ Datos cargados: ${c.name}`, 'success');
+      const trackingEl = document.getElementById('trackingNum');
+      if (trackingEl) trackingEl.focus();
     }
 
     function buildZxingHints() {
@@ -1198,7 +1307,10 @@
         status, isIndefinite: document.getElementById('isIndefinite').checked, entryDate,
         signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: null
       }));
-      document.getElementById('packageForm').reset(); updateTrackingPreview(); setCurrentDate(); showToast('✅ Guardado', 'success');
+      document.getElementById('packageForm').reset();
+      hideSuggestions('phoneSuggestions');
+      hideSuggestions('nameSuggestions');
+      updateTrackingPreview(); setCurrentDate(); showToast('✅ Guardado', 'success');
     });
 
     function importDataToFirebase(ev) {
