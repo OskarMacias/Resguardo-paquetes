@@ -204,7 +204,7 @@
     .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .btn-cancel { background-color: #64748b; }
 
-    /* Recuadro Entregar Paquete ampliado sin alterar el resto de modales */
+    /* Recuadro Entregar Paquete ampliado */
     #deliverModal .modal-content {
       width: 96vw;
       max-width: 680px;
@@ -241,7 +241,7 @@
       font-size: 1.14rem;
     }
 
-    /* Escáner pantalla completa con textos grandes y controles táctiles amplios */
+    /* Escáner pantalla completa */
     .jt-scanner-screen {
       display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
       background: #000000; z-index: 3600; flex-direction: column; justify-content: space-between; overflow: hidden;
@@ -271,7 +271,7 @@
     .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 18px rgba(250, 204, 21, 0.95); }
 
     .jt-scan-area-wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 16px; pointer-events: none; }
-    .jt-viewfinder { position: relative; width: 94%; max-width: 560px; height: 250px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45); }
+    .jt-viewfinder { position: relative; width: 94%; max-width: 560px; height: 260px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42); }
     .jt-corner { position: absolute; width: 40px; height: 34px; border-color: #ef4444; border-style: solid; }
     .jt-corner.tl { top: 0; left: 0; border-width: 5px 0 0 5px; }
     .jt-corner.tr { top: 0; right: 0; border-width: 5px 5px 0 0; }
@@ -478,14 +478,14 @@
         <div class="jt-scan-beam"></div>
       </div>
       <div class="jt-zoom-row">
-        <button type="button" class="jt-zoom-pill" data-zoom="1" onclick="setCameraZoom(1)">1.0x</button>
-        <button type="button" class="jt-zoom-pill active-zoom" data-zoom="1.6" onclick="setCameraZoom(1.6)">1.6x (Lejos)</button>
+        <button type="button" class="jt-zoom-pill active-zoom" data-zoom="1" onclick="setCameraZoom(1)">1.0x</button>
+        <button type="button" class="jt-zoom-pill" data-zoom="1.5" onclick="setCameraZoom(1.5)">1.5x</button>
         <button type="button" class="jt-zoom-pill" data-zoom="2.2" onclick="setCameraZoom(2.2)">2.2x</button>
       </div>
     </div>
 
     <div class="jt-bottom-panel">
-      <div id="scannerStatus" class="jt-status-line">Coloca el código dentro del cuadro rojo</div>
+      <div id="scannerStatus" class="jt-status-line">Escáner ultrarrápido listo (QR y Barras)</div>
       <div class="jt-manual-row">
         <input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de guía (JMX + 12 dígitos)" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}">
         <button type="button" class="jt-manual-ok" onclick="submitManualScannerCode()">OK</button>
@@ -591,7 +591,7 @@
     let scannerTarget = null, scannerBatchMode = false;
     let codeReader = null, zxingCanvasReader = null, nativeBarcodeDetector = null, fastScanLoopId = null;
     let activeDeliverPhotoInput = null, isDeliveringInProgress = false;
-    let lastScannedValue = '', lastScannedTime = 0, toastTimeout = null;
+    let lastScannedValue = '', lastScannedTime = 0, toastTimeout = null, audioCtx = null;
 
     document.addEventListener('DOMContentLoaded', () => {
       setCurrentDate();
@@ -614,8 +614,37 @@
       toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
+    function playScanBeep(isError = false) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(isError ? [90, 50, 90] : 55);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = isError ? 320 : 1320;
+        gain.gain.value = 0.09;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
+      } catch (e) {}
+    }
+
     function extractStrictJmxCode(raw) {
-      const m = String(raw || '').trim().toUpperCase().match(/JMX\d{12}/);
+      const text = String(raw || '').trim().toUpperCase();
+      if (!text) return null;
+      if (text.startsWith('{') && text.endsWith('}')) {
+        try {
+          const parsed = JSON.parse(text);
+          const candidate = parsed.CCI || parsed.cci || parsed.tracking || parsed.waybill || '';
+          const mJson = String(candidate).toUpperCase().match(/\bJMX\d{12}\b/);
+          if (mJson) return mJson[0];
+        } catch (e) {}
+      }
+      const m = text.match(/JMX\d{12}/);
       return m ? m[0] : null;
     }
 
@@ -676,6 +705,90 @@
       });
     }
 
+    function buildZxingHints() {
+      const hints = new Map();
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      if (ZXing.DecodeHintType.ALSO_INVERTED) hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
+      if (ZXing.BarcodeFormat) {
+        hints.set(ZXing.BarcodeFormat.POSSIBLE_FORMATS, [
+          ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.CODE_93,
+          ZXing.BarcodeFormat.QR_CODE, ZXing.BarcodeFormat.DATA_MATRIX, ZXing.BarcodeFormat.EAN_13,
+          ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.ITF
+        ]);
+      }
+      return hints;
+    }
+
+    async function initNativeDetector() {
+      if (!('BarcodeDetector' in window)) return null;
+      try {
+        const wanted = ['code_128', 'code_39', 'code_93', 'qr_code', 'data_matrix', 'ean_13', 'ean_8', 'itf'];
+        if (typeof BarcodeDetector.getSupportedFormats === 'function') {
+          const supported = await BarcodeDetector.getSupportedFormats();
+          const valid = wanted.filter(f => supported.includes(f));
+          return new BarcodeDetector({ formats: valid.length ? valid : ['qr_code', 'code_128'] });
+        }
+        return new BarcodeDetector({ formats: wanted });
+      } catch (e) { return null; }
+    }
+
+    function stopHighSensitivityLoop() {
+      if (fastScanLoopId) { clearInterval(fastScanLoopId); fastScanLoopId = null; }
+    }
+
+    function startHighSensitivityLoop(videoEl) {
+      stopHighSensitivityLoop();
+      const canvas = document.getElementById('scannerWorkCanvas');
+      const ctx = canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+      let busy = false;
+      let frameStep = 0;
+
+      fastScanLoopId = setInterval(async () => {
+        if (busy || !videoEl || videoEl.readyState < 2 || videoEl.paused || videoEl.ended) return;
+        const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
+        if (!vw || !vh) return;
+        busy = true;
+        frameStep++;
+
+        try {
+          // 1. Detección nativa por hardware sobre el frame completo (ultrasensible para QR y Barras)
+          if (nativeBarcodeDetector) {
+            const hits = await nativeBarcodeDetector.detect(videoEl);
+            if (hits && hits.length > 0) {
+              for (const h of hits) {
+                if (h && h.rawValue) {
+                  handleDetectedBarcodeText(h.rawValue);
+                  busy = false;
+                  return;
+                }
+              }
+            }
+          }
+
+          // 2. Respaldo y refuerzo con ZXing en recorte central de alta nitidez (alternando contraste)
+          if (canvas && ctx && zxingCanvasReader && typeof ZXing !== 'undefined') {
+            const cropW = Math.round(vw * 0.92);
+            const cropH = Math.round(vh * 0.56);
+            const sx = Math.round((vw - cropW) / 2);
+            const sy = Math.round((vh - cropH) / 2);
+            canvas.width = cropW;
+            canvas.height = cropH;
+            ctx.filter = frameStep % 2 === 0 ? 'contrast(1.55) grayscale(1)' : 'none';
+            ctx.drawImage(videoEl, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
+
+            const luminance = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
+            const binaryBitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(luminance));
+            const res = zxingCanvasReader.decodeBitmap(binaryBitmap);
+            if (res && res.getText()) {
+              handleDetectedBarcodeText(res.getText());
+            }
+          }
+        } catch (e) {} finally {
+          busy = false;
+        }
+      }, 50);
+    }
+
     async function discoverBackCameras() {
       try {
         const devices = await navigator.mediaDevices.enumerateDevices();
@@ -693,10 +806,19 @@
     async function openBarcodeScanner(target) {
       scannerTarget = target;
       torchEnabled = false;
+      lastScannedValue = '';
+      lastScannedTime = 0;
       document.getElementById('torchBtn').classList.remove('flash-on');
       document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
       setScannerBatchMode(target === 'inventory');
       document.getElementById('scannerModal').classList.add('active');
+
+      nativeBarcodeDetector = await initNativeDetector();
+      if (typeof ZXing !== 'undefined') {
+        zxingCanvasReader = new ZXing.MultiFormatReader();
+        zxingCanvasReader.setHints(buildZxingHints());
+      }
+
       await discoverBackCameras();
       await startCameraStream();
     }
@@ -711,8 +833,8 @@
       lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
 
       const videoConstraints = chosen && chosen.deviceId
-        ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-        : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+        ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: 'continuous' }
+        : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: 'continuous' };
 
       try {
         activeStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: videoConstraints });
@@ -724,21 +846,24 @@
 
         if (activeVideoTrack && activeVideoTrack.getCapabilities) {
           const caps = activeVideoTrack.getCapabilities();
-          if (caps.zoom) {
-            const z = Math.min(caps.zoom.max, Math.max(caps.zoom.min, 1.6));
-            try { await activeVideoTrack.applyConstraints({ advanced: [{ zoom: z }] }); } catch (e) {}
+          const adv = [];
+          if (caps.focusMode && caps.focusMode.includes('continuous')) adv.push({ focusMode: 'continuous' });
+          if (adv.length) {
+            try { await activeVideoTrack.applyConstraints({ advanced: adv }); } catch (e) {}
           }
         }
 
+        document.querySelectorAll('.jt-zoom-pill').forEach(b => b.classList.toggle('active-zoom', parseFloat(b.dataset.zoom) === 1));
+
         if (typeof ZXing !== 'undefined') {
-          const hints = new Map();
-          hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-          codeReader = new ZXing.BrowserMultiFormatReader(hints, 60);
+          codeReader = new ZXing.BrowserMultiFormatReader(buildZxingHints(), 40);
           codeReader.decodeFromStream(activeStream, videoEl, (r) => {
             if (r && r.getText()) handleDetectedBarcodeText(r.getText());
           }).catch(() => {});
         }
-        statusEl.textContent = 'Coloca el código dentro del cuadro rojo';
+
+        startHighSensitivityLoop(videoEl);
+        statusEl.textContent = 'Apunta al QR o código de barras';
       } catch (e) {
         statusEl.textContent = 'No se pudo abrir la cámara';
       }
@@ -801,6 +926,7 @@
     }
 
     function stopCameraStreamOnly() {
+      stopHighSensitivityLoop();
       if (codeReader) { try { codeReader.reset(); } catch (e) {} codeReader = null; }
       const videoEl = document.getElementById('scannerVideo');
       if (activeStream) {
@@ -833,11 +959,20 @@
     }
 
     function handleDetectedBarcodeText(raw) {
+      const cleanRaw = String(raw || '').trim();
+      if (!cleanRaw) return;
       const now = Date.now();
-      if (raw === lastScannedValue && now - lastScannedTime < 1000) return;
-      lastScannedValue = raw; lastScannedTime = now;
-      const code = extractStrictJmxCode(raw);
-      if (!code) { showToast('⛔ No es JMX + 12 dígitos', 'error'); return; }
+      if (cleanRaw === lastScannedValue && now - lastScannedTime < 900) return;
+      lastScannedValue = cleanRaw; lastScannedTime = now;
+
+      const code = extractStrictJmxCode(cleanRaw);
+      if (!code) {
+        playScanBeep(true);
+        showToast('⛔ No es JMX + 12 dígitos', 'error');
+        return;
+      }
+
+      playScanBeep(false);
 
       if (scannerTarget === 'search') {
         closeBarcodeScanner();
@@ -845,15 +980,20 @@
         executeSearch();
       } else if (scannerTarget === 'register') {
         const ta = document.getElementById('trackingNum');
-        ta.value = ta.value.trim() ? `${ta.value.trim()}\n${code}` : code;
-        updateTrackingPreview();
+        const existing = ta.value.split(/[\n,;\s]+/).map(x => extractStrictJmxCode(x)).filter(Boolean);
+        if (!existing.includes(code)) {
+          ta.value = ta.value.trim() ? `${ta.value.trim()}\n${code}` : code;
+          updateTrackingPreview();
+        }
         if (!scannerBatchMode) closeBarcodeScanner();
+        else showToast(`✅ Guía agregada: ${code}`, 'success');
       } else if (scannerTarget === 'inventory') {
         scannedPhysicalTrackings.add(code);
         localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
         renderScannedChips();
         if (!packageByTrackingMap.has(code)) { closeBarcodeScanner(); openQuickRegisterModal(code); }
         else if (!scannerBatchMode) closeBarcodeScanner();
+        else showToast(`📦 Escaneada: ${code}`, 'success');
       }
     }
 
