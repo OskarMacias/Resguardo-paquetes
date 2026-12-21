@@ -34,16 +34,16 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html { font-size: 14.5px; overflow-x: hidden; max-width: 100%; }
+    html { font-size: 17.5px; overflow-x: hidden; max-width: 100%; }
     body {
       background-color: var(--bg);
       color: var(--text);
       padding: 6px;
       width: 100%;
-      max-width: 100%;
+      max-width: 680px;
       margin: 0 auto;
-      padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 64px);
-      line-height: 1.25;
+      padding-bottom: calc(env(safe-area-inset-bottom, 14px) + 70px);
+      line-height: 1.3;
       overflow-x: hidden;
     }
 
@@ -55,74 +55,58 @@
       overflow-x: hidden;
     }
 
-    @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
-      body:not(.is-pwa-app) #appStage { max-width: 1280px; }
-    }
+    .app-header { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
+    .app-logo { width: 1.85rem; height: 1.85rem; object-fit: contain; border-radius: 7px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    h1 { color: #0f172a; font-size: 1.24rem; text-align: center; overflow-wrap: anywhere; }
+    .status-cloud { font-size: 0.84rem; text-align: center; margin-bottom: 7px; color: #16a34a; font-weight: 700; }
 
-    .app-header { display: flex; align-items: center; gap: 6px; margin-bottom: 1px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 1.55rem; height: 1.55rem; object-fit: contain; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
-    h1 { color: #0f172a; font-size: 1.15rem; text-align: center; overflow-wrap: anywhere; }
-    .status-cloud { font-size: 0.78rem; text-align: center; margin-bottom: 6px; color: #16a34a; font-weight: 700; }
-
-    /* Por defecto: 1 columna (ideal para app de celular y PWA) */
+    /* Siempre 1 columna: sin hueco central */
     .two-column {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 7px;
+      gap: 8px;
       align-items: start;
       width: 100%;
       overflow-x: hidden;
     }
 
-    @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
-      body:not(.is-pwa-app) .two-column {
-        grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
-        gap: 10px;
-      }
-    }
-
-    @media (display-mode: standalone), (display-mode: fullscreen) {
-      .two-column { grid-template-columns: minmax(0, 1fr) !important; }
-    }
-    body.is-pwa-app .two-column { grid-template-columns: minmax(0, 1fr) !important; }
-
-    .col-stack { display: flex; flex-direction: column; gap: 7px; min-width: 0; max-width: 100%; }
+    .col-stack { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
 
     .card {
       background: var(--card-bg);
-      border-radius: 10px;
-      padding: 9px 10px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border-radius: 11px;
+      padding: 11px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
       min-width: 0;
       max-width: 100%;
       overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
+      font-size: 1.12rem;
+      margin-bottom: 7px;
       color: #0f172a;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 4px;
+      border-bottom: 1.5px solid #f1f5f9;
+      padding-bottom: 5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
-    .section-header-right { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .section-header-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .btn-jump-register {
       background-color: #16a34a;
       color: #ffffff;
       width: auto;
-      padding: 4px 9px;
-      font-size: 0.8rem;
+      padding: 5px 11px;
+      font-size: 0.86rem;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       white-space: nowrap;
     }
     .btn-jump-register:hover { background-color: #15803d; }
@@ -130,7 +114,7 @@
     details.section-collapse > summary {
       list-style: none;
       cursor: pointer;
-      font-size: 1.02rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #0f172a;
       display: flex;
@@ -140,48 +124,48 @@
     }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
     details.section-collapse[open] > summary {
-      margin-bottom: 7px;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 5px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid #f1f5f9;
+      padding-bottom: 6px;
     }
 
-    .form-group { margin-bottom: 6px; position: relative; min-width: 0; }
-    label { display: block; font-weight: 600; margin-bottom: 2px; font-size: 0.88rem; color: #334155; }
+    .form-group { margin-bottom: 8px; position: relative; min-width: 0; }
+    label { display: block; font-weight: 600; margin-bottom: 3px; font-size: 0.94rem; color: #334155; }
     input, select, textarea {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 7px 9px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 0.96rem;
+      border-radius: 8px;
+      font-size: 1rem;
       outline: none;
       background: #fff;
       color: #0f172a;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 46px; }
+    textarea { resize: vertical; min-height: 54px; }
 
     button {
       background-color: var(--primary);
       color: white;
       border: none;
-      padding: 8px 10px;
-      border-radius: 7px;
+      padding: 9px 12px;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       width: 100%;
-      font-size: 0.92rem;
+      font-size: 0.98rem;
     }
     button:hover { background-color: var(--primary-hover); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-scan {
       background-color: #0f766e;
-      padding: 7px 10px;
-      font-size: 0.85rem;
+      padding: 9px 12px;
+      font-size: 0.9rem;
       width: auto;
-      border-radius: 7px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -191,66 +175,66 @@
     }
     .btn-scan:hover { background-color: #115e59; }
 
-    .photo-picker-row { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
-    .btn-camera-pick { background-color: #0284c7; padding: 8px 10px; font-size: 0.88rem; flex: 1 1 120px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-    .btn-gallery-pick { background-color: #7c3aed; padding: 8px 10px; font-size: 0.88rem; flex: 1 1 120px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-    .photo-selected-status { font-size: 0.82rem; color: #15803d; font-weight: 600; margin-top: 4px; display: none; overflow-wrap: anywhere; }
+    .photo-picker-row { display: flex; gap: 7px; margin-top: 6px; flex-wrap: wrap; }
+    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.94rem; flex: 1 1 130px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.94rem; flex: 1 1 130px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .photo-selected-status { font-size: 0.88rem; color: #15803d; font-weight: 600; margin-top: 5px; display: none; overflow-wrap: anywhere; }
 
-    .btn-action { padding: 5px 10px; font-size: 0.84rem; width: auto; background-color: var(--success); border-radius: 6px; }
+    .btn-action { padding: 7px 12px; font-size: 0.9rem; width: auto; background-color: var(--success); border-radius: 7px; }
     .btn-action:hover { background-color: #15803d; }
-    .btn-edit { background-color: #0284c7; padding: 5px 10px; font-size: 0.84rem; width: auto; border-radius: 6px; }
+    .btn-edit { background-color: #0284c7; padding: 7px 12px; font-size: 0.9rem; width: auto; border-radius: 7px; }
     .btn-edit:hover { background-color: #0369a1; }
-    .btn-delete { background-color: var(--danger); padding: 5px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; cursor: pointer; border: none; }
-    .btn-photo { background-color: #8b5cf6; padding: 5px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; text-decoration: none; border: none; }
-    .btn-upload-photo { background-color: #0284c7; padding: 5px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: none; }
-    .btn-restore { background-color: #0284c7; padding: 8px 10px; font-size: 0.9rem; }
+    .btn-delete { background-color: var(--danger); padding: 7px 12px; font-size: 0.9rem; width: auto; color: white; border-radius: 7px; cursor: pointer; border: none; }
+    .btn-photo { background-color: #8b5cf6; padding: 7px 12px; font-size: 0.9rem; width: auto; color: white; border-radius: 7px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; text-decoration: none; border: none; }
+    .btn-upload-photo { background-color: #0284c7; padding: 7px 12px; font-size: 0.9rem; width: auto; color: white; border-radius: 7px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border: none; }
+    .btn-restore { background-color: #0284c7; padding: 10px 12px; font-size: 0.96rem; }
 
     .scan-alert-box {
       display: none;
-      padding: 6px 9px;
-      border-radius: 7px;
-      margin-bottom: 6px;
-      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      font-size: 0.92rem;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       background: #fef2f2;
       border: 1px solid #fca5a5;
       color: #991b1b;
     }
     .scan-alert-box.show { display: flex; }
-    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 5px 9px; font-size: 0.8rem; border-radius: 6px; white-space: nowrap; }
+    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 6px 11px; font-size: 0.86rem; border-radius: 7px; white-space: nowrap; }
 
-    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 7px; }
-    .stat-box { padding: 6px 4px; border-radius: 8px; text-align: center; font-size: 0.8rem; font-weight: 700; min-width: 0; }
+    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
+    .stat-box { padding: 8px 5px; border-radius: 9px; text-align: center; font-size: 0.86rem; font-weight: 700; min-width: 0; }
     .stat-box.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .stat-box.warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
     .stat-box.success { background: #dcfce7; color: #14532d; border: 1px solid #bbf7d0; }
-    .stat-number { font-size: 1.15rem; font-weight: 800; margin-top: 1px; }
+    .stat-number { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
 
-    .risk-banner { padding: 7px 9px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; margin-bottom: 7px; text-align: center; overflow-wrap: anywhere; line-height: 1.25; }
+    .risk-banner { padding: 8px 10px; border-radius: 9px; font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; text-align: center; overflow-wrap: anywhere; line-height: 1.3; }
     .risk-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 440px; overflow-y: auto; overflow-x: hidden; padding-right: 1px; }
-    .search-item-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; min-width: 0; max-width: 100%; }
+    .search-results-list { display: flex; flex-direction: column; gap: 7px; max-height: 460px; overflow-y: auto; overflow-x: hidden; padding-right: 2px; }
+    .search-item-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; min-width: 0; max-width: 100%; }
     .search-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
-    .search-item-client { font-size: 1rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
-    .search-item-dates { font-size: 0.82rem; color: #475569; line-height: 1.25; overflow-wrap: anywhere; }
-    .search-item-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 4px; border-top: 1px dashed #cbd5e1; }
+    .search-item-client { font-size: 1.06rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
+    .search-item-dates { font-size: 0.88rem; color: #475569; line-height: 1.3; overflow-wrap: anywhere; }
+    .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 5px; border-top: 1px dashed #cbd5e1; }
 
-    .pkg-cards-list { display: flex; flex-direction: column; gap: 5px; max-width: 100%; }
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
     .pkg-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-left: 4px solid #94a3b8;
-      border-radius: 8px;
-      padding: 7px 8px;
+      border-left: 5px solid #94a3b8;
+      border-radius: 9px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
       min-width: 0;
       max-width: 100%;
@@ -260,68 +244,68 @@
     .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fed7aa; }
     .pkg-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fecaca; }
 
-    .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .pkg-card-id-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
-    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 700; padding: 1px 6px; border-radius: 5px; font-size: 0.78rem; }
+    .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-size: 0.86rem; }
     .pkg-tracking-pill {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.92rem;
       color: #0f172a;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 7px;
       cursor: pointer;
       user-select: none;
       max-width: 100%;
       overflow-wrap: anywhere;
       word-break: break-all;
     }
-    .pkg-client-name { font-size: 1rem; font-weight: 700; color: #0f172a; line-height: 1.2; overflow-wrap: anywhere; }
-    .pkg-meta-line { font-size: 0.84rem; color: #475569; line-height: 1.22; overflow-wrap: anywhere; }
-    .client-stats { font-size: 0.8rem; font-weight: 600; color: #334155; display: block; margin-top: 1px; overflow-wrap: anywhere; }
+    .pkg-client-name { font-size: 1.08rem; font-weight: 700; color: #0f172a; line-height: 1.24; overflow-wrap: anywhere; }
+    .pkg-meta-line { font-size: 0.92rem; color: #475569; line-height: 1.28; overflow-wrap: anywhere; }
+    .client-stats { font-size: 0.86rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; overflow-wrap: anywhere; }
 
     .pkg-card-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
-      padding-top: 4px;
+      padding-top: 5px;
       border-top: 1px dashed rgba(100, 116, 139, 0.22);
     }
-    .pkg-card-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .pkg-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .table-wrap-no-scroll { width: 100%; max-width: 100%; overflow-x: hidden; }
-    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 0.84rem; table-layout: fixed; }
-    th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
-    th { background-color: #f8fafc; color: #64748b; font-size: 0.8rem; }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.9rem; table-layout: fixed; }
+    th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
+    th { background-color: #f8fafc; color: #64748b; font-size: 0.84rem; }
 
-    .day-badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; display: inline-block; white-space: nowrap; }
+    .day-badge { padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; display: inline-block; white-space: nowrap; }
     .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
 
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: inline-block; white-space: nowrap; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; display: inline-block; white-space: nowrap; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
     .badge-anomalia { background: #fee2e2; color: #991b1b; }
-    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
 
-    .empty-message { text-align: center; color: #94a3b8; padding: 12px; font-size: 0.9rem; }
-    .section-subtitle { font-size: 0.92rem; font-weight: 700; margin-top: 6px; margin-bottom: 5px; color: #334155; border-left: 3px solid var(--primary); padding-left: 6px; overflow-wrap: anywhere; }
+    .empty-message { text-align: center; color: #94a3b8; padding: 14px; font-size: 0.95rem; }
+    .section-subtitle { font-size: 0.98rem; font-weight: 700; margin-top: 7px; margin-bottom: 6px; color: #334155; border-left: 3px solid var(--primary); padding-left: 7px; overflow-wrap: anywhere; }
 
-    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .inventory-chip .remove-chip { cursor: pointer; margin-left: 3px; color: #dc2626; font-weight: 700; }
-    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .inventory-chip .remove-chip { cursor: pointer; margin-left: 4px; color: #dc2626; font-weight: 700; }
+    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
 
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 7px 7px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 150px; overflow-y: auto; z-index: 2000; display: none; }
-    .autocomplete-item { padding: 8px 10px; cursor: pointer; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
-    .checkbox-container { display: flex; align-items: center; gap: 6px; cursor: pointer; margin-top: 2px; font-size: 0.88rem; font-weight: 700; color: #1e3a8a; }
+    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 8px 8px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 160px; overflow-y: auto; z-index: 2000; display: none; }
+    .autocomplete-item { padding: 9px 11px; cursor: pointer; font-size: 0.95rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
+    .checkbox-container { display: flex; align-items: center; gap: 7px; cursor: pointer; margin-top: 2px; font-size: 0.94rem; font-weight: 700; color: #1e3a8a; }
     .checkbox-container input { width: auto; cursor: pointer; }
 
     .highlight-card { animation: highlightAnim 2.2s ease-out; }
@@ -332,25 +316,39 @@
     }
 
     .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 12px; }
-    .modal-content { background-color: white; padding: 14px; border-radius: 10px; width: 100%; max-width: 480px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
-    .modal-header { font-size: 1.04rem; font-weight: 700; margin-bottom: 10px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .modal-actions { display: flex; gap: 7px; margin-top: 10px; }
+    .modal-content { background-color: white; padding: 16px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
+    .modal-header { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .btn-cancel { background-color: #64748b; }
 
-    /* Escáner Estilo J&T */
-    .jt-scanner-screen { display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #000000; z-index: 3600; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    /* Escáner SIEMPRE en pantalla completa */
+    .jt-scanner-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      transform: none;
+      background: #000000;
+      z-index: 3600;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
     .jt-scanner-screen.active { display: flex; }
-    .jt-scanner-screen:not(.browser-fullscreen) { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 94%; max-width: 500px; height: 82vh; max-height: 760px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
     .jt-scanner-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000000; }
-    .jt-top-bar { position: relative; z-index: 3; padding: calc(env(safe-area-inset-top, 10px) + 10px) 16px 12px; background: rgba(24, 24, 27, 0.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #ffffff; }
-    .jt-top-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .jt-back-btn { background: transparent; border: none; color: #ffffff; font-size: 1.55rem; line-height: 1; padding: 4px 6px; width: auto; cursor: pointer; }
-    .jt-top-title { font-size: 1.08rem; font-weight: 500; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .jt-flash-btn { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); border: none; color: #cbd5e1; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
-    .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 12px rgba(250, 204, 21, 0.7); }
+    .jt-top-bar { position: relative; z-index: 3; padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px 12px; background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #ffffff; }
+    .jt-top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .jt-back-btn { background: transparent; border: none; color: #ffffff; font-size: 1.65rem; line-height: 1; padding: 4px 8px; width: auto; cursor: pointer; }
+    .jt-top-title { font-size: 1.12rem; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .jt-flash-btn { width: 46px; height: 46px; min-width: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255,255,255,0.28); color: #ffffff; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+    .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.85); }
     .jt-scan-area-wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 16px; pointer-events: none; }
-    .jt-viewfinder { position: relative; width: 92%; max-width: 520px; height: 230px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.46); background: transparent; }
-    .jt-corner { position: absolute; width: 34px; height: 28px; border-color: #ef4444; border-style: solid; }
+    .jt-viewfinder { position: relative; width: 92%; max-width: 540px; height: 240px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.48); background: transparent; }
+    .jt-corner { position: absolute; width: 36px; height: 30px; border-color: #ef4444; border-style: solid; }
     .jt-corner.tl { top: 0; left: 0; border-width: 4px 0 0 4px; }
     .jt-corner.tr { top: 0; right: 0; border-width: 4px 4px 0 0; }
     .jt-corner.bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; }
@@ -358,34 +356,34 @@
     .jt-scan-beam { position: absolute; left: 6px; right: 6px; top: 12%; height: 2px; background: linear-gradient(90deg, transparent, #ef4444, transparent); box-shadow: 0 0 8px rgba(239, 68, 68, 0.85); animation: jtSweep 2s ease-in-out infinite alternate; }
     @keyframes jtSweep { 0% { top: 12%; } 100% { top: 86%; } }
     .jt-zoom-row { pointer-events: auto; margin-top: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
-    .jt-zoom-pill { background: rgba(15, 23, 42, 0.72); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 700; width: auto; }
+    .jt-zoom-pill { background: rgba(15, 23, 42, 0.78); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 6px 13px; font-size: 0.84rem; font-weight: 700; width: auto; }
     .jt-zoom-pill.active-zoom { background: #ef4444; color: #ffffff; border-color: #ef4444; }
-    .jt-bottom-panel { position: relative; z-index: 3; background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 65%, rgba(0, 0, 0, 0.65)); padding: 12px 20px calc(env(safe-area-inset-bottom, 12px) + 12px); display: flex; flex-direction: column; gap: 12px; }
-    .jt-status-line { text-align: center; font-size: 0.84rem; color: #fde047; font-weight: 600; min-height: 18px; }
-    .jt-manual-row { display: flex; align-items: center; gap: 8px; max-width: 480px; width: 100%; margin: 0 auto; }
-    .jt-manual-input { flex: 1; background: transparent; border: none; border-bottom: 1.5px solid rgba(255, 255, 255, 0.65); border-radius: 0; color: #ffffff; font-size: 0.98rem; padding: 8px 4px; outline: none; }
-    .jt-manual-ok { width: auto; background: #ef4444; color: #ffffff; padding: 7px 14px; font-size: 0.84rem; border-radius: 6px; }
+    .jt-bottom-panel { position: relative; z-index: 3; background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 65%, rgba(0, 0, 0, 0.65)); padding: 14px 18px calc(env(safe-area-inset-bottom, 14px) + 14px); display: flex; flex-direction: column; gap: 12px; }
+    .jt-status-line { text-align: center; font-size: 0.9rem; color: #fde047; font-weight: 600; min-height: 20px; }
+    .jt-manual-row { display: flex; align-items: center; gap: 8px; max-width: 520px; width: 100%; margin: 0 auto; }
+    .jt-manual-input { flex: 1; background: transparent; border: none; border-bottom: 1.5px solid rgba(255, 255, 255, 0.7); border-radius: 0; color: #ffffff; font-size: 1rem; padding: 8px 4px; outline: none; }
+    .jt-manual-ok { width: auto; background: #ef4444; color: #ffffff; padding: 8px 16px; font-size: 0.9rem; border-radius: 7px; }
     .jt-mode-tabs { display: flex; justify-content: space-around; align-items: center; padding-top: 4px; }
-    .jt-mode-tab { background: transparent; border: none; color: rgba(255, 255, 255, 0.6); font-size: 0.92rem; font-weight: 600; padding: 6px 12px 10px; width: auto; position: relative; border-radius: 0; }
+    .jt-mode-tab { background: transparent; border: none; color: rgba(255, 255, 255, 0.65); font-size: 0.96rem; font-weight: 600; padding: 6px 12px 10px; width: auto; position: relative; border-radius: 0; }
     .jt-mode-tab.active { color: #ffffff; }
-    .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 2px; background: #ffffff; }
+    .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 26px; height: 3px; border-radius: 2px; background: #ffffff; }
 
-    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 8px; }
+    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; margin-bottom: 8px; }
     .preview-img { max-width: 100%; max-height: 360px; border-radius: 8px; margin: 8px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
     .lightbox-modal { display: none; position: fixed; z-index: 4000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
     .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
 
-    #toastBanner { position: fixed; top: 12px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #0f172a; color: #ffffff; padding: 9px 15px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; z-index: 4500; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease; max-width: 92vw; text-align: center; pointer-events: none; }
+    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 10px; font-size: 0.92rem; font-weight: 700; z-index: 4500; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease; max-width: 92vw; text-align: center; pointer-events: none; }
     #toastBanner.show { transform: translateX(-50%) translateY(0); }
     #toastBanner.toast-success { background: #15803d; }
     #toastBanner.toast-warn { background: #b45309; }
     #toastBanner.toast-error { background: #b91c1c; }
 
-    #installBanner { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; color: white; padding: 10px 14px; z-index: 3000; box-shadow: 0 -4px 12px rgba(0,0,0,0.25); align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+    #installBanner { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; color: white; padding: 12px 16px; z-index: 3000; box-shadow: 0 -4px 12px rgba(0,0,0,0.25); align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
     #installBanner.show { display: flex; }
-    #installBanner p { margin: 0; font-size: 0.88rem; flex: 1 1 180px; }
-    #installBanner button { width: auto; padding: 7px 14px; font-size: 0.84rem; background: #16a34a; }
-    #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 5px 8px; font-size: 1.05rem; width: auto; line-height: 1; }
+    #installBanner p { margin: 0; font-size: 0.92rem; flex: 1 1 180px; }
+    #installBanner button { width: auto; padding: 8px 16px; font-size: 0.88rem; background: #16a34a; }
+    #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 6px 10px; font-size: 1.1rem; width: auto; line-height: 1; }
   </style>
 </head>
 <body>
@@ -401,203 +399,197 @@
       <div class="status-cloud">☁️ Sincronización en Tiempo Real Activa</div>
 
       <div class="two-column">
-        <!-- PARTE IZQUIERDA: Buscador, Registro y Respaldo -->
-        <div class="col-stack">
-          <!-- 1. Buscador General -->
-          <div class="card">
-            <h2>🔍 Buscador General</h2>
-            <div class="form-group" style="display: flex; gap: 6px; align-items: center; margin-bottom: 0;">
-              <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
-              <button type="button" class="btn-scan" onclick="handleScanButtonClick('search')">📷 Escanear</button>
-            </div>
-
-            <div id="searchResults" style="display: none; margin-top: 8px;">
-              <div class="stats-container">
-                <div class="stat-box danger"><div>🚨 Anomalías</div><div class="stat-number" id="statAnomalies">0</div></div>
-                <div class="stat-box warning"><div>📦 Resguardos</div><div class="stat-number" id="statPending">0</div></div>
-                <div class="stat-box success"><div>✅ Entregados</div><div class="stat-number" id="statSigned">0</div></div>
-              </div>
-
-              <div id="riskBanner" class="risk-banner" style="display: none;"></div>
-
-              <div class="section-subtitle">📦 Registros Encontrados:</div>
-              <div id="searchResultsBody" class="search-results-list"></div>
-            </div>
+        <!-- 1. Buscador General -->
+        <div class="card">
+          <h2>🔍 Buscador General</h2>
+          <div class="form-group" style="display: flex; gap: 7px; align-items: center; margin-bottom: 0;">
+            <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
+            <button type="button" class="btn-scan" onclick="handleScanButtonClick('search')">📷 Escanear</button>
           </div>
 
-          <!-- 2. Registrar Paquete(s) / Anomalía -->
-          <div class="card" id="registerPackageCard">
-            <details id="registerCollapse" class="section-collapse" open>
-              <summary>➕ Registrar Paquete(s) / Anomalía <span>▾</span></summary>
-              <form id="packageForm" autocomplete="off">
-                <div class="form-group">
-                  <label>Estado del Registro</label>
-                  <select id="status" onchange="toggleAnomalyMode()">
-                    <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
-                    <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
-                    <option value="Entregado">Entregado / Firmado</option>
-                  </select>
-                </div>
+          <div id="searchResults" style="display: none; margin-top: 9px;">
+            <div class="stats-container">
+              <div class="stat-box danger"><div>🚨 Anomalías</div><div class="stat-number" id="statAnomalies">0</div></div>
+              <div class="stat-box warning"><div>📦 Resguardos</div><div class="stat-number" id="statPending">0</div></div>
+              <div class="stat-box success"><div>✅ Entregados</div><div class="stat-number" id="statSigned">0</div></div>
+            </div>
 
-                <div class="form-group">
-                  <label>Teléfono 1 (Principal)</label>
-                  <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
-                  <div id="phoneSuggestions" class="autocomplete-list"></div>
-                </div>
+            <div id="riskBanner" class="risk-banner" style="display: none;"></div>
 
-                <div class="form-group">
-                  <label>Nombre de la persona</label>
-                  <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
-                  <div id="nameSuggestions" class="autocomplete-list"></div>
-                </div>
-
-                <div class="form-group" id="trackingGroup">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; gap: 6px; flex-wrap: wrap;">
-                    <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX + 12 dígitos)</small></label>
-                    <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
-                  </div>
-                  <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
-                  <div id="trackingPreview" style="margin-top: 4px;"></div>
-                </div>
-
-                <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
-                <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
-                <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
-
-                <div class="form-group" id="indefiniteResguardoGroup">
-                  <label class="checkbox-container">
-                    <input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
-                  </label>
-                </div>
-
-                <div class="form-group" id="anomalyGroup" style="display: none;">
-                  <label>Motivo de Anomalía</label>
-                  <select id="anomalyReasonSelect" onchange="checkCustomReason()" style="margin-bottom: 5px;">
-                    <option value="No pasó a recoger el primer día">No pasó a recoger el primer día</option>
-                    <option value="Prometió pasar mañana">Prometió pasar mañana</option>
-                    <option value="Fuera de la ciudad">Fuera de la ciudad</option>
-                    <option value="No contesta llamadas / WhatsApp">No contesta llamadas / WhatsApp</option>
-                    <option value="OTRO">Otro motivo (Escribir abajo)</option>
-                  </select>
-                  <input type="text" id="anomalyNote" placeholder="Escribe el motivo..." style="display: none;">
-                </div>
-
-                <div class="form-group"><label>Foto de Evidencia (Galería o Cámara)</label><input type="file" id="evidencePhoto" accept="image/*"></div>
-                <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
-                <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
-              </form>
-            </details>
-          </div>
-
-          <!-- 3. Cargar Respaldo (Plegable) -->
-          <div class="card">
-            <details class="section-collapse">
-              <summary>📤 Cargar Respaldo Guardado <span>▾</span></summary>
-              <button type="button" class="btn-restore" onclick="document.getElementById('fileInput').click()">Subir archivo .json a la Nube</button>
-              <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importDataToFirebase(event)">
-            </details>
+            <div class="section-subtitle">📦 Registros Encontrados:</div>
+            <div id="searchResultsBody" class="search-results-list"></div>
           </div>
         </div>
 
-        <!-- PARTE DERECHA: Inventario/Auditoría, Paquetes Activos y Reporte -->
-        <div class="col-stack">
-          <!-- 4. Control de Inventario / Auditoría Física -->
-          <div class="card" style="border-left: 4px solid #0284c7;">
-            <h2>🔍 Control de Inventario / Auditoría Física</h2>
-            <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 6px;">
-              Solo se toman guías con formato <strong>JMX + 12 dígitos</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
-            </p>
-
-            <div class="form-group" style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
-              <input type="text" id="inventoryScanInput" style="flex: 1 1 150px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
-              <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
-              <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 7px 11px; background-color: #0284c7; border-radius: 7px; font-size: 0.85rem; white-space: nowrap;">➕ Agregar</button>
-            </div>
-
-            <div id="unregisteredScanAlert" class="scan-alert-box"></div>
-
-            <div style="display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap;">
-              <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.84rem; padding: 7px 9px; width: auto; flex: 1 1 110px;">📋 Copiar Guías</button>
-              <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.84rem; padding: 7px 9px; width: auto; flex: 1 1 110px;">📥 Pegar Bloque</button>
-            </div>
-
-            <div id="scannedChipsContainer" style="margin-bottom: 6px; min-height: 32px; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 7px; background: #f8fafc;">
-              <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
-            </div>
-
-            <div style="display: flex; gap: 5px;">
-              <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary); flex: 1;">📋 Comparar con Sistema</button>
-              <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 8px 12px;">Limpiar</button>
-            </div>
-
-            <div id="auditResults" style="display: none; margin-top: 8px;">
-              <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 7px 9px; border-radius: 7px; margin-bottom: 6px;">
-                <strong style="color: #166534; font-size: 0.88rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
+        <!-- 2. Registrar Paquete(s) / Anomalía -->
+        <div class="card" id="registerPackageCard">
+          <details id="registerCollapse" class="section-collapse" open>
+            <summary>➕ Registrar Paquete(s) / Anomalía <span>▾</span></summary>
+            <form id="packageForm" autocomplete="off">
+              <div class="form-group">
+                <label>Estado del Registro</label>
+                <select id="status" onchange="toggleAnomalyMode()">
+                  <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
+                  <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
+                  <option value="Entregado">Entregado / Firmado</option>
+                </select>
               </div>
 
-              <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 8px;">
-                <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">❓ Escaneados en Físico pero NO Registrados en Sistema:</div>
-                <div class="table-wrap-no-scroll" style="max-height: 170px; overflow-y: auto;">
-                  <table>
-                    <thead><tr><th>Guía Escaneada</th><th>Estado</th><th>Acción Rápida</th></tr></thead>
-                    <tbody id="unregisteredAuditTableBody"></tbody>
-                  </table>
-                </div>
+              <div class="form-group">
+                <label>Teléfono 1 (Principal)</label>
+                <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
+                <div id="phoneSuggestions" class="autocomplete-list"></div>
               </div>
 
-              <div id="missingAuditContainer" style="display: none;">
-                <div class="section-subtitle" style="border-left-color: #dc2626; color: #991b1b; display: flex; justify-content: space-between; align-items: center;">
-                  <span>⚠️ Paquetes Faltantes en Físico:</span>
-                  <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 7px; border-radius: 10px; font-size: 0.76rem;">0</span>
-                </div>
-                <div class="table-wrap-no-scroll" style="max-height: 190px; overflow-y: auto;">
-                  <table>
-                    <thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead>
-                    <tbody id="missingAuditTableBody"></tbody>
-                  </table>
-                </div>
+              <div class="form-group">
+                <label>Nombre de la persona</label>
+                <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
+                <div id="nameSuggestions" class="autocomplete-list"></div>
               </div>
-            </div>
+
+              <div class="form-group" id="trackingGroup">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
+                  <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX + 12 dígitos)</small></label>
+                  <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
+                </div>
+                <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
+                <div id="trackingPreview" style="margin-top: 4px;"></div>
+              </div>
+
+              <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
+              <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
+              <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
+
+              <div class="form-group" id="indefiniteResguardoGroup">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
+                </label>
+              </div>
+
+              <div class="form-group" id="anomalyGroup" style="display: none;">
+                <label>Motivo de Anomalía</label>
+                <select id="anomalyReasonSelect" onchange="checkCustomReason()" style="margin-bottom: 5px;">
+                  <option value="No pasó a recoger el primer día">No pasó a recoger el primer día</option>
+                  <option value="Prometió pasar mañana">Prometió pasar mañana</option>
+                  <option value="Fuera de la ciudad">Fuera de la ciudad</option>
+                  <option value="No contesta llamadas / WhatsApp">No contesta llamadas / WhatsApp</option>
+                  <option value="OTRO">Otro motivo (Escribir abajo)</option>
+                </select>
+                <input type="text" id="anomalyNote" placeholder="Escribe el motivo..." style="display: none;">
+              </div>
+
+              <div class="form-group"><label>Foto de Evidencia (Galería o Cámara)</label><input type="file" id="evidencePhoto" accept="image/*"></div>
+              <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
+              <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
+            </form>
+          </details>
+        </div>
+
+        <!-- 3. Cargar Respaldo (Plegable) -->
+        <div class="card">
+          <details class="section-collapse">
+            <summary>📤 Cargar Respaldo Guardado <span>▾</span></summary>
+            <button type="button" class="btn-restore" onclick="document.getElementById('fileInput').click()">Subir archivo .json a la Nube</button>
+            <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importDataToFirebase(event)">
+          </details>
+        </div>
+
+        <!-- 4. Control de Inventario / Auditoría Física -->
+        <div class="card" style="border-left: 5px solid #0284c7;">
+          <h2>🔍 Control de Inventario / Auditoría Física</h2>
+          <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 7px;">
+            Solo se toman guías con formato <strong>JMX + 12 dígitos</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
+          </p>
+
+          <div class="form-group" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <input type="text" id="inventoryScanInput" style="flex: 1 1 160px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
+            <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
+            <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.9rem; white-space: nowrap;">➕ Agregar</button>
           </div>
 
-          <!-- 5. Paquetes Activos en Resguardo (Vista de Tarjetas) -->
-          <div class="card">
-            <h2>
-              <span>📋 Paquetes Activos en Resguardo</span>
-              <div class="section-header-right">
-                <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
-                <span style="background: #2563eb; color: white; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem;" id="activeResguardoCount">Total: 0</span>
-              </div>
-            </h2>
-            <div id="generalCardsContainer" class="pkg-cards-list"></div>
+          <div id="unregisteredScanAlert" class="scan-alert-box"></div>
+
+          <div style="display: flex; gap: 6px; margin-bottom: 7px; flex-wrap: wrap;">
+            <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.9rem; padding: 8px 10px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
+            <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.9rem; padding: 8px 10px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
           </div>
 
-          <!-- 6. Reporte e Histórico (Plegable) -->
-          <div class="card">
-            <details class="section-collapse">
-              <summary>📊 Reporte e Histórico Entregados por Cliente <span>▾</span></summary>
-              <div class="report-filters">
-                <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
-                <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
-                <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
-              </div>
-              <div id="reportSummary" style="font-weight: 700; margin-bottom: 6px; color: #1e3a8a; font-size: 0.86rem; overflow-wrap: anywhere;"></div>
-              <div class="table-wrap-no-scroll">
+          <div id="scannedChipsContainer" style="margin-bottom: 7px; min-height: 36px; border: 1px dashed #cbd5e1; padding: 7px; border-radius: 8px; background: #f8fafc;">
+            <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
+          </div>
+
+          <div style="display: flex; gap: 6px;">
+            <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary); flex: 1;">📋 Comparar con Sistema</button>
+            <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 9px 14px;">Limpiar</button>
+          </div>
+
+          <div id="auditResults" style="display: none; margin-top: 9px;">
+            <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 8px 10px; border-radius: 8px; margin-bottom: 7px;">
+              <strong style="color: #166534; font-size: 0.94rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
+            </div>
+
+            <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 9px;">
+              <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">❓ Escaneados en Físico pero NO Registrados en Sistema:</div>
+              <div class="table-wrap-no-scroll" style="max-height: 180px; overflow-y: auto;">
                 <table>
-                  <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Entrega</th><th>Evidencia</th></tr></thead>
-                  <tbody id="reportTableBody">
-                    <tr><td colspan="4" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>
-                  </tbody>
+                  <thead><tr><th>Guía Escaneada</th><th>Estado</th><th>Acción Rápida</th></tr></thead>
+                  <tbody id="unregisteredAuditTableBody"></tbody>
                 </table>
               </div>
-            </details>
+            </div>
+
+            <div id="missingAuditContainer" style="display: none;">
+              <div class="section-subtitle" style="border-left-color: #dc2626; color: #991b1b; display: flex; justify-content: space-between; align-items: center;">
+                <span>⚠️ Paquetes Faltantes en Físico:</span>
+                <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.82rem;">0</span>
+              </div>
+              <div class="table-wrap-no-scroll" style="max-height: 200px; overflow-y: auto;">
+                <table>
+                  <thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead>
+                  <tbody id="missingAuditTableBody"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <!-- 5. Paquetes Activos en Resguardo (Vista de Tarjetas) -->
+        <div class="card">
+          <h2>
+            <span>📋 Paquetes Activos en Resguardo</span>
+            <div class="section-header-right">
+              <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
+              <span style="background: #2563eb; color: white; padding: 3px 9px; border-radius: 999px; font-size: 0.86rem;" id="activeResguardoCount">Total: 0</span>
+            </div>
+          </h2>
+          <div id="generalCardsContainer" class="pkg-cards-list"></div>
+        </div>
+
+        <!-- 6. Reporte e Histórico (Plegable) -->
+        <div class="card">
+          <details class="section-collapse">
+            <summary>📊 Reporte e Histórico Entregados por Cliente <span>▾</span></summary>
+            <div class="report-filters">
+              <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
+              <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
+              <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
+            </div>
+            <div id="reportSummary" style="font-weight: 700; margin-bottom: 7px; color: #1e3a8a; font-size: 0.92rem; overflow-wrap: anywhere;"></div>
+            <div class="table-wrap-no-scroll">
+              <table>
+                <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Entrega</th><th>Evidencia</th></tr></thead>
+                <tbody id="reportTableBody">
+                  <tr><td colspan="4" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Escáner Estilo J&T -->
+  <!-- Escáner Pantalla Completa -->
   <div id="scannerModal" class="jt-scanner-screen">
     <video id="scannerVideo" class="jt-scanner-video" playsinline muted></video>
     <canvas id="scannerWorkCanvas" style="display: none;"></canvas>
@@ -743,11 +735,11 @@
     let zxingCanvasReader = null;
     let nativeBarcodeDetector = null;
     let fastScanLoopId = null;
+    let activeStream = null;
     let activeVideoTrack = null;
     let torchEnabled = false;
     let scannerTarget = null;
     let scannerBatchMode = false;
-    let browserFullScreenMode = false;
     let activeDeliverPhotoInput = null;
     let isDeliveringInProgress = false;
     let lastScannedValue = '';
@@ -781,16 +773,7 @@
     window.addEventListener('appinstalled', () => {
       sessionStorage.setItem('installBannerDismissed', '1');
       installBanner.classList.remove('show');
-      syncLayoutModeClass();
     });
-
-    function isRunningAsInstalledApp() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone === true;
-    }
-
-    function syncLayoutModeClass() {
-      document.body.classList.toggle('is-pwa-app', isRunningAsInstalledApp());
-    }
 
     function loadCachedPackagesInstantly() {
       try {
@@ -814,9 +797,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      syncLayoutModeClass();
-      window.addEventListener('resize', syncLayoutModeClass);
-
       setCurrentDate();
       setDefaultReportDates();
       loadCachedPackagesInstantly();
@@ -849,7 +829,7 @@
     });
 
     function handleScanButtonClick(target) {
-      openBarcodeScanner(target, { fullScreenBrowserMode: !isRunningAsInstalledApp() });
+      openBarcodeScanner(target);
     }
 
     function fallbackCopyText(text, onSuccess) {
@@ -921,7 +901,7 @@
       void el.offsetWidth;
       el.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2400);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function extractStrictJmxCode(rawText) {
@@ -1085,26 +1065,50 @@
 
     function stopHighSensitivityLoop() { if (fastScanLoopId) { clearInterval(fastScanLoopId); fastScanLoopId = null; } }
 
+    async function applyTorchConstraint(track, enable) {
+      if (!track) return false;
+      try {
+        await track.applyConstraints({ advanced: [{ torch: enable }] });
+        return true;
+      } catch (e) {}
+      try {
+        if (typeof ImageCapture !== 'undefined') {
+          const ic = new ImageCapture(track);
+          const photoCaps = await ic.getPhotoCapabilities();
+          if (photoCaps && Array.isArray(photoCaps.fillLightMode) && photoCaps.fillLightMode.includes('torch')) {
+            await ic.setOptions({ fillLightMode: enable ? 'torch' : 'off' });
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
     async function toggleTorch() {
       const torchBtn = document.getElementById('torchBtn');
-      if (!activeVideoTrack) return;
-      try {
-        const caps = activeVideoTrack.getCapabilities ? activeVideoTrack.getCapabilities() : {};
-        if (!caps.torch) { showToast('Linterna no disponible', 'warn'); return; }
-        torchEnabled = !torchEnabled;
-        await activeVideoTrack.applyConstraints({ advanced: [{ torch: torchEnabled }] });
-        torchBtn.classList.toggle('flash-on', torchEnabled);
-      } catch (e) { torchEnabled = false; torchBtn.classList.remove('flash-on'); }
+      const statusEl = document.getElementById('scannerStatus');
+      let track = activeVideoTrack || (activeStream && activeStream.getVideoTracks ? activeStream.getVideoTracks()[0] : null);
+      if (!track) {
+        showToast('Cámara aún no lista', 'warn');
+        return;
+      }
+      const nextState = !torchEnabled;
+      const ok = await applyTorchConstraint(track, nextState);
+      if (!ok) {
+        torchEnabled = false;
+        torchBtn.classList.remove('flash-on');
+        if (statusEl) statusEl.textContent = 'Flash bloqueado por el navegador en este lente';
+        showToast('No se pudo activar el flash en este lente', 'warn');
+        return;
+      }
+      torchEnabled = nextState;
+      torchBtn.classList.toggle('flash-on', torchEnabled);
+      if (statusEl) statusEl.textContent = torchEnabled ? '⚡ Flash encendido' : 'Flash apagado';
     }
 
-    async function requestFullScreenView(el) {
-      try { if (el.requestFullscreen && !document.fullscreenElement) await el.requestFullscreen(); } catch (e) {}
-    }
-
-    async function openBarcodeScanner(target, options = {}) {
+    async function openBarcodeScanner(target) {
       scannerTarget = target;
-      browserFullScreenMode = !!options.fullScreenBrowserMode;
-      lastScannedValue = ''; lastScannedTime = 0; torchEnabled = false; activeVideoTrack = null;
+      lastScannedValue = ''; lastScannedTime = 0; torchEnabled = false; activeVideoTrack = null; activeStream = null;
       const modal = document.getElementById('scannerModal');
       const statusEl = document.getElementById('scannerStatus');
       const titleEl = document.getElementById('scannerModalTitle');
@@ -1113,35 +1117,63 @@
       document.getElementById('jtManualCodeInput').value = '';
       titleEl.textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
       setScannerBatchMode(target === 'inventory');
-      modal.classList.toggle('browser-fullscreen', browserFullScreenMode);
       modal.classList.add('active');
-      if (browserFullScreenMode) await requestFullScreenView(modal);
+
       nativeBarcodeDetector = await initNativeDetectorIfAvailable();
       if (typeof ZXing !== 'undefined') { zxingCanvasReader = new ZXing.MultiFormatReader(); zxingCanvasReader.setHints(buildZxingHints()); }
+
       try {
         if (codeReader) { try { codeReader.reset(); } catch (e) {} }
         if (typeof ZXing !== 'undefined') codeReader = createFastReader();
-        const constraints = { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: { ideal: 'continuous' } } };
-        if (codeReader) await codeReader.decodeFromConstraints(constraints, 'scannerVideo', (r) => { if (r && r.getText()) handleDetectedBarcodeText(r.getText()); });
-        if (videoEl && videoEl.srcObject) {
-          const tracks = videoEl.srcObject.getVideoTracks();
-          if (tracks && tracks.length > 0) { activeVideoTrack = tracks[0]; await setCameraZoom(1.6); }
+
+        let stream = null;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { facingMode: { exact: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+          });
+        } catch (e) {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+          });
+        }
+
+        activeStream = stream;
+        videoEl.srcObject = stream;
+        await videoEl.play();
+        const tracks = stream.getVideoTracks();
+        if (tracks && tracks.length > 0) {
+          activeVideoTrack = tracks[0];
+          await setCameraZoom(1.6);
+        }
+
+        if (codeReader) {
+          codeReader.decodeFromStream(stream, videoEl, (r) => {
+            if (r && r.getText()) handleDetectedBarcodeText(r.getText());
+          }).catch(() => {});
         }
         startHighSensitivityLoop(videoEl);
         statusEl.textContent = 'Coloca el código dentro del cuadro rojo';
-      } catch (error) { statusEl.textContent = 'No se pudo acceder a la cámara.'; }
+      } catch (error) {
+        statusEl.textContent = 'No se pudo acceder a la cámara.';
+      }
     }
 
     function closeBarcodeScanner() {
       stopHighSensitivityLoop();
       if (codeReader) { try { codeReader.reset(); } catch (e) {} }
       const videoEl = document.getElementById('scannerVideo');
-      if (videoEl && videoEl.srcObject) { try { videoEl.srcObject.getTracks().forEach(t => t.stop()); } catch (e) {} videoEl.srcObject = null; }
-      activeVideoTrack = null; torchEnabled = false;
-      const modal = document.getElementById('scannerModal');
-      modal.classList.remove('active'); modal.classList.remove('browser-fullscreen');
-      if (browserFullScreenMode && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-      browserFullScreenMode = false; scannerTarget = null;
+      if (activeStream) {
+        try { activeStream.getTracks().forEach(t => { try { t.applyConstraints({ advanced: [{ torch: false }] }); } catch (e) {} t.stop(); }); } catch (e) {}
+      }
+      if (videoEl && videoEl.srcObject) {
+        try { videoEl.srcObject.getTracks().forEach(t => t.stop()); } catch (e) {}
+        videoEl.srcObject = null;
+      }
+      activeStream = null; activeVideoTrack = null; torchEnabled = false;
+      document.getElementById('scannerModal').classList.remove('active');
+      scannerTarget = null;
     }
 
     function saveInventoryToLocalStorage() { localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings))); }
