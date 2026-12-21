@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <title>Control de Paquetes y Reincidencias</title>
 
-  <!-- PWA y Logotipo Oficial -->
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
@@ -15,10 +14,8 @@
   <meta name="apple-mobile-web-app-title" content="Control Paquetes">
   <meta name="theme-color" content="#2563eb">
 
-  <!-- Firebase JS SDK (Compat) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-  <!-- ZXing Barcode/QR Scanner -->
   <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
   <style>
     :root {
@@ -26,15 +23,16 @@
       --primary-hover: #1d4ed8;
       --bg: #eef2f6;
       --card-bg: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --border: #cbd5e1;
       --success: #16a34a;
       --warning: #d97706;
       --danger: #dc2626;
+      --ui-zoom: 1.22;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html { font-size: 16px; overflow-x: hidden; max-width: 100%; }
+    html { font-size: 20px; overflow-x: hidden; max-width: 100%; }
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -42,56 +40,43 @@
       width: 100%;
       max-width: 100%;
       margin: 0;
-      padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 64px);
-      line-height: 1.28;
+      padding-bottom: calc(env(safe-area-inset-bottom, 14px) + 78px);
+      line-height: 1.32;
       overflow-x: hidden;
     }
 
-    #appViewport,
-    #appStage {
+    #appViewport, #appStage {
       width: 100%;
       max-width: 100%;
       margin: 0;
       overflow-x: hidden;
+      zoom: var(--ui-zoom);
     }
 
-    .top-bar-strip {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 8px 10px;
-    }
-    .app-header { display: flex; align-items: center; gap: 6px; margin-bottom: 1px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 1.5rem; height: 1.5rem; object-fit: contain; border-radius: 4px; }
-    h1 { color: #0f172a; font-size: 1.12rem; text-align: center; overflow-wrap: anywhere; }
-    .status-cloud { font-size: 0.78rem; text-align: center; color: #16a34a; font-weight: 700; }
+    .top-bar-strip { background: #ffffff; border-bottom: 1px solid var(--border); padding: 10px 12px; }
+    .app-header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
+    .app-logo { width: 1.7rem; height: 1.7rem; object-fit: contain; border-radius: 5px; }
+    h1 { color: #0f172a; font-size: 1.22rem; text-align: center; }
+    .status-cloud { font-size: 0.86rem; text-align: center; color: #16a34a; font-weight: 700; }
 
-    /* Columna única pegada de borde a borde, sin espacio central */
-    .two-column {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-      padding: 6px 0;
-    }
-    .col-stack { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .two-column { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 6px 0; }
+    .col-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 
     .card {
       background: var(--card-bg);
-      border-radius: 3px;
-      padding: 9px 10px;
+      border-radius: 4px;
+      padding: 12px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      border-left: none;
-      border-right: none;
       width: 100%;
       overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.03rem;
-      margin-bottom: 7px;
+      font-size: 1.15rem;
+      margin-bottom: 9px;
       color: #0f172a;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 5px;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -99,293 +84,198 @@
       gap: 6px;
     }
 
-    .section-header-right { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .section-header-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .btn-jump-register {
-      background-color: #16a34a;
-      color: #ffffff;
-      width: auto;
-      padding: 4px 10px;
-      font-size: 0.82rem;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      white-space: nowrap;
+      background-color: #16a34a; color: #ffffff; width: auto;
+      padding: 6px 12px; font-size: 0.9rem; border-radius: 5px;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-    .btn-jump-register:hover { background-color: #15803d; }
 
     details.section-collapse > summary {
-      list-style: none;
-      cursor: pointer;
-      font-size: 1.03rem;
-      font-weight: 700;
-      color: #0f172a;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
+      list-style: none; cursor: pointer; font-size: 1.14rem; font-weight: 700; color: #0f172a;
+      display: flex; justify-content: space-between; align-items: center; user-select: none;
     }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
-    details.section-collapse[open] > summary {
-      margin-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 5px;
-    }
+    details.section-collapse[open] > summary { margin-bottom: 10px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px; }
 
-    .form-group { margin-bottom: 7px; position: relative; min-width: 0; }
-    label { display: block; font-weight: 600; margin-bottom: 3px; font-size: 0.9rem; color: #334155; }
+    .form-group { margin-bottom: 9px; position: relative; min-width: 0; }
+    label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.98rem; color: #1e293b; }
     input, select, textarea {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      padding: 8px 9px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      font-size: 0.96rem;
-      outline: none;
-      background: #fff;
-      color: #0f172a;
+      width: 100%; max-width: 100%; min-width: 0;
+      padding: 10px 11px; border: 1.5px solid #94a3b8; border-radius: 6px;
+      font-size: 1.04rem; outline: none; background: #fff; color: #0f172a;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 52px; }
+    textarea { resize: vertical; min-height: 64px; }
 
     button {
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      padding: 8px 11px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 600;
-      width: 100%;
-      font-size: 0.94rem;
+      background-color: var(--primary); color: white; border: none;
+      padding: 10px 13px; border-radius: 6px; cursor: pointer;
+      font-weight: 700; width: 100%; font-size: 1.02rem;
     }
-    button:hover { background-color: var(--primary-hover); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-scan {
-      background-color: #0f766e;
-      padding: 8px 11px;
-      font-size: 0.86rem;
-      width: auto;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background-color: #0f766e; padding: 10px 13px; font-size: 0.95rem;
+      width: auto; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .btn-scan:hover { background-color: #115e59; }
+    .btn-action { padding: 8px 13px; font-size: 0.95rem; width: auto; background-color: var(--success); border-radius: 6px; }
+    .btn-edit { background-color: #0284c7; padding: 8px 13px; font-size: 0.95rem; width: auto; border-radius: 6px; }
+    .btn-delete { background-color: var(--danger); padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
+    .btn-photo { background-color: #8b5cf6; padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
+    .btn-upload-photo { background-color: #0284c7; padding: 8px 13px; font-size: 0.95rem; width: auto; color: white; border-radius: 6px; }
+    .btn-restore { background-color: #0284c7; padding: 11px 13px; font-size: 1rem; border-radius: 6px; }
 
-    .photo-picker-row { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
-    .btn-camera-pick { background-color: #0284c7; padding: 8px 10px; font-size: 0.9rem; flex: 1 1 120px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-    .btn-gallery-pick { background-color: #7c3aed; padding: 8px 10px; font-size: 0.9rem; flex: 1 1 120px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-    .photo-selected-status { font-size: 0.84rem; color: #15803d; font-weight: 600; margin-top: 4px; display: none; overflow-wrap: anywhere; }
-
-    .btn-action { padding: 5px 10px; font-size: 0.86rem; width: auto; background-color: var(--success); border-radius: 4px; }
-    .btn-action:hover { background-color: #15803d; }
-    .btn-edit { background-color: #0284c7; padding: 5px 10px; font-size: 0.86rem; width: auto; border-radius: 4px; }
-    .btn-edit:hover { background-color: #0369a1; }
-    .btn-delete { background-color: var(--danger); padding: 5px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 4px; cursor: pointer; border: none; }
-    .btn-photo { background-color: #8b5cf6; padding: 5px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 4px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; text-decoration: none; border: none; }
-    .btn-upload-photo { background-color: #0284c7; padding: 5px 10px; font-size: 0.86rem; width: auto; color: white; border-radius: 4px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: none; }
-    .btn-restore { background-color: #0284c7; padding: 9px 11px; font-size: 0.92rem; border-radius: 4px; }
-
-    .scan-alert-box {
-      display: none;
-      padding: 7px 9px;
-      border-radius: 4px;
-      margin-bottom: 6px;
-      font-size: 0.88rem;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      color: #991b1b;
-    }
-    .scan-alert-box.show { display: flex; }
-    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 5px 10px; font-size: 0.82rem; border-radius: 4px; white-space: nowrap; }
-
-    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 7px; }
-    .stat-box { padding: 7px 4px; border-radius: 4px; text-align: center; font-size: 0.82rem; font-weight: 700; min-width: 0; }
-    .stat-box.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .stat-box.warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
-    .stat-box.success { background: #dcfce7; color: #14532d; border: 1px solid #bbf7d0; }
-    .stat-number { font-size: 1.18rem; font-weight: 800; margin-top: 1px; }
-
-    .risk-banner { padding: 7px 9px; border-radius: 4px; font-size: 0.88rem; font-weight: 700; margin-bottom: 7px; text-align: center; overflow-wrap: anywhere; line-height: 1.25; }
-    .risk-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
-    .search-results-list { display: flex; flex-direction: column; gap: 5px; max-height: 440px; overflow-y: auto; overflow-x: hidden; }
-    .search-item-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
-    .search-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
-    .search-item-client { font-size: 1rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
-    .search-item-dates { font-size: 0.84rem; color: #475569; line-height: 1.25; overflow-wrap: anywhere; }
-    .search-item-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 4px; border-top: 1px dashed #cbd5e1; }
-
-    .pkg-cards-list { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 7px; width: 100%; }
     .pkg-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #94a3b8;
-      border-radius: 3px;
-      padding: 8px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      width: 100%;
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-left: 6px solid #64748b;
+      border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 6px; width: 100%;
     }
-    .pkg-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #bbf7d0; }
-    .pkg-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fef08a; }
-    .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fed7aa; }
-    .pkg-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fecaca; }
+    .pkg-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
+    .pkg-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
+    .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
+    .pkg-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fca5a5; }
 
-    .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .pkg-card-id-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
-    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 700; padding: 1px 6px; border-radius: 3px; font-size: 0.82rem; }
+    .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pkg-number { display: inline-block; background: #0f172a; color: #ffffff; font-weight: 800; padding: 3px 8px; border-radius: 4px; font-size: 0.92rem; }
     .pkg-tracking-pill {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: #0f172a;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 1px 7px;
-      border-radius: 4px;
-      cursor: pointer;
-      user-select: none;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      word-break: break-all;
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800; font-size: 0.98rem; color: #0f172a; background: #ffffff;
+      border: 1.5px solid #94a3b8; padding: 3px 9px; border-radius: 5px; cursor: pointer;
+      overflow-wrap: anywhere; word-break: break-all;
     }
-    .pkg-client-name { font-size: 1.02rem; font-weight: 700; color: #0f172a; line-height: 1.2; overflow-wrap: anywhere; }
-    .pkg-meta-line { font-size: 0.88rem; color: #475569; line-height: 1.24; overflow-wrap: anywhere; }
-    .client-stats { font-size: 0.83rem; font-weight: 600; color: #334155; display: block; margin-top: 1px; overflow-wrap: anywhere; }
+    .pkg-client-name { font-size: 1.18rem; font-weight: 800; color: #0f172a; line-height: 1.24; overflow-wrap: anywhere; }
+    .pkg-meta-line { font-size: 0.98rem; color: #334155; line-height: 1.3; overflow-wrap: anywhere; }
+    .client-stats { font-size: 0.92rem; font-weight: 700; color: #1e293b; display: block; margin-top: 3px; }
 
     .pkg-card-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      padding-top: 4px;
-      border-top: 1px dashed rgba(100, 116, 139, 0.22);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding-top: 7px; border-top: 1px dashed rgba(100, 116, 139, 0.35);
     }
-    .pkg-card-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .pkg-card-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 
-    .table-wrap-no-scroll { width: 100%; max-width: 100%; overflow-x: hidden; }
-    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 0.86rem; table-layout: fixed; }
-    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
-    th { background-color: #f8fafc; color: #64748b; font-size: 0.82rem; }
-
-    .day-badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; display: inline-block; white-space: nowrap; }
+    .day-badge { padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; }
     .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
-
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; display: inline-block; white-space: nowrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.88rem; font-weight: 800; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
     .badge-anomalia { background: #fee2e2; color: #991b1b; }
-    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 3px 9px; border-radius: 999px; font-size: 0.86rem; font-weight: 800; }
 
-    .empty-message { text-align: center; color: #94a3b8; padding: 12px; font-size: 0.92rem; }
-    .section-subtitle { font-size: 0.94rem; font-weight: 700; margin-top: 6px; margin-bottom: 5px; color: #334155; border-left: 3px solid var(--primary); padding-left: 6px; overflow-wrap: anywhere; }
+    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .stat-box { padding: 8px 5px; border-radius: 5px; text-align: center; font-size: 0.9rem; font-weight: 700; }
+    .stat-box.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .stat-box.warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+    .stat-box.success { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .stat-number { font-size: 1.3rem; font-weight: 800; }
 
-    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 4px; font-size: 0.82rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .risk-banner { padding: 9px 11px; border-radius: 5px; font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; text-align: center; }
+    .risk-low { background: #dcfce7; color: #166534; }
+    .risk-medium { background: #fef3c7; color: #92400e; }
+    .risk-high { background: #fee2e2; color: #991b1b; }
+
+    .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 460px; overflow-y: auto; }
+    .search-item-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+
+    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 9px; border-radius: 5px; font-size: 0.9rem; font-weight: 700; margin: 2px; word-break: break-all; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .inventory-chip .remove-chip { cursor: pointer; margin-left: 4px; color: #dc2626; font-weight: 700; }
-    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 4px; font-size: 0.82rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 4px 9px; border-radius: 5px; font-size: 0.9rem; font-weight: 700; margin: 2px; word-break: break-all; }
+    .scan-alert-box { display: none; padding: 9px 11px; border-radius: 5px; margin-bottom: 7px; font-size: 0.96rem; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .scan-alert-box.show { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-quick-register { background-color: #dc2626; color: #fff; width: auto; padding: 7px 12px; font-size: 0.9rem; border-radius: 5px; }
 
-    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 4px 4px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 150px; overflow-y: auto; z-index: 2000; display: none; }
-    .autocomplete-item { padding: 8px 10px; cursor: pointer; font-size: 0.92rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
-    .checkbox-container { display: flex; align-items: center; gap: 6px; cursor: pointer; margin-top: 2px; font-size: 0.9rem; font-weight: 700; color: #1e3a8a; }
-    .checkbox-container input { width: auto; cursor: pointer; }
+    .table-wrap-no-scroll { width: 100%; overflow-x: hidden; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.94rem; table-layout: fixed; }
+    th, td { text-align: left; padding: 7px 5px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 
-    .highlight-card { animation: highlightAnim 2.2s ease-out; }
-    @keyframes highlightAnim {
-      0% { box-shadow: 0 0 0 4px #facc15; }
-      60% { box-shadow: 0 0 0 4px #facc15; }
-      100% { box-shadow: none; }
-    }
+    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--border); z-index: 2000; display: none; max-height: 170px; overflow-y: auto; }
+    .autocomplete-item { padding: 10px 11px; cursor: pointer; font-size: 0.98rem; border-bottom: 1px solid #f1f5f9; }
+    .checkbox-container { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; font-weight: 700; color: #1e3a8a; }
+    .checkbox-container input { width: auto; }
 
-    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 10px; }
-    .modal-content { background-color: white; padding: 14px; border-radius: 6px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
-    .modal-header { font-size: 1.06rem; font-weight: 700; margin-bottom: 10px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .modal-actions { display: flex; gap: 7px; margin-top: 10px; }
+    .modal { display: none; position: fixed; z-index: 1000; inset: 0; background-color: rgba(0,0,0,0.55); justify-content: center; align-items: center; padding: 10px; }
+    .modal-content { background: #fff; padding: 16px; border-radius: 8px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { font-size: 1.16rem; font-weight: 800; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .btn-cancel { background-color: #64748b; }
 
-    /* Escáner SIEMPRE en pantalla completa */
+    /* Escáner pantalla completa con textos grandes y controles táctiles amplios */
     .jt-scanner-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      max-width: none;
-      max-height: none;
-      border-radius: 0;
-      transform: none;
-      background: #000000;
-      z-index: 3600;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+      display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      background: #000000; z-index: 3600; flex-direction: column; justify-content: space-between; overflow: hidden;
     }
     .jt-scanner-screen.active { display: flex; }
     .jt-scanner-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000000; }
-    .jt-top-bar { position: relative; z-index: 3; padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px 12px; background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #ffffff; }
-    .jt-top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .jt-back-btn { background: transparent; border: none; color: #ffffff; font-size: 1.65rem; line-height: 1; padding: 4px 8px; width: auto; cursor: pointer; }
-    .jt-top-title { font-size: 1.12rem; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .jt-flash-btn { width: 46px; height: 46px; min-width: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255,255,255,0.28); color: #ffffff; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
-    .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.85); }
+
+    .jt-top-bar {
+      position: relative; z-index: 3;
+      padding: calc(env(safe-area-inset-top, 12px) + 14px) 16px 14px;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff;
+    }
+    .jt-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .jt-back-btn { background: transparent; color: #ffffff; font-size: 2rem; line-height: 1; padding: 4px 8px; width: auto; }
+    .jt-top-title { font-size: 1.45rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .jt-top-actions { display: flex; align-items: center; gap: 8px; }
+    .jt-lens-btn {
+      background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.35);
+      color: #fff; border-radius: 999px; padding: 8px 12px; font-size: 0.95rem; font-weight: 800; width: auto; white-space: nowrap;
+    }
+    .jt-flash-btn {
+      width: 56px; height: 56px; min-width: 56px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255,255,255,0.4);
+      color: #ffffff; font-size: 1.65rem; display: flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 18px rgba(250, 204, 21, 0.95); }
+
     .jt-scan-area-wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 16px; pointer-events: none; }
-    .jt-viewfinder { position: relative; width: 92%; max-width: 540px; height: 240px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.48); background: transparent; }
-    .jt-corner { position: absolute; width: 36px; height: 30px; border-color: #ef4444; border-style: solid; }
-    .jt-corner.tl { top: 0; left: 0; border-width: 4px 0 0 4px; }
-    .jt-corner.tr { top: 0; right: 0; border-width: 4px 4px 0 0; }
-    .jt-corner.bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; }
-    .jt-corner.br { bottom: 0; right: 0; border-width: 0 4px 4px 0; }
-    .jt-scan-beam { position: absolute; left: 6px; right: 6px; top: 12%; height: 2px; background: linear-gradient(90deg, transparent, #ef4444, transparent); box-shadow: 0 0 8px rgba(239, 68, 68, 0.85); animation: jtSweep 2s ease-in-out infinite alternate; }
+    .jt-viewfinder { position: relative; width: 94%; max-width: 560px; height: 250px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45); }
+    .jt-corner { position: absolute; width: 40px; height: 34px; border-color: #ef4444; border-style: solid; }
+    .jt-corner.tl { top: 0; left: 0; border-width: 5px 0 0 5px; }
+    .jt-corner.tr { top: 0; right: 0; border-width: 5px 5px 0 0; }
+    .jt-corner.bl { bottom: 0; left: 0; border-width: 0 0 5px 5px; }
+    .jt-corner.br { bottom: 0; right: 0; border-width: 0 5px 5px 0; }
+    .jt-scan-beam { position: absolute; left: 6px; right: 6px; top: 12%; height: 3px; background: #ef4444; animation: jtSweep 2s ease-in-out infinite alternate; }
     @keyframes jtSweep { 0% { top: 12%; } 100% { top: 86%; } }
-    .jt-zoom-row { pointer-events: auto; margin-top: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
-    .jt-zoom-pill { background: rgba(15, 23, 42, 0.78); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 6px 13px; font-size: 0.84rem; font-weight: 700; width: auto; }
-    .jt-zoom-pill.active-zoom { background: #ef4444; color: #ffffff; border-color: #ef4444; }
-    .jt-bottom-panel { position: relative; z-index: 3; background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 65%, rgba(0, 0, 0, 0.65)); padding: 14px 18px calc(env(safe-area-inset-bottom, 14px) + 14px); display: flex; flex-direction: column; gap: 12px; }
-    .jt-status-line { text-align: center; font-size: 0.9rem; color: #fde047; font-weight: 600; min-height: 20px; }
-    .jt-manual-row { display: flex; align-items: center; gap: 8px; max-width: 520px; width: 100%; margin: 0 auto; }
-    .jt-manual-input { flex: 1; background: transparent; border: none; border-bottom: 1.5px solid rgba(255, 255, 255, 0.7); border-radius: 0; color: #ffffff; font-size: 1rem; padding: 8px 4px; outline: none; }
-    .jt-manual-ok { width: auto; background: #ef4444; color: #ffffff; padding: 8px 16px; font-size: 0.9rem; border-radius: 6px; }
-    .jt-mode-tabs { display: flex; justify-content: space-around; align-items: center; padding-top: 4px; }
-    .jt-mode-tab { background: transparent; border: none; color: rgba(255, 255, 255, 0.65); font-size: 0.96rem; font-weight: 600; padding: 6px 12px 10px; width: auto; position: relative; border-radius: 0; }
+
+    .jt-zoom-row { pointer-events: auto; margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .jt-zoom-pill { background: rgba(15, 23, 42, 0.85); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 9px 16px; font-size: 1.05rem; font-weight: 800; width: auto; }
+    .jt-zoom-pill.active-zoom { background: #ef4444; border-color: #ef4444; }
+
+    .jt-bottom-panel {
+      position: relative; z-index: 3;
+      background: rgba(0, 0, 0, 0.94);
+      padding: 16px 18px calc(env(safe-area-inset-bottom, 16px) + 16px);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .jt-status-line { text-align: center; font-size: 1.25rem; color: #fde047; font-weight: 800; }
+    .jt-manual-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+    .jt-manual-input { flex: 1; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.65); border-radius: 6px; color: #ffffff; font-size: 1.22rem; padding: 11px 12px; }
+    .jt-manual-ok { width: auto; background: #ef4444; color: #ffffff; padding: 11px 22px; font-size: 1.18rem; border-radius: 6px; }
+    .jt-mode-tabs { display: flex; justify-content: space-around; align-items: center; }
+    .jt-mode-tab { background: transparent; color: rgba(255,255,255,0.65); font-size: 1.25rem; font-weight: 800; padding: 8px 14px 12px; width: auto; position: relative; }
     .jt-mode-tab.active { color: #ffffff; }
-    .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 26px; height: 3px; border-radius: 2px; background: #ffffff; }
+    .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 36px; height: 4px; background: #ef4444; }
 
-    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 8px; }
-    .preview-img { max-width: 100%; max-height: 360px; border-radius: 6px; margin: 8px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
-    .lightbox-modal { display: none; position: fixed; z-index: 4000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
-    .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
-
-    #toastBanner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 6px; font-size: 0.92rem; font-weight: 700; z-index: 4500; box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease; max-width: 92vw; text-align: center; pointer-events: none; }
+    #toastBanner {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-180px);
+      background: #0f172a; color: #ffffff; padding: 14px 20px; border-radius: 8px;
+      font-size: 1.18rem; font-weight: 800; z-index: 4500; transition: transform 0.25s ease;
+      max-width: 94vw; text-align: center; pointer-events: none;
+    }
     #toastBanner.show { transform: translateX(-50%) translateY(0); }
     #toastBanner.toast-success { background: #15803d; }
     #toastBanner.toast-warn { background: #b45309; }
     #toastBanner.toast-error { background: #b91c1c; }
 
-    #installBanner { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; color: white; padding: 11px 14px; z-index: 3000; box-shadow: 0 -4px 12px rgba(0,0,0,0.25); align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; padding-bottom: calc(11px + env(safe-area-inset-bottom, 0px)); }
-    #installBanner.show { display: flex; }
-    #installBanner p { margin: 0; font-size: 0.92rem; flex: 1 1 180px; }
-    #installBanner button { width: auto; padding: 8px 15px; font-size: 0.88rem; background: #16a34a; }
-    #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 6px 10px; font-size: 1.1rem; width: auto; line-height: 1; }
+    .preview-img { max-width: 100%; max-height: 360px; border-radius: 6px; margin: 8px auto; display: block; }
+    .lightbox-modal { display: none; position: fixed; z-index: 4000; inset: 0; background: rgba(0,0,0,0.92); justify-content: center; align-items: center; }
+    .lightbox-modal img { max-width: 95%; max-height: 95%; }
   </style>
 </head>
 <body>
@@ -404,12 +294,11 @@
 
       <div class="two-column">
         <div class="col-stack">
-          <!-- 1. Buscador General -->
           <div class="card">
             <h2>🔍 Buscador General</h2>
             <div class="form-group" style="display: flex; gap: 6px; align-items: center; margin-bottom: 0;">
               <input type="text" id="searchInput" style="flex: 1;" placeholder="Nombre, teléfono o guía JMX..." oninput="searchPackages()">
-              <button type="button" class="btn-scan" onclick="handleScanButtonClick('search')">📷 Escanear</button>
+              <button type="button" class="btn-scan" onclick="openBarcodeScanner('search')">📷 Escanear</button>
             </div>
 
             <div id="searchResults" style="display: none; margin-top: 8px;">
@@ -418,15 +307,11 @@
                 <div class="stat-box warning"><div>📦 Resguardos</div><div class="stat-number" id="statPending">0</div></div>
                 <div class="stat-box success"><div>✅ Entregados</div><div class="stat-number" id="statSigned">0</div></div>
               </div>
-
               <div id="riskBanner" class="risk-banner" style="display: none;"></div>
-
-              <div class="section-subtitle">📦 Registros Encontrados:</div>
               <div id="searchResultsBody" class="search-results-list"></div>
             </div>
           </div>
 
-          <!-- 2. Registrar Paquete(s) / Anomalía -->
           <div class="card" id="registerPackageCard">
             <details id="registerCollapse" class="section-collapse" open>
               <summary>➕ Registrar Paquete(s) / Anomalía <span>▾</span></summary>
@@ -439,58 +324,37 @@
                     <option value="Entregado">Entregado / Firmado</option>
                   </select>
                 </div>
-
                 <div class="form-group">
                   <label>Teléfono 1 (Principal)</label>
                   <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
                   <div id="phoneSuggestions" class="autocomplete-list"></div>
                 </div>
-
                 <div class="form-group">
                   <label>Nombre de la persona</label>
                   <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
                   <div id="nameSuggestions" class="autocomplete-list"></div>
                 </div>
-
                 <div class="form-group" id="trackingGroup">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; gap: 6px; flex-wrap: wrap;">
-                    <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX + 12 dígitos)</small></label>
-                    <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
+                    <label style="margin-bottom: 0;">Número(s) de Guía (JMX + 12 dígitos)</label>
+                    <button type="button" class="btn-scan" onclick="openBarcodeScanner('register')">📷 Escanear Guía</button>
                   </div>
                   <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
-                  <div id="trackingPreview" style="margin-top: 4px;"></div>
+                  <div id="trackingPreview"></div>
                 </div>
-
-                <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
-                <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
-                <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
-
+                <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone"></div>
+                <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3"></div>
+                <div class="form-group"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
                 <div class="form-group" id="indefiniteResguardoGroup">
-                  <label class="checkbox-container">
-                    <input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
-                  </label>
+                  <label class="checkbox-container"><input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido</label>
                 </div>
-
-                <div class="form-group" id="anomalyGroup" style="display: none;">
-                  <label>Motivo de Anomalía</label>
-                  <select id="anomalyReasonSelect" onchange="checkCustomReason()" style="margin-bottom: 5px;">
-                    <option value="No pasó a recoger el primer día">No pasó a recoger el primer día</option>
-                    <option value="Prometió pasar mañana">Prometió pasar mañana</option>
-                    <option value="Fuera de la ciudad">Fuera de la ciudad</option>
-                    <option value="No contesta llamadas / WhatsApp">No contesta llamadas / WhatsApp</option>
-                    <option value="OTRO">Otro motivo (Escribir abajo)</option>
-                  </select>
-                  <input type="text" id="anomalyNote" placeholder="Escribe el motivo..." style="display: none;">
-                </div>
-
-                <div class="form-group"><label>Foto de Evidencia (Galería o Cámara)</label><input type="file" id="evidencePhoto" accept="image/*"></div>
+                <div class="form-group"><label>Foto de Evidencia</label><input type="file" id="evidencePhoto" accept="image/*"></div>
                 <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
                 <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
               </form>
             </details>
           </div>
 
-          <!-- 3. Cargar Respaldo -->
           <div class="card">
             <details class="section-collapse">
               <summary>📤 Cargar Respaldo Guardado <span>▾</span></summary>
@@ -499,94 +363,54 @@
             </details>
           </div>
 
-          <!-- 4. Control de Inventario / Auditoría Física -->
-          <div class="card" style="border-left: 4px solid #0284c7;">
+          <div class="card" style="border-left: 5px solid #0284c7;">
             <h2>🔍 Control de Inventario / Auditoría Física</h2>
-            <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 6px;">
-              Solo se toman guías con formato <strong>JMX + 12 dígitos</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
-            </p>
-
-            <div class="form-group" style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
-              <input type="text" id="inventoryScanInput" style="flex: 1 1 160px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
-              <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
-              <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 8px 12px; background-color: #0284c7; border-radius: 4px; font-size: 0.88rem; white-space: nowrap;">➕ Agregar</button>
+            <div class="form-group" style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <input type="text" id="inventoryScanInput" style="flex: 1 1 160px;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
+              <button type="button" class="btn-scan" onclick="openBarcodeScanner('inventory')">📷 Escanear</button>
+              <button type="button" onclick="addPhysicalItem()" style="width: auto; background: #0284c7;">➕ Agregar</button>
             </div>
-
             <div id="unregisteredScanAlert" class="scan-alert-box"></div>
-
-            <div style="display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap;">
-              <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.88rem; padding: 7px 10px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
-              <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.88rem; padding: 7px 10px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
+            <div style="display: flex; gap: 6px; margin-bottom: 7px; flex-wrap: wrap;">
+              <button type="button" onclick="copyInventoryBackup()" style="background:#0d9488; flex:1 1 120px;">📋 Copiar Guías</button>
+              <button type="button" onclick="openPasteModal()" style="background:#7c3aed; flex:1 1 120px;">📥 Pegar Bloque</button>
             </div>
-
-            <div id="scannedChipsContainer" style="margin-bottom: 6px; min-height: 34px; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 4px; background: #f8fafc;">
-              <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
+            <div id="scannedChipsContainer" style="margin-bottom: 7px; border: 1px dashed #94a3b8; padding: 8px; border-radius: 5px; background: #f8fafc;"></div>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" onclick="processInventoryAudit()" style="flex:1;">📋 Comparar con Sistema</button>
+              <button type="button" onclick="clearInventoryAudit()" style="background:#64748b; width:auto;">Limpiar</button>
             </div>
-
-            <div style="display: flex; gap: 5px;">
-              <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary); flex: 1;">📋 Comparar con Sistema</button>
-              <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 8px 13px;">Limpiar</button>
-            </div>
-
-            <div id="auditResults" style="display: none; margin-top: 8px;">
-              <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 7px 9px; border-radius: 4px; margin-bottom: 6px;">
-                <strong style="color: #166534; font-size: 0.92rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
+            <div id="auditResults" style="display: none; margin-top: 9px;">
+              <div style="background:#f0fdf4; border:1px solid #86efac; padding:8px; border-radius:5px; margin-bottom:6px;">
+                <strong>🟢 Coincidentes: <span id="countMatched">0</span></strong>
               </div>
-
-              <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 8px;">
-                <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">❓ Escaneados en Físico pero NO Registrados en Sistema:</div>
-                <div class="table-wrap-no-scroll" style="max-height: 180px; overflow-y: auto;">
-                  <table>
-                    <thead><tr><th>Guía Escaneada</th><th>Estado</th><th>Acción Rápida</th></tr></thead>
-                    <tbody id="unregisteredAuditTableBody"></tbody>
-                  </table>
-                </div>
+              <div id="unregisteredAuditContainer" style="display:none; margin-bottom:8px;">
+                <table><thead><tr><th>Guía</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="unregisteredAuditTableBody"></tbody></table>
               </div>
-
-              <div id="missingAuditContainer" style="display: none;">
-                <div class="section-subtitle" style="border-left-color: #dc2626; color: #991b1b; display: flex; justify-content: space-between; align-items: center;">
-                  <span>⚠️ Paquetes Faltantes en Físico:</span>
-                  <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 7px; border-radius: 999px; font-size: 0.78rem;">0</span>
-                </div>
-                <div class="table-wrap-no-scroll" style="max-height: 190px; overflow-y: auto;">
-                  <table>
-                    <thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead>
-                    <tbody id="missingAuditTableBody"></tbody>
-                  </table>
-                </div>
+              <div id="missingAuditContainer" style="display:none;">
+                <table><thead><tr><th>Guía</th><th>Cliente</th><th>Ingreso</th><th>Acción</th></tr></thead><tbody id="missingAuditTableBody"></tbody></table>
               </div>
             </div>
           </div>
 
-          <!-- 5. Paquetes Activos en Resguardo -->
           <div class="card">
             <h2>
               <span>📋 Paquetes Activos en Resguardo</span>
               <div class="section-header-right">
                 <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
-                <span style="background: #2563eb; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.82rem;" id="activeResguardoCount">Total: 0</span>
+                <span style="background:#2563eb; color:#fff; padding:4px 10px; border-radius:5px; font-size:0.9rem;" id="activeResguardoCount">Total: 0</span>
               </div>
             </h2>
             <div id="generalCardsContainer" class="pkg-cards-list"></div>
           </div>
 
-          <!-- 6. Reporte e Histórico -->
           <div class="card">
             <details class="section-collapse">
               <summary>📊 Reporte e Histórico Entregados por Cliente <span>▾</span></summary>
-              <div class="report-filters">
-                <div><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
-                <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
-                <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
-              </div>
-              <div id="reportSummary" style="font-weight: 700; margin-bottom: 6px; color: #1e3a8a; font-size: 0.9rem; overflow-wrap: anywhere;"></div>
+              <div class="form-group"><label>Buscar Cliente</label><input type="text" id="reportClientInput" placeholder="Nombre cliente..." oninput="generateClientReport()"></div>
+              <div id="reportSummary" style="font-weight:700; margin-bottom:6px;"></div>
               <div class="table-wrap-no-scroll">
-                <table>
-                  <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Entrega</th><th>Evidencia</th></tr></thead>
-                  <tbody id="reportTableBody">
-                    <tr><td colspan="4" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>
-                  </tbody>
-                </table>
+                <table><thead><tr><th>Guía</th><th>Cliente</th><th>Fecha</th><th>Foto</th></tr></thead><tbody id="reportTableBody"></tbody></table>
               </div>
             </details>
           </div>
@@ -603,17 +427,20 @@
     <div class="jt-top-bar">
       <div class="jt-top-left">
         <button type="button" class="jt-back-btn" onclick="closeBarcodeScanner()" aria-label="Volver">←</button>
-        <span class="jt-top-title" id="scannerModalTitle">Escaneo del número de guía</span>
+        <span class="jt-top-title" id="scannerModalTitle">Buscar guía por escáner</span>
       </div>
-      <button type="button" id="torchBtn" class="jt-flash-btn" onclick="toggleTorch()" aria-label="Linterna">⚡</button>
+      <div class="jt-top-actions">
+        <button type="button" id="lensSwitchBtn" class="jt-lens-btn" onclick="switchCameraLens()">Lente 1</button>
+        <button type="button" id="torchBtn" class="jt-flash-btn" onclick="toggleTorch()" aria-label="Linterna">⚡</button>
+      </div>
     </div>
 
     <div class="jt-scan-area-wrap">
-      <div class="jt-viewfinder" id="jtViewfinder">
+      <div class="jt-viewfinder">
         <div class="jt-corner tl"></div><div class="jt-corner tr"></div><div class="jt-corner bl"></div><div class="jt-corner br"></div>
         <div class="jt-scan-beam"></div>
       </div>
-      <div class="jt-zoom-row" id="jtZoomRow">
+      <div class="jt-zoom-row">
         <button type="button" class="jt-zoom-pill" data-zoom="1" onclick="setCameraZoom(1)">1.0x</button>
         <button type="button" class="jt-zoom-pill active-zoom" data-zoom="1.6" onclick="setCameraZoom(1.6)">1.6x (Lejos)</button>
         <button type="button" class="jt-zoom-pill" data-zoom="2.2" onclick="setCameraZoom(2.2)">2.2x</button>
@@ -621,9 +448,9 @@
     </div>
 
     <div class="jt-bottom-panel">
-      <div id="scannerStatus" class="jt-status-line">Enfocando código de barras / QR...</div>
+      <div id="scannerStatus" class="jt-status-line">Coloca el código dentro del cuadro rojo</div>
       <div class="jt-manual-row">
-        <input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de número de guía (JMX + 12 dígitos)" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}">
+        <input type="text" id="jtManualCodeInput" class="jt-manual-input" placeholder="Entrada de guía (JMX + 12 dígitos)" onkeypress="if(event.key==='Enter'){submitManualScannerCode(); event.preventDefault();}">
         <button type="button" class="jt-manual-ok" onclick="submitManualScannerCode()">OK</button>
       </div>
       <div class="jt-mode-tabs">
@@ -634,82 +461,73 @@
   </div>
 
   <!-- Modales -->
-  <div id="quickRegisterModal" class="modal">
-    <div class="modal-content" tabindex="-1">
-      <div class="modal-header">🚨 Paquete No Registrado — Registrar Ahora</div>
-      <form id="quickRegisterForm" autocomplete="off">
-        <div class="form-group"><label>Número de Guía Escaneado</label><input type="text" id="quickTracking" required readonly style="background:#f1f5f9; font-weight:bold;"></div>
-        <div class="form-group"><label>Teléfono 1 (Principal)</label><input type="tel" id="quickPhone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'quick')"><div id="quickPhoneSuggestions" class="autocomplete-list"></div></div>
-        <div class="form-group"><label>Nombre de la persona</label><input type="text" id="quickPerson" required placeholder="Ej: Juan Pérez" oninput="handleAutoComplete('name', 'quick')"><div id="quickPersonSuggestions" class="autocomplete-list"></div></div>
-        <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="quickPhone2" placeholder="Segundo número"></div>
-        <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="quickPhone3" placeholder="Tercer número"></div>
-        <div class="form-group"><label>Descripción (Opcional)</label><input type="text" id="quickDesc" placeholder="Ej: Bolsa, caja chica..."></div>
-        <div class="form-group"><label class="checkbox-container"><input type="checkbox" id="quickIsIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)</label></div>
-        <div class="form-group"><label>Estado inicial</label><select id="quickStatus"><option value="Resguardado">En Resguardo</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div>
-        <div class="modal-actions"><button type="submit">Guardar y Continuar</button><button type="button" class="btn-cancel" onclick="closeQuickRegisterModal()">Cancelar</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div id="editModal" class="modal">
-    <div class="modal-content" tabindex="-1">
-      <div class="modal-header">✏️ Editar Registro de Paquete</div>
-      <input type="hidden" id="editKey">
-      <div class="form-group"><label>Estado</label><select id="editStatus" onchange="toggleEditAnomalyField()"><option value="Resguardado">Resguardado</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div>
-      <div class="form-group" id="editAnomalyGroup" style="display: none;"><label>Motivo / Nota de Anomalía</label><input type="text" id="editAnomalyNote" placeholder="Motivo de anomalía..."></div>
-      <div class="form-group"><label>Número de Guía (JMX + 12 dígitos)</label><input type="text" id="editTracking"></div>
-      <div class="form-group"><label>Nombre del Propietario</label><input type="text" id="editPerson"></div>
-      <div class="form-group"><label>Teléfono 1 (Principal)</label><input type="tel" id="editPhone"></div>
-      <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="editAltPhone"></div>
-      <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="editPhone3"></div>
-      <div class="form-group"><label>Descripción</label><input type="text" id="editDescription"></div>
-      <div class="form-group"><label class="checkbox-container"><input type="checkbox" id="editIsIndefinite"> ♾️ Resguardo Indefinido</label></div>
-      <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="editEntryDate"></div>
-      <div class="modal-actions"><button type="button" onclick="savePackageEdit()">Guardar Cambios</button><button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button></div>
-    </div>
-  </div>
-
   <div id="deliverModal" class="modal">
-    <div class="modal-content" tabindex="-1">
+    <div class="modal-content">
       <div class="modal-header" id="deliverModalTitle">📦 Entregar Paquete</div>
       <input type="hidden" id="deliverKey">
       <div class="form-group">
         <label>Evidencia de Entrega (Opcional)</label>
-        <input type="file" id="deliverCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handleDeliverPhotoChange(this)">
-        <input type="file" id="deliverGalleryInput" accept="image/*" style="display: none;" onchange="handleDeliverPhotoChange(this)">
-        <div class="photo-picker-row">
-          <button type="button" class="btn-camera-pick" onclick="document.getElementById('deliverCameraInput').click()">📷 Tomar Foto</button>
-          <button type="button" class="btn-gallery-pick" onclick="document.getElementById('deliverGalleryInput').click()">🖼️ Subir Foto</button>
+        <input type="file" id="deliverCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleDeliverPhotoChange(this)">
+        <input type="file" id="deliverGalleryInput" accept="image/*" style="display:none;" onchange="handleDeliverPhotoChange(this)">
+        <div style="display:flex; gap:6px;">
+          <button type="button" style="background:#0284c7;" onclick="document.getElementById('deliverCameraInput').click()">📷 Tomar Foto</button>
+          <button type="button" style="background:#7c3aed;" onclick="document.getElementById('deliverGalleryInput').click()">🖼️ Subir Foto</button>
         </div>
-        <div id="deliverPhotoStatus" class="photo-selected-status"></div>
+        <div id="deliverPhotoStatus" style="margin-top:6px; font-weight:700; color:#15803d;"></div>
       </div>
-      <div class="modal-actions"><button type="button" id="confirmDeliverBtn" onclick="confirmDeliveryWithPhoto()">Entregar</button><button type="button" class="btn-cancel" onclick="closeDeliverModal()">Cancelar</button></div>
+      <div class="modal-actions">
+        <button type="button" id="confirmDeliverBtn" onclick="confirmDeliveryWithPhoto()">Entregar</button>
+        <button type="button" class="btn-cancel" onclick="closeDeliverModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">✏️ Editar Registro</div>
+      <input type="hidden" id="editKey">
+      <div class="form-group"><label>Estado</label><select id="editStatus"><option value="Resguardado">Resguardado</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div>
+      <div class="form-group"><label>Guía</label><input type="text" id="editTracking"></div>
+      <div class="form-group"><label>Nombre</label><input type="text" id="editPerson"></div>
+      <div class="form-group"><label>Teléfono 1</label><input type="tel" id="editPhone"></div>
+      <div class="form-group"><label>Teléfono 2</label><input type="tel" id="editAltPhone"></div>
+      <div class="form-group"><label>Teléfono 3</label><input type="tel" id="editPhone3"></div>
+      <div class="form-group"><label>Descripción</label><input type="text" id="editDescription"></div>
+      <div class="form-group"><label class="checkbox-container"><input type="checkbox" id="editIsIndefinite"> ♾️ Indefinido</label></div>
+      <div class="form-group"><label>Fecha</label><input type="datetime-local" id="editEntryDate"></div>
+      <div class="modal-actions"><button type="button" onclick="savePackageEdit()">Guardar</button><button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button></div>
+    </div>
+  </div>
+
+  <div id="quickRegisterModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">🚨 Registrar Paquete No Registrado</div>
+      <form id="quickRegisterForm">
+        <div class="form-group"><label>Guía</label><input type="text" id="quickTracking" readonly></div>
+        <div class="form-group"><label>Teléfono 1</label><input type="tel" id="quickPhone" required></div>
+        <div class="form-group"><label>Nombre</label><input type="text" id="quickPerson" required></div>
+        <div class="form-group"><label>Estado</label><select id="quickStatus"><option value="Resguardado">Resguardado</option><option value="Anomalía">Anomalía</option><option value="Entregado">Entregado</option></select></div>
+        <div class="modal-actions"><button type="submit">Guardar</button><button type="button" class="btn-cancel" onclick="closeQuickRegisterModal()">Cancelar</button></div>
+      </form>
     </div>
   </div>
 
   <div id="pasteModal" class="modal">
-    <div class="modal-content" tabindex="-1">
-      <div class="modal-header">📥 Pegar Bloque de Guías (Inventario)</div>
-      <div class="form-group"><textarea id="pasteTrackingsText" rows="6" placeholder="JMX001009820094, JMX601086349658..."></textarea></div>
-      <div class="modal-actions"><button type="button" onclick="processPastedTrackings()">Procesar y Agregar</button><button type="button" class="btn-cancel" onclick="closePasteModal()">Cancelar</button></div>
+    <div class="modal-content">
+      <div class="modal-header">📥 Pegar Guías</div>
+      <textarea id="pasteTrackingsText" rows="6"></textarea>
+      <div class="modal-actions"><button type="button" onclick="processPastedTrackings()">Agregar</button><button type="button" class="btn-cancel" onclick="closePasteModal()">Cancelar</button></div>
     </div>
   </div>
 
   <div id="viewPhotoModal" class="modal">
-    <div class="modal-content" tabindex="-1" style="text-align: center;">
-      <div class="modal-header">📷 Evidencia de Entrega / Resguardo</div>
-      <img id="modalPreviewImage" class="preview-img" src="" alt="Evidencia" onclick="openLightbox(this.src)">
-      <div class="modal-actions"><button type="button" class="btn-cancel" onclick="closeViewPhotoModal()">Cerrar</button></div>
+    <div class="modal-content" style="text-align:center;">
+      <div class="modal-header">📷 Evidencia</div>
+      <img id="modalPreviewImage" class="preview-img" src="" onclick="openLightbox(this.src)">
+      <button type="button" class="btn-cancel" onclick="closeViewPhotoModal()">Cerrar</button>
     </div>
   </div>
-
-  <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()"><img id="lightboxImage" src="" alt="Zoom Evidencia"></div>
-
-  <div id="installBanner">
-    <p>📲 Instala esta app en tu teléfono</p>
-    <button type="button" id="installBtn">Instalar</button>
-    <button type="button" class="btn-close-install" onclick="document.getElementById('installBanner').classList.remove('show')">✕</button>
-  </div>
+  <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()"><img id="lightboxImage" src=""></div>
 
   <script>
     const firebaseConfig = {
@@ -722,957 +540,530 @@
       appId: "1:794612391176:web:b98c637f1e6b3eb7213426",
       measurementId: "G-FET9HKB7PW"
     };
-
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
     const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
     const MAX_PHOTO_BASE64_LENGTH = 550000;
 
-    let packages = [];
-    let lastPackagesSnapshotHash = '';
-    let packageByTrackingMap = new Map();
-    let clientMetricsMap = new Map();
+    let packages = [], lastPackagesSnapshotHash = '';
+    let packageByTrackingMap = new Map(), clientMetricsMap = new Map();
     let scannedPhysicalTrackings = new Set();
-    let searchTimeout = null;
-    let renderTimeout = null;
-    let toastTimeout = null;
-    let codeReader = null;
-    let zxingCanvasReader = null;
-    let nativeBarcodeDetector = null;
-    let fastScanLoopId = null;
-    let activeStream = null;
-    let activeVideoTrack = null;
-    let torchEnabled = false;
-    let scannerTarget = null;
-    let scannerBatchMode = false;
-    let activeDeliverPhotoInput = null;
-    let isDeliveringInProgress = false;
-    let lastScannedValue = '';
-    let lastScannedTime = 0;
-    let audioCtx = null;
+    let backCameras = [], currentCameraIndex = 0;
+    let activeStream = null, activeVideoTrack = null, torchEnabled = false;
+    let scannerTarget = null, scannerBatchMode = false;
+    let codeReader = null, zxingCanvasReader = null, nativeBarcodeDetector = null, fastScanLoopId = null;
+    let activeDeliverPhotoInput = null, isDeliveringInProgress = false;
+    let lastScannedValue = '', lastScannedTime = 0, toastTimeout = null;
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
-      });
+    document.addEventListener('DOMContentLoaded', () => {
+      setCurrentDate();
+      loadCachedPackagesInstantly();
+      listenToFirebase();
+      const savedInv = localStorage.getItem('scannedPhysicalTrackings');
+      if (savedInv) {
+        try { JSON.parse(savedInv).forEach(t => { const n = extractStrictJmxCode(t); if (n) scannedPhysicalTrackings.add(n); }); renderScannedChips(); } catch (e) {}
+      }
+      document.getElementById('quickRegisterForm').addEventListener('submit', handleQuickRegisterSubmit);
+    });
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.className = type === 'success' ? 'toast-success' : (type === 'warn' ? 'toast-warn' : (type === 'error' ? 'toast-error' : ''));
+      void el.offsetWidth;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    let deferredPrompt = null;
-    const installBanner = document.getElementById('installBanner');
-    const installBtn = document.getElementById('installBtn');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (!sessionStorage.getItem('installBannerDismissed')) installBanner.classList.add('show');
-    });
-
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBanner.classList.remove('show');
-    });
-
-    window.addEventListener('appinstalled', () => {
-      sessionStorage.setItem('installBannerDismissed', '1');
-      installBanner.classList.remove('show');
-    });
+    function extractStrictJmxCode(raw) {
+      const m = String(raw || '').trim().toUpperCase().match(/JMX\d{12}/);
+      return m ? m[0] : null;
+    }
 
     function loadCachedPackagesInstantly() {
       try {
-        const rawCache = localStorage.getItem(PACKAGES_CACHE_KEY);
-        if (!rawCache) return;
-        const parsed = JSON.parse(rawCache);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          packages = parsed;
-          rebuildIndexes();
-          renderGeneralCards();
-          renderScannedChips();
-        }
+        const raw = localStorage.getItem(PACKAGES_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) { packages = parsed; rebuildIndexes(); renderGeneralCards(); renderScannedChips(); }
       } catch (e) {}
     }
 
     function savePackagesCache(list) {
-      try {
-        const lightList = list.map(({ evidencePhoto, ...rest }) => rest);
-        localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(lightList));
-      } catch (e) {}
+      try { localStorage.setItem(PACKAGES_CACHE_KEY, JSON.stringify(list.map(({ evidencePhoto, ...r }) => r))); } catch (e) {}
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      setCurrentDate();
-      setDefaultReportDates();
-      loadCachedPackagesInstantly();
-      listenToFirebase();
+    function listenToFirebase() {
+      db.ref('packages').on('value', (snap) => {
+        const data = snap.val();
+        const ser = JSON.stringify(data || {});
+        if (ser === lastPackagesSnapshotHash) return;
+        lastPackagesSnapshotHash = ser;
+        packages = data ? Object.keys(data).map(k => ({ firebaseKey: k, ...data[k] })) : [];
+        savePackagesCache(packages);
+        rebuildIndexes();
+        renderGeneralCards();
+        renderScannedChips();
+        executeSearch();
+        generateClientReport();
+      });
+    }
 
-      const savedInventory = localStorage.getItem('scannedPhysicalTrackings');
-      if (savedInventory) {
+    function rebuildIndexes() {
+      packageByTrackingMap.clear(); clientMetricsMap.clear();
+      const grouped = new Map();
+      packages.forEach(p => {
+        const t = String(p.tracking || '').trim().toUpperCase();
+        if (t && !packageByTrackingMap.has(t)) packageByTrackingMap.set(t, p);
+        const k = (p.person || '').trim().toLowerCase() || (p.phone || '').trim() || `pkg_${p.firebaseKey}`;
+        if (!grouped.has(k)) grouped.set(k, []);
+        grouped.get(k).push(p);
+      });
+      grouped.forEach((list, k) => {
+        const phones = new Set(), alt = new Set(), dates = new Set();
+        let ent = 0, anom = 0, resg = 0;
+        list.forEach(p => {
+          if (p.phone) phones.add(String(p.phone).trim());
+          if (p.altPhone) alt.add(String(p.altPhone).trim());
+          if (p.phone3) alt.add(String(p.phone3).trim());
+          if (p.status === 'Entregado') ent++;
+          if (p.status === 'Anomalía' || p.anomalyDate) anom++;
+          if (p.status === 'Resguardado') { resg++; if (p.entryDate) dates.add(p.entryDate.slice(0, 10)); }
+        });
+        const arr = Array.from(phones);
+        const mainPhone = arr[0] || list[0].phone || '---';
+        const sec = Array.from(alt).filter(x => x && x !== mainPhone);
+        clientMetricsMap.set(k, { mainPhone, secondaryPhones: sec, deliveredCount: ent, anomalyCount: anom, activeResguardoCount: resg, resguardoDaysCount: dates.size });
+      });
+    }
+
+    async function discoverBackCameras() {
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const vids = devices.filter(d => d.kind === 'videoinput');
+        const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label));
+        // Priorizar lentes que no digan ultra/0.5/0.6 si hay más de uno
+        const mainFirst = rear.slice().sort((a, b) => {
+          const aUltra = /ultra|0\.5|0\.6|wide/i.test(a.label) ? 1 : 0;
+          const bUltra = /ultra|0\.5|0\.6|wide/i.test(b.label) ? 1 : 0;
+          return aUltra - bUltra;
+        });
+        backCameras = mainFirst.length ? mainFirst : vids;
+      } catch (e) { backCameras = []; }
+    }
+
+    async function openBarcodeScanner(target) {
+      scannerTarget = target;
+      torchEnabled = false;
+      document.getElementById('torchBtn').classList.remove('flash-on');
+      document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
+      setScannerBatchMode(target === 'inventory');
+      document.getElementById('scannerModal').classList.add('active');
+      await discoverBackCameras();
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStreamOnly();
+      const videoEl = document.getElementById('scannerVideo');
+      const statusEl = document.getElementById('scannerStatus');
+      const lensBtn = document.getElementById('lensSwitchBtn');
+
+      const chosen = backCameras[currentCameraIndex] || null;
+      lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
+
+      const videoConstraints = chosen && chosen.deviceId
+        ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+        : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: videoConstraints });
+        videoEl.srcObject = activeStream;
+        await videoEl.play();
+        activeVideoTrack = activeStream.getVideoTracks()[0] || null;
+        await discoverBackCameras();
+        if (backCameras.length > 1) lensBtn.textContent = `Lente ${currentCameraIndex + 1}/${backCameras.length}`;
+
+        // Intentar activar torch automáticamente si el lente lo soporta
+        if (activeVideoTrack && activeVideoTrack.getCapabilities) {
+          const caps = activeVideoTrack.getCapabilities();
+          if (caps.zoom) {
+            const z = Math.min(caps.zoom.max, Math.max(caps.zoom.min, 1.6));
+            try { await activeVideoTrack.applyConstraints({ advanced: [{ zoom: z }] }); } catch (e) {}
+          }
+        }
+
+        if (typeof ZXing !== 'undefined') {
+          const hints = new Map();
+          hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+          codeReader = new ZXing.BrowserMultiFormatReader(hints, 60);
+          codeReader.decodeFromStream(activeStream, videoEl, (r) => {
+            if (r && r.getText()) handleDetectedBarcodeText(r.getText());
+          }).catch(() => {});
+        }
+        statusEl.textContent = 'Coloca el código dentro del cuadro rojo';
+      } catch (e) {
+        statusEl.textContent = 'No se pudo abrir la cámara';
+      }
+    }
+
+    async function switchCameraLens() {
+      if (backCameras.length <= 1) {
+        showToast('Solo se detectó un lente trasero', 'warn');
+        return;
+      }
+      currentCameraIndex = (currentCameraIndex + 1) % backCameras.length;
+      torchEnabled = false;
+      document.getElementById('torchBtn').classList.remove('flash-on');
+      await startCameraStream();
+    }
+
+    async function toggleTorch() {
+      const btn = document.getElementById('torchBtn');
+      const statusEl = document.getElementById('scannerStatus');
+      const track = activeVideoTrack || (activeStream && activeStream.getVideoTracks()[0]);
+      if (!track) { showToast('Cámara no lista', 'warn'); return; }
+
+      const nextState = !torchEnabled;
+      let ok = false;
+
+      try {
+        await track.applyConstraints({ advanced: [{ torch: nextState }] });
+        ok = true;
+      } catch (e) {}
+
+      if (!ok) {
         try {
-          JSON.parse(savedInventory).forEach(t => {
-            const norm = normalizeJmxCode(t);
-            if (norm) scannedPhysicalTrackings.add(norm);
-          });
-          saveInventoryToLocalStorage();
-          renderScannedChips();
+          await track.applyConstraints({ torch: nextState });
+          ok = true;
         } catch (e) {}
       }
 
-      document.getElementById('quickRegisterForm').addEventListener('submit', handleQuickRegisterSubmit);
-      document.getElementById('deliverModal').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); confirmDeliveryWithPhoto(); }
-      });
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.form-group')) {
-          ['phoneSuggestions', 'nameSuggestions', 'quickPhoneSuggestions', 'quickPersonSuggestions'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.style.display = 'none';
-          });
-        }
-      });
-    });
-
-    function handleScanButtonClick(target) {
-      openBarcodeScanner(target);
-    }
-
-    function fallbackCopyText(text, onSuccess) {
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(temp);
-        if (ok) onSuccess(); else showToast('No se pudo copiar la guía', 'error');
-      } catch (e) { showToast('No se pudo copiar la guía', 'error'); }
-    }
-
-    function copyTrackingNumber(tracking, event) {
-      if (event) event.stopPropagation();
-      const cleanCode = String(tracking || '').trim();
-      if (!cleanCode) return;
-      const onSuccess = () => {
-        try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
-        showToast(`📋 Guía copiada: ${cleanCode}`, 'success');
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cleanCode).then(onSuccess).catch(() => fallbackCopyText(cleanCode, onSuccess));
-      } else {
-        fallbackCopyText(cleanCode, onSuccess);
-      }
-    }
-
-    function playScanFeedback(isError = false) {
-      try {
-        if (navigator.vibrate) navigator.vibrate(isError ? [90, 50, 90] : 55);
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = isError ? 320 : 1280;
-        gain.gain.value = 0.08;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + (isError ? 0.16 : 0.08));
-      } catch (e) {}
-    }
-
-    function jumpToRegisterForm() {
-      const detailsEl = document.getElementById('registerCollapse');
-      const card = document.getElementById('registerPackageCard');
-      if (detailsEl) detailsEl.open = true;
-      if (!card) return;
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const phoneInput = document.getElementById('phone');
-      if (phoneInput) setTimeout(() => phoneInput.focus({ preventScroll: true }), 350);
-    }
-
-    function showToast(message, type = 'info') {
-      const el = document.getElementById('toastBanner');
-      el.textContent = message;
-      el.className = '';
-      if (type === 'success') el.classList.add('toast-success');
-      else if (type === 'warn') el.classList.add('toast-warn');
-      else if (type === 'error') el.classList.add('toast-error');
-      void el.offsetWidth;
-      el.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2500);
-    }
-
-    function extractStrictJmxCode(rawText) {
-      const text = String(rawText || '').trim().toUpperCase();
-      if (!text) return null;
-      if (text.startsWith('{') && text.endsWith('}')) {
+      if (!ok && typeof ImageCapture !== 'undefined') {
         try {
-          const parsed = JSON.parse(text);
-          const candidate = parsed.CCI || parsed.cci || parsed.tracking || parsed.waybill || '';
-          const matchJson = String(candidate).toUpperCase().match(/\bJMX\d{12}\b/);
-          if (matchJson) return matchJson[0];
+          const ic = new ImageCapture(track);
+          const caps = await ic.getPhotoCapabilities();
+          if (caps && caps.fillLightMode && caps.fillLightMode.includes('torch')) {
+            await ic.setOptions({ fillLightMode: nextState ? 'torch' : 'off' });
+            ok = true;
+          }
         } catch (e) {}
       }
-      const match = text.match(/JMX\d{12}/);
-      return match ? match[0] : null;
-    }
 
-    function normalizeJmxCode(rawCode) { return extractStrictJmxCode(rawCode); }
-
-    function handleDeliverPhotoChange(input) {
-      const statusEl = document.getElementById('deliverPhotoStatus');
-      if (input.files && input.files[0]) {
-        activeDeliverPhotoInput = input;
-        const otherInput = input.id === 'deliverCameraInput' ? document.getElementById('deliverGalleryInput') : document.getElementById('deliverCameraInput');
-        otherInput.value = '';
-        const sizeKb = Math.round(input.files[0].size / 1024);
-        statusEl.textContent = `✅ Lista: ${input.files[0].name} (${sizeKb} KB)`;
-        statusEl.style.display = 'block';
-      } else {
-        activeDeliverPhotoInput = null;
-        statusEl.textContent = '';
-        statusEl.style.display = 'none';
+      if (!ok) {
+        torchEnabled = false;
+        btn.classList.remove('flash-on');
+        statusEl.textContent = 'Toca "Lente" arriba para probar otro lente con flash';
+        showToast('Flash bloqueado en este lente — prueba Lente', 'warn');
+        return;
       }
+
+      torchEnabled = nextState;
+      btn.classList.toggle('flash-on', torchEnabled);
+      statusEl.textContent = torchEnabled ? '⚡ Flash encendido' : 'Flash apagado';
     }
 
-    function buildZxingHints() {
-      const hints = new Map();
-      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      if (ZXing.DecodeHintType.ALSO_INVERTED) hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
-      if (ZXing.BarcodeFormat) {
-        hints.set(ZXing.BarcodeFormat.POSSIBLE_FORMATS, [
-          ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.CODE_93,
-          ZXing.BarcodeFormat.QR_CODE, ZXing.BarcodeFormat.DATA_MATRIX, ZXing.BarcodeFormat.EAN_13,
-          ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.ITF
-        ]);
+    function stopCameraStreamOnly() {
+      if (codeReader) { try { codeReader.reset(); } catch (e) {} codeReader = null; }
+      const videoEl = document.getElementById('scannerVideo');
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => { try { t.applyConstraints({ advanced: [{ torch: false }] }); } catch (e) {} t.stop(); });
       }
-      return hints;
+      if (videoEl && videoEl.srcObject) {
+        videoEl.srcObject.getTracks().forEach(t => t.stop());
+        videoEl.srcObject = null;
+      }
+      activeStream = null; activeVideoTrack = null;
     }
 
-    function createFastReader() { return new ZXing.BrowserMultiFormatReader(buildZxingHints(), 50); }
-
-    async function initNativeDetectorIfAvailable() {
-      if (!('BarcodeDetector' in window)) return null;
-      try {
-        const formats = ['code_128', 'code_39', 'code_93', 'qr_code', 'data_matrix', 'ean_13', 'ean_8', 'itf'];
-        if (typeof BarcodeDetector.getSupportedFormats === 'function') {
-          const supported = await BarcodeDetector.getSupportedFormats();
-          const filtered = formats.filter(f => supported.includes(f));
-          return new BarcodeDetector({ formats: filtered.length ? filtered : ['qr_code', 'code_128'] });
-        }
-        return new BarcodeDetector({ formats });
-      } catch (e) { return null; }
+    function closeBarcodeScanner() {
+      stopCameraStreamOnly();
+      torchEnabled = false;
+      document.getElementById('scannerModal').classList.remove('active');
     }
 
     function setScannerBatchMode(isBatch) {
       scannerBatchMode = !!isBatch;
       document.getElementById('tabScanSingle').classList.toggle('active', !scannerBatchMode);
       document.getElementById('tabScanBatch').classList.toggle('active', scannerBatchMode);
-      const statusEl = document.getElementById('scannerStatus');
-      if (statusEl) statusEl.textContent = scannerBatchMode ? 'Modo lote activo — escanea varias guías seguidas' : 'Modo individual — se cerrará al leer una guía';
     }
 
     function submitManualScannerCode() {
-      const input = document.getElementById('jtManualCodeInput');
-      const val = input.value.trim();
-      if (!val) return;
-      input.value = '';
-      lastScannedValue = '';
-      handleDetectedBarcodeText(val);
+      const inp = document.getElementById('jtManualCodeInput');
+      if (!inp.value.trim()) return;
+      handleDetectedBarcodeText(inp.value.trim());
+      inp.value = '';
     }
 
-    function handleDetectedBarcodeText(rawText) {
-      const cleanRaw = String(rawText || '').trim();
-      if (!cleanRaw) return;
+    function handleDetectedBarcodeText(raw) {
       const now = Date.now();
-      if (cleanRaw === lastScannedValue && (now - lastScannedTime) < 1100) return;
-      lastScannedValue = cleanRaw;
-      lastScannedTime = now;
-
-      const jmxCode = extractStrictJmxCode(cleanRaw);
-      if (!jmxCode) {
-        playScanFeedback(true);
-        showToast('⛔ Lectura ignorada: no contiene JMX + 12 números', 'error');
-        return;
-      }
-      playScanFeedback(false);
+      if (raw === lastScannedValue && now - lastScannedTime < 1000) return;
+      lastScannedValue = raw; lastScannedTime = now;
+      const code = extractStrictJmxCode(raw);
+      if (!code) { showToast('⛔ No es JMX + 12 dígitos', 'error'); return; }
 
       if (scannerTarget === 'search') {
         closeBarcodeScanner();
-        document.getElementById('searchInput').value = jmxCode;
+        document.getElementById('searchInput').value = code;
         executeSearch();
-        return;
-      }
-      if (scannerTarget === 'register') {
+      } else if (scannerTarget === 'register') {
         const ta = document.getElementById('trackingNum');
-        const current = ta.value.trim();
-        const existingLines = current.split(/[\n,;\s]+/).map(x => extractStrictJmxCode(x)).filter(Boolean);
-        if (!existingLines.includes(jmxCode)) { ta.value = current ? `${current}\n${jmxCode}` : jmxCode; updateTrackingPreview(); }
+        ta.value = ta.value.trim() ? `${ta.value.trim()}\n${code}` : code;
+        updateTrackingPreview();
         if (!scannerBatchMode) closeBarcodeScanner();
       } else if (scannerTarget === 'inventory') {
-        addCodeToInventory(jmxCode, true);
-        if (!packageByTrackingMap.has(jmxCode)) { closeBarcodeScanner(); openQuickRegisterModal(jmxCode); }
+        scannedPhysicalTrackings.add(code);
+        localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+        renderScannedChips();
+        if (!packageByTrackingMap.has(code)) { closeBarcodeScanner(); openQuickRegisterModal(code); }
         else if (!scannerBatchMode) closeBarcodeScanner();
       }
     }
 
-    async function setCameraZoom(zoomFactor) {
-      document.querySelectorAll('.jt-zoom-pill').forEach(btn => btn.classList.toggle('active-zoom', parseFloat(btn.dataset.zoom) === zoomFactor));
+    async function setCameraZoom(z) {
+      document.querySelectorAll('.jt-zoom-pill').forEach(b => b.classList.toggle('active-zoom', parseFloat(b.dataset.zoom) === z));
       if (!activeVideoTrack || !activeVideoTrack.getCapabilities) return;
       try {
         const caps = activeVideoTrack.getCapabilities();
-        if (caps.zoom) {
-          const clamped = Math.min(caps.zoom.max, Math.max(caps.zoom.min, zoomFactor));
-          await activeVideoTrack.applyConstraints({ advanced: [{ zoom: clamped }] });
-        }
+        if (caps.zoom) await activeVideoTrack.applyConstraints({ advanced: [{ zoom: Math.min(caps.zoom.max, Math.max(caps.zoom.min, z)) }] });
       } catch (e) {}
     }
 
-    function startHighSensitivityLoop(videoEl) {
-      stopHighSensitivityLoop();
-      const canvas = document.getElementById('scannerWorkCanvas');
-      const ctx = canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null;
-      let busy = false, frameToggle = 0;
-
-      fastScanLoopId = setInterval(async () => {
-        if (busy || !videoEl || videoEl.readyState < 2 || videoEl.paused || videoEl.ended) return;
-        const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
-        if (!vw || !vh) return;
-        busy = true; frameToggle++;
-        try {
-          if (nativeBarcodeDetector) {
-            const fullHits = await nativeBarcodeDetector.detect(videoEl);
-            if (fullHits && fullHits.length > 0 && fullHits[0].rawValue) { handleDetectedBarcodeText(fullHits[0].rawValue); busy = false; return; }
-          }
-          if (canvas && ctx) {
-            const cropW = Math.round(vw * 0.90), cropH = Math.round(vh * 0.46);
-            const sx = Math.round((vw - cropW) / 2), sy = Math.round((vh - cropH) / 2);
-            canvas.width = cropW; canvas.height = cropH;
-            ctx.filter = frameToggle % 2 === 0 ? 'contrast(1.45) grayscale(1)' : 'none';
-            ctx.drawImage(videoEl, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
-            if (zxingCanvasReader && typeof ZXing !== 'undefined') {
-              const luminance = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
-              const binaryBitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(luminance));
-              const res = zxingCanvasReader.decodeBitmap(binaryBitmap);
-              if (res && res.getText()) handleDetectedBarcodeText(res.getText());
-            }
-          }
-        } catch (e) {} finally { busy = false; }
-      }, 75);
-    }
-
-    function stopHighSensitivityLoop() { if (fastScanLoopId) { clearInterval(fastScanLoopId); fastScanLoopId = null; } }
-
-    async function applyTorchConstraint(track, enable) {
-      if (!track) return false;
-      try {
-        await track.applyConstraints({ advanced: [{ torch: enable }] });
-        return true;
-      } catch (e) {}
-      try {
-        if (typeof ImageCapture !== 'undefined') {
-          const ic = new ImageCapture(track);
-          const photoCaps = await ic.getPhotoCapabilities();
-          if (photoCaps && Array.isArray(photoCaps.fillLightMode) && photoCaps.fillLightMode.includes('torch')) {
-            await ic.setOptions({ fillLightMode: enable ? 'torch' : 'off' });
-            return true;
-          }
-        }
-      } catch (e) {}
-      return false;
-    }
-
-    async function toggleTorch() {
-      const torchBtn = document.getElementById('torchBtn');
-      const statusEl = document.getElementById('scannerStatus');
-      let track = activeVideoTrack || (activeStream && activeStream.getVideoTracks ? activeStream.getVideoTracks()[0] : null);
-      if (!track) {
-        showToast('Cámara aún no lista', 'warn');
-        return;
-      }
-      const nextState = !torchEnabled;
-      const ok = await applyTorchConstraint(track, nextState);
-      if (!ok) {
-        torchEnabled = false;
-        torchBtn.classList.remove('flash-on');
-        if (statusEl) statusEl.textContent = 'Flash bloqueado por el navegador en este lente';
-        showToast('No se pudo activar el flash en este lente', 'warn');
-        return;
-      }
-      torchEnabled = nextState;
-      torchBtn.classList.toggle('flash-on', torchEnabled);
-      if (statusEl) statusEl.textContent = torchEnabled ? '⚡ Flash encendido' : 'Flash apagado';
-    }
-
-    async function openBarcodeScanner(target) {
-      scannerTarget = target;
-      lastScannedValue = ''; lastScannedTime = 0; torchEnabled = false; activeVideoTrack = null; activeStream = null;
-      const modal = document.getElementById('scannerModal');
-      const statusEl = document.getElementById('scannerStatus');
-      const titleEl = document.getElementById('scannerModalTitle');
-      const videoEl = document.getElementById('scannerVideo');
-      document.getElementById('torchBtn').classList.remove('flash-on');
-      document.getElementById('jtManualCodeInput').value = '';
-      titleEl.textContent = target === 'search' ? 'Buscar guía por escáner' : 'Escaneo del número de guía';
-      setScannerBatchMode(target === 'inventory');
-      modal.classList.add('active');
-
-      nativeBarcodeDetector = await initNativeDetectorIfAvailable();
-      if (typeof ZXing !== 'undefined') { zxingCanvasReader = new ZXing.MultiFormatReader(); zxingCanvasReader.setHints(buildZxingHints()); }
-
-      try {
-        if (codeReader) { try { codeReader.reset(); } catch (e) {} }
-        if (typeof ZXing !== 'undefined') codeReader = createFastReader();
-
-        let stream = null;
-        try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            audio: false,
-            video: { facingMode: { exact: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-          });
-        } catch (e) {
-          stream = await navigator.mediaDevices.getUserMedia({
-            audio: false,
-            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
-          });
-        }
-
-        activeStream = stream;
-        videoEl.srcObject = stream;
-        await videoEl.play();
-        const tracks = stream.getVideoTracks();
-        if (tracks && tracks.length > 0) {
-          activeVideoTrack = tracks[0];
-          await setCameraZoom(1.6);
-        }
-
-        if (codeReader) {
-          codeReader.decodeFromStream(stream, videoEl, (r) => {
-            if (r && r.getText()) handleDetectedBarcodeText(r.getText());
-          }).catch(() => {});
-        }
-        startHighSensitivityLoop(videoEl);
-        statusEl.textContent = 'Coloca el código dentro del cuadro rojo';
-      } catch (error) {
-        statusEl.textContent = 'No se pudo acceder a la cámara.';
-      }
-    }
-
-    function closeBarcodeScanner() {
-      stopHighSensitivityLoop();
-      if (codeReader) { try { codeReader.reset(); } catch (e) {} }
-      const videoEl = document.getElementById('scannerVideo');
-      if (activeStream) {
-        try { activeStream.getTracks().forEach(t => { try { t.applyConstraints({ advanced: [{ torch: false }] }); } catch (e) {} t.stop(); }); } catch (e) {}
-      }
-      if (videoEl && videoEl.srcObject) {
-        try { videoEl.srcObject.getTracks().forEach(t => t.stop()); } catch (e) {}
-        videoEl.srcObject = null;
-      }
-      activeStream = null; activeVideoTrack = null; torchEnabled = false;
-      document.getElementById('scannerModal').classList.remove('active');
-      scannerTarget = null;
-    }
-
-    function saveInventoryToLocalStorage() { localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings))); }
-
-    function rebuildIndexes() {
-      packageByTrackingMap.clear(); clientMetricsMap.clear();
-      const grouped = new Map();
-      packages.forEach(p => {
-        const tKey = String(p.tracking || '').trim().toUpperCase();
-        if (tKey && !packageByTrackingMap.has(tKey)) packageByTrackingMap.set(tKey, p);
-        const key = (p.person || '').trim().toLowerCase() || (p.phone || '').trim() || `pkg_${p.firebaseKey}`;
-        if (!grouped.has(key)) grouped.set(key, []);
-        grouped.get(key).push(p);
-      });
-      grouped.forEach((list, key) => {
-        const phonesSet = new Set(), altPhonesSet = new Set(), resguardoDates = new Set();
-        let deliveredCount = 0, anomalyCount = 0, activeResguardoCount = 0;
-        list.forEach(p => {
-          if (p.phone) phonesSet.add(String(p.phone).trim());
-          if (p.altPhone) altPhonesSet.add(String(p.altPhone).trim());
-          if (p.phone3) altPhonesSet.add(String(p.phone3).trim());
-          if (p.status === 'Entregado') deliveredCount++;
-          if (p.status === 'Anomalía' || p.anomalyDate) anomalyCount++;
-          if (p.status === 'Resguardado') { activeResguardoCount++; if (p.entryDate) resguardoDates.add(p.entryDate.slice(0, 10)); }
-        });
-        const primaryPhonesArr = Array.from(phonesSet);
-        const mainPhone = primaryPhonesArr[0] || list[0].phone || '---';
-        const allSecondaryPhones = Array.from(altPhonesSet).filter(tp => tp && tp !== mainPhone);
-        primaryPhonesArr.slice(1).forEach(ep => { if (ep && !allSecondaryPhones.includes(ep)) allSecondaryPhones.push(ep); });
-        clientMetricsMap.set(key, { mainPhone, secondaryPhones: allSecondaryPhones, deliveredCount, anomalyCount, activeResguardoCount, resguardoDaysCount: resguardoDates.size });
-      });
-    }
-
-    function getMetricsForPkg(pkg) {
-      const key = (pkg.person || '').trim().toLowerCase() || (pkg.phone || '').trim() || `pkg_${pkg.firebaseKey}`;
-      return clientMetricsMap.get(key) || { mainPhone: pkg.phone || '---', secondaryPhones: [pkg.altPhone, pkg.phone3].filter(Boolean), deliveredCount: 0, anomalyCount: 0, activeResguardoCount: 0, resguardoDaysCount: 0 };
-    }
-
-    function listenToFirebase() {
-      db.ref('packages').on('value', (snapshot) => {
-        const data = snapshot.val();
-        const serialized = JSON.stringify(data || {});
-        if (serialized === lastPackagesSnapshotHash) return;
-        lastPackagesSnapshotHash = serialized;
-        packages = data ? Object.keys(data).map(key => ({ firebaseKey: key, ...data[key] })) : [];
-        savePackagesCache(packages);
-        rebuildIndexes();
-        scheduleRenders();
-      });
-    }
-
-    function scheduleRenders() {
-      clearTimeout(renderTimeout);
-      renderTimeout = setTimeout(() => {
-        renderGeneralCards(); renderScannedChips(); executeSearch(); generateClientReport();
-        if (document.getElementById('auditResults').style.display === 'block') processInventoryAudit();
-      }, 60);
-    }
-
-    function checkUnregisteredAlert(code) {
-      const alertBox = document.getElementById('unregisteredScanAlert');
-      if (!packageByTrackingMap.has(code)) {
-        alertBox.className = 'scan-alert-box show';
-        alertBox.innerHTML = `<div>🚨 <strong>Paquete NO registrado:</strong> <code>${code}</code></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar ahora</button>`;
-        showToast(`🚨 Paquete NO registrado: ${code}`, 'error');
-      } else { alertBox.className = 'scan-alert-box'; alertBox.innerHTML = ''; }
-    }
-
-    function openQuickRegisterModal(code) {
-      const jmxCode = normalizeJmxCode(code);
-      if (!jmxCode) return;
-      document.getElementById('quickTracking').value = jmxCode;
-      document.getElementById('quickRegisterModal').style.display = 'flex';
-      setTimeout(() => document.getElementById('quickPerson').focus(), 60);
-    }
-
-    function closeQuickRegisterModal() { document.getElementById('quickRegisterModal').style.display = 'none'; }
-
-    function handleQuickRegisterSubmit(e) {
-      e.preventDefault();
-      const tracking = normalizeJmxCode(document.getElementById('quickTracking').value);
-      if (!tracking) return;
+    function setCurrentDate() {
       const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      const nowStr = now.toISOString().slice(0, 16);
-      const status = document.getElementById('quickStatus').value;
-      db.ref('packages').push({
-        id: Date.now(), tracking,
-        person: document.getElementById('quickPerson').value.trim(),
-        phone: document.getElementById('quickPhone').value.trim(),
-        altPhone: document.getElementById('quickPhone2').value.trim(),
-        phone3: document.getElementById('quickPhone3').value.trim(),
-        description: document.getElementById('quickDesc').value.trim() || '---',
-        status, isIndefinite: document.getElementById('quickIsIndefinite').checked,
-        anomalyNote: status === 'Anomalía' ? 'Detectado sin registro en inventario' : '',
-        anomalyDate: status === 'Anomalía' ? nowStr : null,
-        entryDate: nowStr, signedDate: status === 'Entregado' ? nowStr : null, evidencePhoto: null
-      }, (err) => {
-        if (!err) { scannedPhysicalTrackings.add(tracking); saveInventoryToLocalStorage(); closeQuickRegisterModal(); showToast(`✅ ${tracking} registrado`, 'success'); }
-      });
+      document.getElementById('entryDate').value = now.toISOString().slice(0, 16);
     }
 
-    function searchPackages() { clearTimeout(searchTimeout); searchTimeout = setTimeout(executeSearch, 160); }
-
-    function updateRiskBanner(filtered) {
-      const banner = document.getElementById('riskBanner');
-      if (!filtered.length) { banner.style.display = 'none'; return; }
-      const anomalies = filtered.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
-      const delivered = filtered.filter(p => p.status === 'Entregado').length;
-      banner.style.display = 'block';
-      if (anomalies >= 3) {
-        banner.className = 'risk-banner risk-high';
-        banner.innerHTML = `🚨 CLIENTE CON REINCIDENCIA ALTA<br><small>Tiene ${anomalies} anomalías registradas. Revisa antes de guardar.</small>`;
-      } else if (anomalies >= 1) {
-        banner.className = 'risk-banner risk-medium';
-        banner.innerHTML = `⚠️ CLIENTE CON ANOMALÍA PREVIA<br><small>${anomalies} anomalía(s) · ${delivered} entrega(s) registrada(s).</small>`;
-      } else {
-        banner.className = 'risk-banner risk-low';
-        banner.innerHTML = `🟢 CLIENTE DENTRO DE LÍMITES PERMITIDOS<br><small>Cuenta con historial aceptable de entregas.</small>`;
-      }
-    }
-
-    function executeSearch() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const resultsContainer = document.getElementById('searchResults');
-      if (!query) { resultsContainer.style.display = 'none'; return; }
-      const filtered = packages.filter(p => (p.person && p.person.toLowerCase().includes(query)) || (p.phone && String(p.phone).toLowerCase().includes(query)) || (p.tracking && p.tracking.toLowerCase().includes(query)));
-      resultsContainer.style.display = 'block';
-      document.getElementById('statAnomalies').textContent = filtered.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
-      document.getElementById('statPending').textContent = filtered.filter(p => p.status === 'Resguardado').length;
-      document.getElementById('statSigned').textContent = filtered.filter(p => p.status === 'Entregado').length;
-      updateRiskBanner(filtered);
-      const listEl = document.getElementById('searchResultsBody');
-      listEl.innerHTML = filtered.length ? '' : `<div class="empty-message">No se encontraron coincidencias.</div>`;
-      filtered.slice(0, 50).forEach(pkg => {
-        const badgeClass = pkg.status === 'Entregado' ? 'badge-entregado' : (pkg.status === 'Anomalía' ? 'badge-anomalia' : 'badge-resguardo');
-        const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
-        const hasPhoto = !!pkg.evidencePhoto;
-        const photoBtnHtml = hasPhoto ? `<button type="button" class="btn-photo" onclick="event.stopPropagation(); openPackagePhoto('${pkg.firebaseKey}')">📷 Ver Foto</button>` : '';
-        const changePhotoBtnHtml = pkg.status === 'Entregado'
-          ? `<button type="button" class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">✏️ ${hasPhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>`
-          : `<button type="button" class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">✅ Entregar</button>`;
-
-        listEl.innerHTML += `
-          <div class="search-item-card" onclick="scrollToPackage('${pkg.firebaseKey}')">
-            <div class="search-item-top"><div class="search-item-client">${pkg.person}</div><span class="badge ${badgeClass}">${pkg.status}</span></div>
-            <div><span class="pkg-tracking-pill" onclick="copyTrackingNumber('${safeTracking}', event)">${pkg.tracking}</span></div>
-            <div class="search-item-dates">Ingreso: ${formatDate(pkg.entryDate)}${pkg.signedDate ? ` · Entregado: ${formatDate(pkg.signedDate)}` : ''}</div>
-            <div class="search-item-actions">
-              <button type="button" class="btn-edit" onclick="event.stopPropagation(); openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
-              ${changePhotoBtnHtml}
-              ${photoBtnHtml}
-              <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteRecord('${pkg.firebaseKey}')">🗑️ Borrar</button>
-            </div>
-          </div>`;
-      });
-    }
-
-    function openPackagePhoto(key) {
-      const pkg = packages.find(p => p.firebaseKey === key);
-      if (!pkg || !pkg.evidencePhoto) { showToast('Este registro aún no tiene foto guardada', 'warn'); return; }
-      showPhotoModal(pkg.evidencePhoto);
+    function jumpToRegisterForm() {
+      document.getElementById('registerCollapse').open = true;
+      document.getElementById('registerPackageCard').scrollIntoView({ behavior: 'smooth' });
     }
 
     function getParsedTrackings() {
-      const rawText = document.getElementById('trackingNum').value;
-      return rawText ? rawText.split(/[\n,;\s]+/).map(t => t.trim()).filter(Boolean) : [];
+      return document.getElementById('trackingNum').value.split(/[\n,;\s]+/).map(x => extractStrictJmxCode(x)).filter(Boolean);
     }
-
     function updateTrackingPreview() {
-      const validJmx = getParsedTrackings().map(t => normalizeJmxCode(t)).filter(Boolean);
-      const previewDiv = document.getElementById('trackingPreview');
-      const submitBtn = document.getElementById('saveSubmitBtn');
-      previewDiv.innerHTML = validJmx.length ? validJmx.map(t => `<span class="tracking-chip">📦 ${t}</span>`).join('') : '';
-      submitBtn.textContent = validJmx.length > 1 ? `Guardar ${validJmx.length} Registros` : 'Guardar Registro';
+      const list = getParsedTrackings();
+      document.getElementById('trackingPreview').innerHTML = list.map(t => `<span class="tracking-chip">📦 ${t}</span>`).join('');
     }
 
-    function addCodeToInventory(rawVal, silentToast = false) {
-      const code = normalizeJmxCode(rawVal);
-      if (!code) { if (!silentToast) showToast('⛔ Solo JMX + 12 dígitos', 'error'); return; }
-      const isNew = !scannedPhysicalTrackings.has(code);
-      if (isNew) { scannedPhysicalTrackings.add(code); saveInventoryToLocalStorage(); renderScannedChips(); }
-      checkUnregisteredAlert(code);
+    function addPhysicalItem() {
+      const inp = document.getElementById('inventoryScanInput');
+      const code = extractStrictJmxCode(inp.value);
+      if (!code) { showToast('⛔ Solo JMX + 12 dígitos', 'error'); return; }
+      scannedPhysicalTrackings.add(code);
+      localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+      inp.value = '';
+      renderScannedChips();
+      const alertBox = document.getElementById('unregisteredScanAlert');
+      if (!packageByTrackingMap.has(code)) {
+        alertBox.className = 'scan-alert-box show';
+        alertBox.innerHTML = `<div>🚨 No registrado: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`;
+      } else alertBox.className = 'scan-alert-box';
     }
-
-    function addPhysicalItem() { const input = document.getElementById('inventoryScanInput'); if (input.value.trim()) { addCodeToInventory(input.value.trim(), false); input.value = ''; } }
-    function removePhysicalItem(tracking) { scannedPhysicalTrackings.delete(tracking); saveInventoryToLocalStorage(); renderScannedChips(); }
 
     function renderScannedChips() {
-      const container = document.getElementById('scannedChipsContainer');
-      if (scannedPhysicalTrackings.size === 0) { container.innerHTML = `<small style="color:#94a3b8;">Ninguna guía agregada a la revisión física aún.</small>`; return; }
-      container.innerHTML = '';
-      scannedPhysicalTrackings.forEach(track => {
-        const isReg = packageByTrackingMap.has(track);
-        container.innerHTML += `<span class="inventory-chip ${isReg ? '' : 'chip-unregistered'}">${isReg ? '📦' : '🚨'} ${track} <span class="remove-chip" onclick="removePhysicalItem('${track}')">✕</span></span>`;
-      });
+      const c = document.getElementById('scannedChipsContainer');
+      if (!scannedPhysicalTrackings.size) { c.innerHTML = '<small style="color:#64748b;">Ninguna guía agregada.</small>'; return; }
+      c.innerHTML = Array.from(scannedPhysicalTrackings).map(t => `<span class="inventory-chip ${packageByTrackingMap.has(t) ? '' : 'chip-unregistered'}">${t}</span>`).join('');
     }
 
-    function clearInventoryAudit() {
-      if (scannedPhysicalTrackings.size && confirm('¿Limpiar guías escaneadas?')) {
-        scannedPhysicalTrackings.clear(); localStorage.removeItem('scannedPhysicalTrackings'); renderScannedChips();
-      }
-      document.getElementById('auditResults').style.display = 'none';
-      document.getElementById('unregisteredScanAlert').className = 'scan-alert-box';
-    }
-
-    function copyInventoryBackup() {
-      if (!scannedPhysicalTrackings.size) { showToast('No hay guías para copiar', 'warn'); return; }
-      navigator.clipboard.writeText(Array.from(scannedPhysicalTrackings).join('\n')).then(() => showToast('📋 Guías copiadas', 'success'));
-    }
-
-    function openPasteModal() { document.getElementById('pasteTrackingsText').value = ''; document.getElementById('pasteModal').style.display = 'flex'; }
+    function clearInventoryAudit() { scannedPhysicalTrackings.clear(); localStorage.removeItem('scannedPhysicalTrackings'); renderScannedChips(); document.getElementById('auditResults').style.display = 'none'; }
+    function copyInventoryBackup() { navigator.clipboard.writeText(Array.from(scannedPhysicalTrackings).join('\n')).then(() => showToast('📋 Copiado', 'success')); }
+    function openPasteModal() { document.getElementById('pasteModal').style.display = 'flex'; }
     function closePasteModal() { document.getElementById('pasteModal').style.display = 'none'; }
-
     function processPastedTrackings() {
-      const items = document.getElementById('pasteTrackingsText').value.split(/[\n,;\s]+/).filter(t => t.trim());
-      items.forEach(raw => { const code = normalizeJmxCode(raw); if (code) scannedPhysicalTrackings.add(code); });
-      saveInventoryToLocalStorage(); renderScannedChips(); closePasteModal();
+      document.getElementById('pasteTrackingsText').value.split(/[\n,;\s]+/).forEach(x => { const c = extractStrictJmxCode(x); if (c) scannedPhysicalTrackings.add(c); });
+      localStorage.setItem('scannedPhysicalTrackings', JSON.stringify(Array.from(scannedPhysicalTrackings)));
+      renderScannedChips(); closePasteModal();
     }
 
     function processInventoryAudit() {
       const active = packages.filter(p => p.status === 'Resguardado');
-      const sysSet = new Set(active.map(p => (p.tracking || '').toUpperCase()));
-      let matched = 0;
-      const unreg = [];
-      scannedPhysicalTrackings.forEach(t => { if (sysSet.has(t)) matched++; else if (!packageByTrackingMap.has(t)) unreg.push(t); });
+      const set = new Set(active.map(p => (p.tracking || '').toUpperCase()));
+      let matched = 0; const unreg = [];
+      scannedPhysicalTrackings.forEach(t => { if (set.has(t)) matched++; else if (!packageByTrackingMap.has(t)) unreg.push(t); });
       const missing = active.filter(p => !scannedPhysicalTrackings.has((p.tracking || '').toUpperCase()));
       document.getElementById('auditResults').style.display = 'block';
-      document.getElementById('countMatched').textContent = `${matched} paquete(s)`;
-      document.getElementById('missingCountBadge').textContent = missing.length;
+      document.getElementById('countMatched').textContent = matched;
       document.getElementById('unregisteredAuditContainer').style.display = unreg.length ? 'block' : 'none';
-      document.getElementById('unregisteredAuditTableBody').innerHTML = unreg.map(t => `<tr><td><strong>${t}</strong></td><td><span class="badge badge-anomalia">No registrado</span></td><td><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${t}')">➕ Registrar</button></td></tr>`).join('');
+      document.getElementById('unregisteredAuditTableBody').innerHTML = unreg.map(t => `<tr><td>${t}</td><td>No reg.</td><td><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${t}')">➕</button></td></tr>`).join('');
       document.getElementById('missingAuditContainer').style.display = missing.length ? 'block' : 'none';
-      document.getElementById('missingAuditTableBody').innerHTML = missing.map(p => `<tr><td><strong>${p.tracking}</strong></td><td>${p.person}</td><td><small>${formatDate(p.entryDate)}</small></td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅ Entregado</button></td></tr>`).join('');
+      document.getElementById('missingAuditTableBody').innerHTML = missing.map(p => `<tr><td>${p.tracking}</td><td>${p.person}</td><td>${formatDate(p.entryDate)}</td><td><button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅</button></td></tr>`).join('');
     }
 
-    function setCurrentDate() { const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); document.getElementById('entryDate').value = now.toISOString().slice(0, 16); }
-    function setDefaultReportDates() { const today = new Date(); document.getElementById('reportStartDate').value = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().slice(0, 10); document.getElementById('reportEndDate').value = today.toISOString().slice(0, 10); }
-    function toggleAnomalyMode() { const st = document.getElementById('status').value; document.getElementById('anomalyGroup').style.display = st === 'Anomalía' ? 'block' : 'none'; document.getElementById('indefiniteResguardoGroup').style.display = st === 'Resguardado' ? 'block' : 'none'; }
-    function checkCustomReason() { const sel = document.getElementById('anomalyReasonSelect').value; document.getElementById('anomalyNote').style.display = sel === 'OTRO' ? 'block' : 'none'; }
-
-    function handleAutoComplete(type, mode = 'main') {
-      const isQuick = mode === 'quick';
-      const input = document.getElementById(type === 'phone' ? (isQuick ? 'quickPhone' : 'phone') : (isQuick ? 'quickPerson' : 'personName'));
-      const list = document.getElementById(type === 'phone' ? (isQuick ? 'quickPhoneSuggestions' : 'phoneSuggestions') : (isQuick ? 'quickPersonSuggestions' : 'nameSuggestions'));
-      const q = input.value.trim().toLowerCase();
-      if (!q) { list.style.display = 'none'; return; }
-      const matches = packages.filter(p => (type === 'phone' ? p.phone : p.person || '').toLowerCase().includes(q)).slice(0, 8);
-      list.style.display = matches.length ? 'block' : 'none';
-      list.innerHTML = matches.map(m => `<div class="autocomplete-item" onclick="selectClient('${m.phone}','${String(m.person || '').replace(/'/g, "\\'")}','${mode}')"><strong>${m.person}</strong> - ${m.phone}</div>`).join('');
+    function openQuickRegisterModal(code) { document.getElementById('quickTracking').value = code; document.getElementById('quickRegisterModal').style.display = 'flex'; }
+    function closeQuickRegisterModal() { document.getElementById('quickRegisterModal').style.display = 'none'; }
+    function handleQuickRegisterSubmit(e) {
+      e.preventDefault();
+      const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); const nowStr = now.toISOString().slice(0, 16);
+      const t = extractStrictJmxCode(document.getElementById('quickTracking').value);
+      db.ref('packages').push({
+        id: Date.now(), tracking: t, person: document.getElementById('quickPerson').value.trim(),
+        phone: document.getElementById('quickPhone').value.trim(), status: document.getElementById('quickStatus').value,
+        entryDate: nowStr, evidencePhoto: null
+      }, () => { closeQuickRegisterModal(); showToast('✅ Registrado', 'success'); });
     }
 
-    function selectClient(phone, person, mode) {
-      const isQuick = mode === 'quick';
-      document.getElementById(isQuick ? 'quickPhone' : 'phone').value = phone;
-      document.getElementById(isQuick ? 'quickPerson' : 'personName').value = person;
-      ['phoneSuggestions', 'nameSuggestions', 'quickPhoneSuggestions', 'quickPersonSuggestions'].forEach(id => document.getElementById(id).style.display = 'none');
-    }
-
-    function getStorageDaysCount(entryDateStr, isIndefinite) {
-      if (isIndefinite) return -1;
-      if (!entryDateStr) return 0;
-      const d = new Date(entryDateStr), now = new Date();
-      return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
-    }
-
-    function calculateDaysInStorage(entryDateStr, isIndefinite) {
-      const diff = getStorageDaysCount(entryDateStr, isIndefinite);
-      return diff === -1 ? '♾️ Indefinido' : diff <= 0 ? 'Hoy' : diff === 1 ? '1 día' : `${diff} días`;
-    }
-
-    async function loadBitmapOrImage(file) {
-      if (typeof createImageBitmap === 'function') {
-        try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {}
+    async function compressAndConvertImage(input) {
+      const file = input && input.files && input.files[0]; if (!file) return null;
+      const bmp = typeof createImageBitmap === 'function' ? await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null) : null;
+      const src = bmp || await new Promise((res, rej) => { const r = new FileReader(); r.onload = e => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = e.target.result; }; r.readAsDataURL(file); });
+      const w = src.width || 800, h = src.height || 800;
+      let out = null;
+      for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.6 }, { s: 520, q: 0.5 }]) {
+        const sc = Math.min(1, opt.s / Math.max(w, h));
+        const cv = document.createElement('canvas'); cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
+        const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(src, 0, 0, cv.width, cv.height);
+        out = cv.toDataURL('image/jpeg', opt.q);
+        if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
       }
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('No se pudo leer la imagen'));
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => resolve(img);
-          img.onerror = () => reject(new Error('Imagen no válida'));
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function compressAndConvertImage(fileInput) {
-      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-      if (!file) return null;
-      const source = await loadBitmapOrImage(file);
-      const origW = source.width || 800, origH = source.height || 800;
-      const attempts = [{ maxSide: 900, quality: 0.72 }, { maxSide: 720, quality: 0.62 }, { maxSide: 560, quality: 0.52 }, { maxSide: 420, quality: 0.42 }];
-      let bestDataUrl = null;
-      for (const opt of attempts) {
-        const scale = Math.min(1, opt.maxSide / Math.max(origW, origH));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(origW * scale));
-        canvas.height = Math.max(1, Math.round(origH * scale));
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', opt.quality);
-        bestDataUrl = dataUrl;
-        if (dataUrl.length <= MAX_PHOTO_BASE64_LENGTH) { if (source && source.close) source.close(); return dataUrl; }
-      }
-      if (source && source.close) source.close();
-      return bestDataUrl;
+      if (bmp && bmp.close) bmp.close();
+      return out;
     }
 
     document.getElementById('packageForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const entryDate = document.getElementById('entryDate').value;
-      const status = document.getElementById('status').value;
-      const cleanTrackings = getParsedTrackings().map(t => normalizeJmxCode(t)).filter(Boolean);
-      let photoBase64 = null;
-      try { photoBase64 = await compressAndConvertImage(document.getElementById('evidencePhoto')); } catch (err) { showToast('⚠️ No se pudo procesar la foto', 'warn'); }
-      const person = document.getElementById('personName').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const items = cleanTrackings.length ? cleanTrackings : [''];
+      const entryDate = document.getElementById('entryDate').value, status = document.getElementById('status').value;
+      const photo = await compressAndConvertImage(document.getElementById('evidencePhoto')).catch(() => null);
+      const list = getParsedTrackings(); const items = list.length ? list : [''];
       items.forEach((t, i) => db.ref('packages').push({
-        id: Date.now() + i, tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4), person, phone,
+        id: Date.now() + i, tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4),
+        person: document.getElementById('personName').value.trim(), phone: document.getElementById('phone').value.trim(),
         altPhone: document.getElementById('altPhone').value.trim(), phone3: document.getElementById('phone3').value.trim(),
         description: document.getElementById('description').value.trim() || '---', status,
-        isIndefinite: status === 'Resguardado' ? document.getElementById('isIndefinite').checked : false,
-        entryDate, signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: photoBase64 || null
+        isIndefinite: document.getElementById('isIndefinite').checked, entryDate,
+        signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: photo || null
       }));
       document.getElementById('packageForm').reset(); updateTrackingPreview(); setCurrentDate(); showToast('✅ Guardado', 'success');
     });
 
-    function importDataToFirebase(event) {
-      const file = event.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try { JSON.parse(e.target.result).forEach(pkg => { const jmx = normalizeJmxCode(pkg.tracking); if (jmx) db.ref('packages').push({ ...pkg, tracking: jmx }); }); showToast('✅ Respaldo cargado', 'success'); } catch (err) { showToast('Error JSON', 'error'); }
-      };
-      reader.readAsText(file);
+    function importDataToFirebase(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = e => { JSON.parse(e.target.result).forEach(p => { const t = extractStrictJmxCode(p.tracking); if (t) db.ref('packages').push({ ...p, tracking: t }); }); showToast('✅ Respaldo cargado', 'success'); };
+      r.readAsText(f);
     }
 
-    function toggleEditAnomalyField() { document.getElementById('editAnomalyGroup').style.display = document.getElementById('editStatus').value === 'Anomalía' ? 'block' : 'none'; }
-
-    function openEditModal(key) {
-      const pkg = packages.find(p => p.firebaseKey === key); if (!pkg) return;
-      document.getElementById('editKey').value = key;
-      document.getElementById('editStatus').value = pkg.status || 'Resguardado';
-      document.getElementById('editAnomalyNote').value = pkg.anomalyNote || '';
-      toggleEditAnomalyField();
-      document.getElementById('editTracking').value = pkg.tracking || '';
-      document.getElementById('editPerson').value = pkg.person || '';
-      document.getElementById('editPhone').value = pkg.phone || '';
-      document.getElementById('editAltPhone').value = pkg.altPhone || '';
-      document.getElementById('editPhone3').value = pkg.phone3 || '';
-      document.getElementById('editDescription').value = pkg.description !== '---' ? pkg.description : '';
-      document.getElementById('editIsIndefinite').checked = !!pkg.isIndefinite;
-      document.getElementById('editEntryDate').value = pkg.entryDate || '';
+    function openEditModal(k) {
+      const p = packages.find(x => x.firebaseKey === k); if (!p) return;
+      document.getElementById('editKey').value = k; document.getElementById('editStatus').value = p.status || 'Resguardado';
+      document.getElementById('editTracking').value = p.tracking || ''; document.getElementById('editPerson').value = p.person || '';
+      document.getElementById('editPhone').value = p.phone || ''; document.getElementById('editAltPhone').value = p.altPhone || '';
+      document.getElementById('editPhone3').value = p.phone3 || ''; document.getElementById('editDescription').value = p.description || '';
+      document.getElementById('editIsIndefinite').checked = !!p.isIndefinite; document.getElementById('editEntryDate').value = p.entryDate || '';
       document.getElementById('editModal').style.display = 'flex';
     }
-
     function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
-
     function savePackageEdit() {
-      const key = document.getElementById('editKey').value;
-      const trackingVal = normalizeJmxCode(document.getElementById('editTracking').value.trim());
-      if (!trackingVal) { showToast('⛔ Guía JMX inválida', 'error'); return; }
-      const newStatus = document.getElementById('editStatus').value;
-      db.ref('packages/' + key).update({
-        tracking: trackingVal, person: document.getElementById('editPerson').value.trim(),
-        phone: document.getElementById('editPhone').value.trim(), altPhone: document.getElementById('editAltPhone').value.trim(),
-        phone3: document.getElementById('editPhone3').value.trim(), description: document.getElementById('editDescription').value.trim() || '---',
-        isIndefinite: newStatus === 'Resguardado' ? document.getElementById('editIsIndefinite').checked : false,
-        entryDate: document.getElementById('editEntryDate').value, status: newStatus, anomalyNote: document.getElementById('editAnomalyNote').value.trim()
-      }, (err) => { if (!err) { closeEditModal(); showToast('✅ Cambios guardados', 'success'); } });
+      const k = document.getElementById('editKey').value, t = extractStrictJmxCode(document.getElementById('editTracking').value);
+      if (!t) { showToast('⛔ Guía inválida', 'error'); return; }
+      db.ref('packages/' + k).update({
+        tracking: t, person: document.getElementById('editPerson').value.trim(), phone: document.getElementById('editPhone').value.trim(),
+        altPhone: document.getElementById('editAltPhone').value.trim(), phone3: document.getElementById('editPhone3').value.trim(),
+        description: document.getElementById('editDescription').value.trim() || '---', isIndefinite: document.getElementById('editIsIndefinite').checked,
+        entryDate: document.getElementById('editEntryDate').value, status: document.getElementById('editStatus').value
+      }, () => { closeEditModal(); showToast('✅ Actualizado', 'success'); });
     }
 
-    function markAsDelivered(key, isDeliveredUpdate = false) {
-      isDeliveringInProgress = false;
-      document.getElementById('confirmDeliverBtn').disabled = false;
-      document.getElementById('deliverKey').value = key;
-      document.getElementById('deliverCameraInput').value = '';
-      document.getElementById('deliverGalleryInput').value = '';
-      activeDeliverPhotoInput = null;
-      document.getElementById('deliverPhotoStatus').style.display = 'none';
-      document.getElementById('deliverModalTitle').textContent = isDeliveredUpdate ? '📷 Actualizar Foto' : '📦 Entregar Paquete';
+    function markAsDelivered(k, isUpdate = false) {
+      isDeliveringInProgress = false; activeDeliverPhotoInput = null;
+      document.getElementById('deliverKey').value = k;
+      document.getElementById('deliverCameraInput').value = ''; document.getElementById('deliverGalleryInput').value = '';
+      document.getElementById('deliverPhotoStatus').textContent = '';
+      document.getElementById('deliverModalTitle').textContent = isUpdate ? '📷 Actualizar Foto' : '📦 Entregar Paquete';
       document.getElementById('deliverModal').style.display = 'flex';
     }
-
-    function closeDeliverModal() { isDeliveringInProgress = false; document.getElementById('deliverModal').style.display = 'none'; }
-
+    function handleDeliverPhotoChange(inp) {
+      if (inp.files && inp.files[0]) { activeDeliverPhotoInput = inp; document.getElementById('deliverPhotoStatus').textContent = `✅ Lista: ${inp.files[0].name}`; }
+    }
+    function closeDeliverModal() { document.getElementById('deliverModal').style.display = 'none'; }
     async function confirmDeliveryWithPhoto() {
       if (isDeliveringInProgress) return;
-      const key = document.getElementById('deliverKey').value; if (!key) return;
+      const k = document.getElementById('deliverKey').value; if (!k) return;
       isDeliveringInProgress = true;
-      const btn = document.getElementById('confirmDeliverBtn');
-      const prevText = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Subiendo...';
-
-      const selectedInput = activeDeliverPhotoInput
-        || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput')
-        : (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null));
-
-      let photoBase64 = null;
-      if (selectedInput) {
-        try { photoBase64 = await compressAndConvertImage(selectedInput); } catch (err) {
-          isDeliveringInProgress = false; btn.disabled = false; btn.textContent = prevText;
-          showToast('⛔ No se pudo leer la foto', 'error'); return;
-        }
-      }
-
+      const btn = document.getElementById('confirmDeliverBtn'); btn.disabled = true; btn.textContent = 'Subiendo...';
+      const inp = activeDeliverPhotoInput || (document.getElementById('deliverCameraInput').files.length ? document.getElementById('deliverCameraInput') : (document.getElementById('deliverGalleryInput').files.length ? document.getElementById('deliverGalleryInput') : null));
+      let photo = null;
+      if (inp) { try { photo = await compressAndConvertImage(inp); } catch (e) { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; showToast('⛔ Error al leer foto', 'error'); return; } }
       const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
       const payload = { status: 'Entregado', signedDate: now.toISOString().slice(0, 16) };
-      if (photoBase64) payload.evidencePhoto = photoBase64;
-
-      db.ref('packages/' + key).update(payload, (err) => {
-        isDeliveringInProgress = false; btn.disabled = false; btn.textContent = prevText;
-        if (err) { showToast('⛔ Error al guardar en la nube', 'error'); return; }
-        closeDeliverModal();
-        showToast(photoBase64 ? '✅ Entregado con foto guardada' : '✅ Entregado', 'success');
-      });
+      if (photo) payload.evidencePhoto = photo;
+      db.ref('packages/' + k).update(payload, () => { isDeliveringInProgress = false; btn.disabled = false; btn.textContent = 'Entregar'; closeDeliverModal(); showToast('✅ Entregado', 'success'); });
     }
 
-    function showPhotoModal(src) { document.getElementById('modalPreviewImage').src = src; document.getElementById('viewPhotoModal').style.display = 'flex'; }
+    function openPackagePhoto(k) { const p = packages.find(x => x.firebaseKey === k); if (p && p.evidencePhoto) { document.getElementById('modalPreviewImage').src = p.evidencePhoto; document.getElementById('viewPhotoModal').style.display = 'flex'; } }
     function closeViewPhotoModal() { document.getElementById('viewPhotoModal').style.display = 'none'; }
     function openLightbox(src) { document.getElementById('lightboxImage').src = src; document.getElementById('lightboxModal').style.display = 'flex'; }
     function closeLightbox() { document.getElementById('lightboxModal').style.display = 'none'; }
+    function deleteRecord(k) { if (confirm('¿Eliminar?')) db.ref('packages/' + k).remove(); }
+    function formatDate(d) { return d ? new Date(d).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '---'; }
 
-    function deleteRecord(key) { if (confirm('¿Eliminar este registro?')) db.ref('packages/' + key).remove(); }
-
-    function formatDate(dateStr) {
-      if (!dateStr) return '---';
-      return new Date(dateStr).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-    }
-
-    function formatPhoneDisplay(pkg) {
-      const m = getMetricsForPkg(pkg);
-      let html = `📱 Tel 1: ${m.mainPhone}`;
-      if (m.secondaryPhones.length) html += ` · 📞 Extra: ${m.secondaryPhones.join(', ')}`;
-      return html + `<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) · ✅ ${m.deliveredCount} ent. · 🚨 ${m.anomalyCount} anom.</span>`;
+    function searchPackages() { executeSearch(); }
+    function executeSearch() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const box = document.getElementById('searchResults');
+      if (!q) { box.style.display = 'none'; return; }
+      const list = packages.filter(p => (p.person || '').toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q) || (p.tracking || '').toLowerCase().includes(q));
+      box.style.display = 'block';
+      document.getElementById('statAnomalies').textContent = list.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
+      document.getElementById('statPending').textContent = list.filter(p => p.status === 'Resguardado').length;
+      document.getElementById('statSigned').textContent = list.filter(p => p.status === 'Entregado').length;
+      const rb = document.getElementById('riskBanner'); rb.style.display = 'block';
+      const anom = list.filter(p => p.status === 'Anomalía' || p.anomalyDate).length;
+      rb.className = 'risk-banner ' + (anom >= 3 ? 'risk-high' : (anom >= 1 ? 'risk-medium' : 'risk-low'));
+      rb.textContent = anom >= 3 ? '🚨 Reincidencia alta' : (anom >= 1 ? '⚠️ Anomalía previa' : '🟢 Dentro de límites');
+      document.getElementById('searchResultsBody').innerHTML = list.slice(0, 40).map(p => `
+        <div class="search-item-card">
+          <div style="display:flex; justify-content:space-between; gap:6px;"><strong>${p.person}</strong><span class="badge badge-${p.status === 'Entregado' ? 'entregado' : (p.status === 'Anomalía' ? 'anomalia' : 'resguardo')}">${p.status}</span></div>
+          <div><span class="pkg-tracking-pill">${p.tracking}</span></div>
+          <div class="search-item-actions">
+            <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
+            ${p.status === 'Entregado' ? `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${p.firebaseKey}', true)">✏️ ${p.evidencePhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>` : `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅ Entregar</button>`}
+            ${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}')">📷 Ver Foto</button>` : ''}
+            <button type="button" class="btn-delete" onclick="deleteRecord('${p.firebaseKey}')">🗑️</button>
+          </div>
+        </div>`).join('');
     }
 
     function renderGeneralCards() {
-      const container = document.getElementById('generalCardsContainer');
-      const activePackages = packages.filter(p => p.status === 'Resguardado');
-      document.getElementById('activeResguardoCount').textContent = `Total: ${activePackages.length}`;
-      if (!activePackages.length) { container.innerHTML = `<div class="empty-message">No hay paquetes activos en resguardo.</div>`; return; }
-      activePackages.sort((a, b) => new Date(b.entryDate || b.id) - new Date(a.entryDate || a.id));
-      container.innerHTML = activePackages.map((pkg, index) => {
-        const pkgNum = activePackages.length - index;
-        const diffDays = getStorageDaysCount(pkg.entryDate, pkg.isIndefinite);
-        let colorClass = '', colorKey = '';
-        if (!pkg.isIndefinite) {
-          if (diffDays >= 10) { colorClass = 'status-red'; colorKey = 'red'; }
-          else if (diffDays >= 7) { colorClass = 'status-orange'; colorKey = 'orange'; }
-          else if (diffDays >= 2) { colorClass = 'status-yellow'; colorKey = 'yellow'; }
-          else if (diffDays === 1) { colorClass = 'status-green'; colorKey = 'green'; }
-        }
-        const daysText = calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite);
-        const daysDisplay = colorKey ? `<span class="day-badge ${colorKey}">${daysText}</span>` : `<span class="badge badge-resguardo">${daysText}</span>`;
-        const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
+      const c = document.getElementById('generalCardsContainer');
+      const active = packages.filter(p => p.status === 'Resguardado').sort((a, b) => new Date(b.entryDate || b.id) - new Date(a.entryDate || a.id));
+      document.getElementById('activeResguardoCount').textContent = `Total: ${active.length}`;
+      if (!active.length) { c.innerHTML = '<div style="text-align:center; padding:14px; color:#64748b;">Sin paquetes en resguardo.</div>'; return; }
+      c.innerHTML = active.map((p, i) => {
+        const num = active.length - i;
+        const m = clientMetricsMap.get((p.person || '').trim().toLowerCase() || (p.phone || '').trim() || `pkg_${p.firebaseKey}`) || { mainPhone: p.phone || '---', secondaryPhones: [], deliveredCount: 0, anomalyCount: 0, activeResguardoCount: 0, resguardoDaysCount: 0 };
+        const diff = p.isIndefinite ? -1 : Math.round((new Date().setHours(0,0,0,0) - new Date(p.entryDate || Date.now()).setHours(0,0,0,0)) / 86400000);
+        const cls = diff >= 10 ? 'status-red' : (diff >= 7 ? 'status-orange' : (diff >= 2 ? 'status-yellow' : (diff === 1 ? 'status-green' : '')));
+        const badge = p.isIndefinite ? '<span class="badge-indefinido">♾️ Indefinido</span>' : `<span class="day-badge ${diff >= 10 ? 'red' : (diff >= 7 ? 'orange' : (diff >= 2 ? 'yellow' : 'green'))}">${diff <= 0 ? 'Hoy' : diff + ' d'}</span>`;
         return `
-          <div id="pkg-card-${pkg.firebaseKey}" class="pkg-card ${colorClass}">
+          <div class="pkg-card ${cls}">
             <div class="pkg-card-top">
-              <div class="pkg-card-id-group">
-                <span class="pkg-number">#${pkgNum}</span>
-                <span class="pkg-tracking-pill" onclick="copyTrackingNumber('${safeTracking}', event)">${pkg.tracking}</span>
-                ${pkg.isIndefinite ? `<span class="badge-indefinido">♾️ Indefinido</span>` : ''}
-              </div>
-              ${daysDisplay}
+              <div class="pkg-card-id-group"><span class="pkg-number">#${num}</span><span class="pkg-tracking-pill">${p.tracking}</span></div>
+              ${badge}
             </div>
-            <div class="pkg-client-name">${pkg.person}</div>
-            <div class="pkg-meta-line">${formatPhoneDisplay(pkg)}</div>
+            <div class="pkg-client-name">${p.person}</div>
+            <div class="pkg-meta-line">📱 Tel 1: ${m.mainPhone}<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) · ✅ ${m.deliveredCount} ent. · 🚨 ${m.anomalyCount} anom.</span></div>
             <div class="pkg-card-bottom">
-              <span class="pkg-meta-line">🕒 Ingreso: ${formatDate(pkg.entryDate)}</span>
+              <span class="pkg-meta-line">🕒 ${formatDate(p.entryDate)}</span>
               <div class="pkg-card-actions">
-                <button type="button" class="btn-edit" onclick="openEditModal('${pkg.firebaseKey}')">✏️ Editar</button>
-                <button type="button" class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">Entregar</button>
+                <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
+                <button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">Entregar</button>
               </div>
             </div>
           </div>`;
       }).join('');
     }
 
-    function scrollToPackage(key) {
-      const el = document.getElementById(`pkg-card-${key}`);
-      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('highlight-card'); }
-    }
-
     function generateClientReport() {
       const q = document.getElementById('reportClientInput').value.trim().toLowerCase();
-      const tbody = document.getElementById('reportTableBody');
-      if (!q) { tbody.innerHTML = `<tr><td colspan="4" class="empty-message">Escribe el nombre de un cliente arriba para ver sus entregas.</td></tr>`; return; }
+      const tb = document.getElementById('reportTableBody');
+      if (!q) { tb.innerHTML = ''; return; }
       const list = packages.filter(p => p.status === 'Entregado' && (p.person || '').toLowerCase().includes(q));
-      document.getElementById('reportSummary').textContent = `📊 Entregados: ${list.length}`;
-      tbody.innerHTML = list.length ? list.map(pkg => `<tr><td><small>${pkg.tracking}</small></td><td><strong>${pkg.person}</strong></td><td>${formatDate(pkg.signedDate)}</td><td>${pkg.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${pkg.firebaseKey}')">📷 Ver</button>` : '---'}</td></tr>`).join('') : `<tr><td colspan="4" class="empty-message">Sin entregas.</td></tr>`;
+      document.getElementById('reportSummary').textContent = `Entregados: ${list.length}`;
+      tb.innerHTML = list.map(p => `<tr><td>${p.tracking}</td><td>${p.person}</td><td>${formatDate(p.signedDate)}</td><td>${p.evidencePhoto ? `<button type="button" class="btn-photo" onclick="openPackagePhoto('${p.firebaseKey}')">📷</button>` : '---'}</td></tr>`).join('');
     }
   </script>
 </body>
