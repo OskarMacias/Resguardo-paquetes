@@ -41,22 +41,24 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 12px;
-      max-width: 1280px;
+      padding: 8px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 76px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 68px);
+      font-size: 15px;
+      line-height: 1.3;
     }
 
-    .app-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; justify-content: center; flex-wrap: wrap; }
-    .app-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    h1 { color: #0f172a; font-size: 1.3rem; text-align: center; overflow-wrap: anywhere; }
-    .status-cloud { font-size: 0.78rem; text-align: center; margin-bottom: 14px; color: #16a34a; font-weight: 700; }
+    .app-header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; justify-content: center; flex-wrap: wrap; }
+    .app-logo { width: 28px; height: 28px; object-fit: contain; border-radius: 7px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1 { color: #0f172a; font-size: 1.22rem; text-align: center; overflow-wrap: anywhere; }
+    .status-cloud { font-size: 0.8rem; text-align: center; margin-bottom: 8px; color: #16a34a; font-weight: 700; }
 
     /* Por defecto: 1 columna (ideal para app de celular y PWA) */
     .two-column {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 9px;
       align-items: start;
       width: 100%;
       overflow-x: hidden;
@@ -65,7 +67,8 @@
     /* 2 columnas solo en explorador/escritorio ancho y NO en modo app instalada */
     @media (min-width: 900px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
       body:not(.is-pwa-app) .two-column {
-        grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+        grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+        gap: 12px;
       }
     }
 
@@ -82,38 +85,38 @@
     .col-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 9px;
       min-width: 0;
       max-width: 100%;
     }
 
     .card {
       background: var(--card-bg);
-      border-radius: 12px;
-      padding: 14px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      border-radius: 11px;
+      padding: 11px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
       border: 1px solid var(--border);
       min-width: 0;
       max-width: 100%;
       overflow-x: hidden;
     }
     .card h2 {
-      font-size: 1.02rem;
-      margin-bottom: 12px;
+      font-size: 1.04rem;
+      margin-bottom: 8px;
       color: #0f172a;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 8px;
+      border-bottom: 1.5px solid #f1f5f9;
+      padding-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .section-header-right {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -122,7 +125,7 @@
       color: #ffffff;
       width: auto;
       padding: 4px 10px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -144,46 +147,46 @@
     }
     details.section-collapse > summary::-webkit-details-marker { display: none; }
     details.section-collapse[open] > summary {
-      margin-bottom: 12px;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid #f1f5f9;
+      padding-bottom: 6px;
     }
 
-    .form-group { margin-bottom: 11px; position: relative; min-width: 0; }
-    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; color: #334155; }
+    .form-group { margin-bottom: 7px; position: relative; min-width: 0; }
+    label { display: block; font-weight: 600; margin-bottom: 2px; font-size: 0.88rem; color: #334155; }
     input, select, textarea {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 10px 11px;
+      padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 0.98rem;
       outline: none;
       background: #fff;
       color: #0f172a;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 54px; }
+    textarea { resize: vertical; min-height: 46px; }
 
     button {
       background-color: var(--primary);
       color: white;
       border: none;
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       width: 100%;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
     button:hover { background-color: var(--primary-hover); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-scan {
       background-color: #0f766e;
-      padding: 9px 11px;
-      font-size: 0.82rem;
+      padding: 8px 10px;
+      font-size: 0.84rem;
       width: auto;
       border-radius: 8px;
       display: inline-flex;
@@ -195,32 +198,32 @@
     }
     .btn-scan:hover { background-color: #115e59; }
 
-    .photo-picker-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
-    .btn-camera-pick { background-color: #0284c7; padding: 9px 12px; font-size: 0.85rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .photo-picker-row { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+    .btn-camera-pick { background-color: #0284c7; padding: 8px 10px; font-size: 0.86rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-camera-pick:hover { background-color: #0369a1; }
-    .btn-gallery-pick { background-color: #7c3aed; padding: 9px 12px; font-size: 0.85rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-gallery-pick { background-color: #7c3aed; padding: 8px 10px; font-size: 0.86rem; flex: 1 1 120px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-gallery-pick:hover { background-color: #6d28d9; }
-    .photo-selected-status { font-size: 0.78rem; color: #15803d; font-weight: 600; margin-top: 6px; display: none; overflow-wrap: anywhere; }
+    .photo-selected-status { font-size: 0.82rem; color: #15803d; font-weight: 600; margin-top: 4px; display: none; overflow-wrap: anywhere; }
 
-    .btn-action { padding: 7px 11px; font-size: 0.8rem; width: auto; background-color: var(--success); border-radius: 7px; }
+    .btn-action { padding: 6px 12px; font-size: 0.86rem; width: auto; background-color: var(--success); border-radius: 7px; }
     .btn-action:hover { background-color: #15803d; }
-    .btn-edit { background-color: #0284c7; padding: 7px 11px; font-size: 0.8rem; width: auto; border-radius: 7px; }
+    .btn-edit { background-color: #0284c7; padding: 6px 11px; font-size: 0.86rem; width: auto; border-radius: 7px; }
     .btn-edit:hover { background-color: #0369a1; }
-    .btn-delete { background-color: var(--danger); padding: 7px 10px; font-size: 0.8rem; width: auto; color: white; border-radius: 7px; cursor: pointer; border: none; }
+    .btn-delete { background-color: var(--danger); padding: 6px 10px; font-size: 0.84rem; width: auto; color: white; border-radius: 7px; cursor: pointer; border: none; }
     .btn-delete:hover { background-color: #b91c1c; }
-    .btn-photo { background-color: #8b5cf6; padding: 6px 10px; font-size: 0.76rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; text-decoration: none; border: none; }
-    .btn-upload-photo { background-color: #0284c7; padding: 6px 10px; font-size: 0.76rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: none; }
-    .btn-restore { background-color: #0284c7; padding: 10px 14px; font-size: 0.9rem; }
+    .btn-photo { background-color: #8b5cf6; padding: 6px 9px; font-size: 0.8rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; text-decoration: none; border: none; }
+    .btn-upload-photo { background-color: #0284c7; padding: 6px 9px; font-size: 0.8rem; width: auto; color: white; border-radius: 6px; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: none; }
+    .btn-restore { background-color: #0284c7; padding: 9px 12px; font-size: 0.92rem; }
 
     .scan-alert-box {
       display: none;
-      padding: 10px 12px;
+      padding: 8px 10px;
       border-radius: 8px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       background: #fef2f2;
       border: 1px solid #fca5a5;
@@ -231,30 +234,29 @@
       background-color: #dc2626;
       color: #fff;
       width: auto;
-      padding: 7px 12px;
-      font-size: 0.8rem;
+      padding: 6px 11px;
+      font-size: 0.82rem;
       border-radius: 7px;
       white-space: nowrap;
     }
     .btn-quick-register:hover { background-color: #b91c1c; }
 
-    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
-    .stat-box { padding: 8px 4px; border-radius: 8px; text-align: center; font-size: 0.74rem; font-weight: 600; min-width: 0; }
+    .stats-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .stat-box { padding: 7px 4px; border-radius: 8px; text-align: center; font-size: 0.8rem; font-weight: 600; min-width: 0; }
     .stat-box.danger { background: #fee2e2; color: #991b1b; }
     .stat-box.warning { background: #fef3c7; color: #78350f; }
     .stat-box.success { background: #dcfce7; color: #14532d; }
-    .stat-number { font-size: 1.1rem; font-weight: 700; }
+    .stat-number { font-size: 1.15rem; font-weight: 700; }
 
-    .risk-banner { padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; margin-bottom: 12px; text-align: center; overflow-wrap: anywhere; }
+    .risk-banner { padding: 7px 9px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; text-align: center; overflow-wrap: anywhere; }
     .risk-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .risk-medium { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .risk-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    /* Tarjetas de Resultados de Búsqueda sin scroll horizontal */
     .search-results-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       max-height: 460px;
       overflow-y: auto;
       overflow-x: hidden;
@@ -263,56 +265,32 @@
     .search-item-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 9px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
       min-width: 0;
       max-width: 100%;
     }
     .search-item-card:hover { background: #f1f5f9; border-color: #cbd5e1; }
-    .search-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .search-item-client {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #0f172a;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .search-item-dates {
-      font-size: 0.76rem;
-      color: #475569;
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-    }
-    .search-item-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      padding-top: 4px;
-      border-top: 1px dashed #cbd5e1;
-    }
+    .search-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+    .search-item-client { font-size: 0.98rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; word-break: break-word; }
+    .search-item-dates { font-size: 0.83rem; color: #475569; line-height: 1.28; overflow-wrap: anywhere; }
+    .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 4px; border-top: 1px dashed #cbd5e1; }
 
-    .pkg-cards-list { display: flex; flex-direction: column; gap: 10px; max-width: 100%; }
+    .pkg-cards-list { display: flex; flex-direction: column; gap: 7px; max-width: 100%; }
     .pkg-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-left: 6px solid #94a3b8;
-      border-radius: 10px;
-      padding: 12px;
+      border-left: 5px solid #94a3b8;
+      border-radius: 9px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      gap: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
       min-width: 0;
       max-width: 100%;
     }
@@ -321,28 +299,22 @@
     .pkg-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fed7aa; }
     .pkg-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fecaca; }
 
-    .pkg-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pkg-card-id-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .pkg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pkg-card-id-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
     .pkg-number {
       display: inline-block;
       background: #0f172a;
       color: #ffffff;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
     }
     .pkg-tracking-pill {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.86rem;
       color: #0f172a;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -355,81 +327,68 @@
       word-break: break-all;
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
-    .pkg-tracking-pill:hover {
-      background: #eff6ff;
-      border-color: #93c5fd;
-    }
-    .pkg-tracking-pill:active {
-      transform: scale(0.96);
-    }
+    .pkg-tracking-pill:hover { background: #eff6ff; border-color: #93c5fd; }
+    .pkg-tracking-pill:active { transform: scale(0.96); }
+    .pkg-client-name { font-size: 1.04rem; font-weight: 700; color: #0f172a; line-height: 1.2; overflow-wrap: anywhere; word-break: break-word; }
+    .pkg-meta-line { font-size: 0.86rem; color: #475569; line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
+    .client-stats { font-size: 0.82rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; overflow-wrap: anywhere; }
 
-    .pkg-client-name { font-size: 0.96rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; word-break: break-word; }
-    .pkg-meta-line { font-size: 0.78rem; color: #475569; line-height: 1.35; overflow-wrap: anywhere; word-break: break-word; }
     .pkg-card-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(100, 116, 139, 0.25);
+      padding-top: 4px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.22);
     }
-    .pkg-card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pkg-card-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-    .table-wrap-no-scroll {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.8rem; table-layout: fixed; }
-    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
-    th { background-color: #f8fafc; color: #64748b; font-size: 0.76rem; }
+    .table-wrap-no-scroll { width: 100%; max-width: 100%; overflow-x: hidden; }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.84rem; table-layout: fixed; }
+    th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
+    th { background-color: #f8fafc; color: #64748b; font-size: 0.8rem; }
 
-    .day-badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; display: inline-block; white-space: nowrap; }
+    .day-badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; display: inline-block; white-space: nowrap; }
     .day-badge.green { background-color: #16a34a; color: white; }
     .day-badge.yellow { background-color: #ca8a04; color: white; }
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
 
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; white-space: nowrap; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: inline-block; white-space: nowrap; }
     .badge-resguardo { background: #fef3c7; color: #b45309; }
     .badge-entregado { background: #dcfce7; color: #15803d; }
     .badge-anomalia { background: #fee2e2; color: #991b1b; }
-    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 7px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
 
-    .client-stats { font-size: 0.74rem; font-weight: 600; color: #334155; display: block; margin-top: 2px; overflow-wrap: anywhere; }
-    .empty-message { text-align: center; color: #94a3b8; padding: 16px; font-size: 0.86rem; }
-    .section-subtitle { font-size: 0.88rem; font-weight: 700; margin-top: 10px; margin-bottom: 6px; color: #334155; border-left: 3px solid var(--primary); padding-left: 8px; overflow-wrap: anywhere; }
+    .empty-message { text-align: center; color: #94a3b8; padding: 14px; font-size: 0.9rem; }
+    .section-subtitle { font-size: 0.92rem; font-weight: 700; margin-top: 8px; margin-bottom: 5px; color: #334155; border-left: 3px solid var(--primary); padding-left: 7px; overflow-wrap: anywhere; }
 
-    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; margin: 2px; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .inventory-chip .remove-chip { cursor: pointer; margin-left: 5px; color: #dc2626; font-weight: 700; }
-
-    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
+    .inventory-chip .remove-chip { cursor: pointer; margin-left: 4px; color: #dc2626; font-weight: 700; }
+    .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; margin: 2px; border: 1px solid #bfdbfe; overflow-wrap: anywhere; word-break: break-all; max-width: 100%; }
 
     .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background-color: white; border: 1px solid var(--border); border-radius: 0 0 8px 8px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); max-height: 160px; overflow-y: auto; z-index: 2000; display: none; }
-    .autocomplete-item { padding: 10px 12px; cursor: pointer; font-size: 0.88rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
+    .autocomplete-item { padding: 9px 11px; cursor: pointer; font-size: 0.92rem; border-bottom: 1px solid #f1f5f9; overflow-wrap: anywhere; }
     .autocomplete-item:hover { background-color: #f8fafc; color: var(--primary); font-weight: 700; }
-
-    .checkbox-container { display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #1e3a8a; }
+    .checkbox-container { display: flex; align-items: center; gap: 7px; cursor: pointer; margin-top: 2px; font-size: 0.9rem; font-weight: 700; color: #1e3a8a; }
     .checkbox-container input { width: auto; cursor: pointer; }
 
     .highlight-card { animation: highlightAnim 2.2s ease-out; }
     @keyframes highlightAnim {
       0% { box-shadow: 0 0 0 4px #facc15; }
       60% { box-shadow: 0 0 0 4px #facc15; }
-      100% { box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+      100% { box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
     }
 
     .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 14px; }
-    .modal-content { background-color: white; padding: 18px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
-    .modal-header { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
+    .modal-content { background-color: white; padding: 16px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; overflow-x: hidden; outline: none; }
+    .modal-header { font-size: 1.06rem; font-weight: 700; margin-bottom: 12px; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .btn-cancel { background-color: #64748b; }
 
-    /* ============================================================
-       ESCÁNER ESTILO J&T (PANTALLA COMPLETA EN EXPLORADOR)
-       ============================================================ */
+    /* Escáner Estilo J&T */
     .jt-scanner-screen {
       display: none;
       position: fixed;
@@ -444,7 +403,6 @@
       overflow: hidden;
     }
     .jt-scanner-screen.active { display: flex; }
-
     .jt-scanner-screen:not(.browser-fullscreen) {
       inset: auto;
       left: 50%;
@@ -457,248 +415,67 @@
       border-radius: 14px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-
-    .jt-scanner-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      background: #000000;
-    }
-
+    .jt-scanner-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000000; }
     .jt-top-bar {
-      position: relative;
-      z-index: 3;
+      position: relative; z-index: 3;
       padding: calc(env(safe-area-inset-top, 10px) + 10px) 16px 12px;
-      background: rgba(24, 24, 27, 0.72);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: #ffffff;
+      background: rgba(24, 24, 27, 0.72); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #ffffff;
     }
-    .jt-top-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-    .jt-back-btn {
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 1.55rem;
-      line-height: 1;
-      padding: 4px 6px;
-      width: auto;
-      cursor: pointer;
-    }
-    .jt-back-btn:hover { background: transparent; opacity: 0.8; }
-    .jt-top-title {
-      font-size: 1.08rem;
-      font-weight: 500;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .jt-top-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .jt-back-btn { background: transparent; border: none; color: #ffffff; font-size: 1.55rem; line-height: 1; padding: 4px 6px; width: auto; cursor: pointer; }
+    .jt-top-title { font-size: 1.08rem; font-weight: 500; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .jt-flash-btn {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
-      border: none;
-      color: #cbd5e1;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      cursor: pointer;
+      width: 40px; height: 40px; min-width: 40px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16); border: none; color: #cbd5e1; font-size: 1.15rem;
+      display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
     }
-    .jt-flash-btn:hover { background: rgba(255, 255, 255, 0.25); }
-    .jt-flash-btn.flash-on {
-      background: #facc15;
-      color: #0f172a;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
-    }
-
-    .jt-scan-area-wrap {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 16px;
-      pointer-events: none;
-    }
-    .jt-viewfinder {
-      position: relative;
-      width: 92%;
-      max-width: 520px;
-      height: 230px;
-      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.46);
-      background: transparent;
-    }
-    .jt-corner {
-      position: absolute;
-      width: 34px;
-      height: 28px;
-      border-color: #ef4444;
-      border-style: solid;
-    }
+    .jt-flash-btn.flash-on { background: #facc15; color: #0f172a; box-shadow: 0 0 12px rgba(250, 204, 21, 0.7); }
+    .jt-scan-area-wrap { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 16px; pointer-events: none; }
+    .jt-viewfinder { position: relative; width: 92%; max-width: 520px; height: 230px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.46); background: transparent; }
+    .jt-corner { position: absolute; width: 34px; height: 28px; border-color: #ef4444; border-style: solid; }
     .jt-corner.tl { top: 0; left: 0; border-width: 4px 0 0 4px; }
     .jt-corner.tr { top: 0; right: 0; border-width: 4px 4px 0 0; }
     .jt-corner.bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; }
     .jt-corner.br { bottom: 0; right: 0; border-width: 0 4px 4px 0; }
-
     .jt-scan-beam {
-      position: absolute;
-      left: 6px;
-      right: 6px;
-      top: 12%;
-      height: 2px;
+      position: absolute; left: 6px; right: 6px; top: 12%; height: 2px;
       background: linear-gradient(90deg, transparent, #ef4444, transparent);
       box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
       animation: jtSweep 2s ease-in-out infinite alternate;
     }
-    @keyframes jtSweep {
-      0% { top: 12%; }
-      100% { top: 86%; }
-    }
-
-    .jt-zoom-row {
-      pointer-events: auto;
-      margin-top: 14px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .jt-zoom-pill {
-      background: rgba(15, 23, 42, 0.72);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      width: auto;
-    }
-    .jt-zoom-pill.active-zoom {
-      background: #ef4444;
-      color: #ffffff;
-      border-color: #ef4444;
-    }
-
+    @keyframes jtSweep { 0% { top: 12%; } 100% { top: 86%; } }
+    .jt-zoom-row { pointer-events: auto; margin-top: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .jt-zoom-pill { background: rgba(15, 23, 42, 0.72); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 700; width: auto; }
+    .jt-zoom-pill.active-zoom { background: #ef4444; color: #ffffff; border-color: #ef4444; }
     .jt-bottom-panel {
-      position: relative;
-      z-index: 3;
+      position: relative; z-index: 3;
       background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 65%, rgba(0, 0, 0, 0.65));
       padding: 12px 20px calc(env(safe-area-inset-bottom, 12px) + 12px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .jt-status-line {
-      text-align: center;
-      font-size: 0.82rem;
-      color: #fde047;
-      font-weight: 600;
-      min-height: 18px;
-    }
-    .jt-manual-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 480px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .jt-manual-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.65);
-      border-radius: 0;
-      color: #ffffff;
-      font-size: 0.98rem;
-      padding: 8px 4px;
-      outline: none;
-    }
-    .jt-manual-input::placeholder { color: rgba(255, 255, 255, 0.55); }
-    .jt-manual-input:focus { border-bottom-color: #ef4444; }
-    .jt-manual-ok {
-      width: auto;
-      background: #ef4444;
-      color: #ffffff;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      border-radius: 6px;
-    }
+    .jt-status-line { text-align: center; font-size: 0.84rem; color: #fde047; font-weight: 600; min-height: 18px; }
+    .jt-manual-row { display: flex; align-items: center; gap: 8px; max-width: 480px; width: 100%; margin: 0 auto; }
+    .jt-manual-input { flex: 1; background: transparent; border: none; border-bottom: 1.5px solid rgba(255, 255, 255, 0.65); border-radius: 0; color: #ffffff; font-size: 0.98rem; padding: 8px 4px; outline: none; }
+    .jt-manual-ok { width: auto; background: #ef4444; color: #ffffff; padding: 7px 14px; font-size: 0.84rem; border-radius: 6px; }
+    .jt-mode-tabs { display: flex; justify-content: space-around; align-items: center; padding-top: 4px; }
+    .jt-mode-tab { background: transparent; border: none; color: rgba(255, 255, 255, 0.6); font-size: 0.92rem; font-weight: 600; padding: 6px 12px 10px; width: auto; position: relative; border-radius: 0; }
+    .jt-mode-tab.active { color: #ffffff; }
+    .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 2px; background: #ffffff; }
 
-    .jt-mode-tabs {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding-top: 4px;
-    }
-    .jt-mode-tab {
-      background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 6px 12px 10px;
-      width: auto;
-      position: relative;
-      border-radius: 0;
-    }
-    .jt-mode-tab:hover { background: transparent; }
-    .jt-mode-tab.active {
-      color: #ffffff;
-    }
-    .jt-mode-tab.active::after {
-      content: '';
-      position: absolute;
-      bottom: 2px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 3px;
-      border-radius: 2px;
-      background: #ffffff;
-    }
-
-    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
+    .report-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
     .preview-img { max-width: 100%; max-height: 350px; border-radius: 8px; margin: 10px auto; border: 1px solid var(--border); display: block; cursor: zoom-in; }
 
     .lightbox-modal { display: none; position: fixed; z-index: 4000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
     .lightbox-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 6px; }
 
     #toastBanner {
-      position: fixed;
-      top: 14px;
-      left: 50%;
+      position: fixed; top: 14px; left: 50%;
       transform: translateX(-50%) translateY(-120px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      z-index: 4500;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-      transition: transform 0.25s ease;
-      max-width: 92vw;
-      text-align: center;
-      pointer-events: none;
+      background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600; z-index: 4500;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25); transition: transform 0.25s ease;
+      max-width: 92vw; text-align: center; pointer-events: none;
     }
     #toastBanner.show { transform: translateX(-50%) translateY(0); }
     #toastBanner.toast-success { background: #15803d; }
@@ -706,25 +483,15 @@
     #toastBanner.toast-error { background: #b91c1c; }
 
     #installBanner {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #1e293b;
-      color: white;
-      padding: 12px 16px;
-      z-index: 3000;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.25);
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: #1e293b; color: white; padding: 12px 16px; z-index: 3000;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.25); align-items: center; gap: 10px;
+      flex-wrap: wrap; justify-content: space-between;
       padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     }
     #installBanner.show { display: flex; }
-    #installBanner p { margin: 0; font-size: 0.9rem; flex: 1 1 180px; }
-    #installBanner button { width: auto; padding: 8px 16px; font-size: 0.85rem; background: #16a34a; }
+    #installBanner p { margin: 0; font-size: 0.92rem; flex: 1 1 180px; }
+    #installBanner button { width: auto; padding: 8px 16px; font-size: 0.86rem; background: #16a34a; }
     #installBanner .btn-close-install { background: transparent; color: #94a3b8; padding: 6px 10px; font-size: 1.1rem; width: auto; line-height: 1; }
   </style>
 </head>
@@ -740,7 +507,7 @@
 
   <!-- DISTRIBUCIÓN: 1 columna en app de celular / 2 columnas en explorador -->
   <div class="two-column">
-    <!-- PARTE IZQUIERDA: Buscador, Registro y Respaldo -->
+    <!-- PARTE IZQUIERDA: Buscador, Registro (colapsado por defecto) y Respaldo -->
     <div class="col-stack">
       <!-- 1. Buscador General -->
       <div class="card">
@@ -750,7 +517,7 @@
           <button type="button" class="btn-scan" onclick="handleScanButtonClick('search')">📷 Escanear</button>
         </div>
 
-        <div id="searchResults" style="display: none; margin-top: 12px;">
+        <div id="searchResults" style="display: none; margin-top: 10px;">
           <div class="stats-container">
             <div class="stat-box danger"><div>🚨 Anomalías</div><div class="stat-number" id="statAnomalies">0</div></div>
             <div class="stat-box warning"><div>📦 Resguardos</div><div class="stat-number" id="statPending">0</div></div>
@@ -764,66 +531,68 @@
         </div>
       </div>
 
-      <!-- 2. Registrar Paquete(s) / Anomalía -->
+      <!-- 2. Registrar Paquete(s) / Anomalía (Colapsado por defecto) -->
       <div class="card" id="registerPackageCard">
-        <h2>➕ Registrar Paquete(s) / Anomalía</h2>
-        <form id="packageForm" autocomplete="off">
-          <div class="form-group">
-            <label>Estado del Registro</label>
-            <select id="status" onchange="toggleAnomalyMode()">
-              <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
-              <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
-              <option value="Entregado">Entregado / Firmado</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Teléfono 1 (Principal)</label>
-            <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
-            <div id="phoneSuggestions" class="autocomplete-list"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Nombre de la persona</label>
-            <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
-            <div id="nameSuggestions" class="autocomplete-list"></div>
-          </div>
-
-          <div class="form-group" id="trackingGroup">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
-              <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX + 12 dígitos)</small></label>
-              <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
+        <details id="registerCollapse" class="section-collapse">
+          <summary>➕ Registrar Paquete(s) / Anomalía <span>▾</span></summary>
+          <form id="packageForm" autocomplete="off">
+            <div class="form-group">
+              <label>Estado del Registro</label>
+              <select id="status" onchange="toggleAnomalyMode()">
+                <option value="Resguardado">En Resguardo (Pide guardar en bodega)</option>
+                <option value="Anomalía">Anomalía (No entregado / No vino Día 1)</option>
+                <option value="Entregado">Entregado / Firmado</option>
+              </select>
             </div>
-            <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
-            <div id="trackingPreview" style="margin-top: 4px;"></div>
-          </div>
 
-          <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
-          <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
-          <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
+            <div class="form-group">
+              <label>Teléfono 1 (Principal)</label>
+              <input type="tel" id="phone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'main')">
+              <div id="phoneSuggestions" class="autocomplete-list"></div>
+            </div>
 
-          <div class="form-group" id="indefiniteResguardoGroup">
-            <label class="checkbox-container">
-              <input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
-            </label>
-          </div>
+            <div class="form-group">
+              <label>Nombre de la persona</label>
+              <input type="text" id="personName" required placeholder="Ej: Yuliana Lopez" oninput="handleAutoComplete('name', 'main')">
+              <div id="nameSuggestions" class="autocomplete-list"></div>
+            </div>
 
-          <div class="form-group" id="anomalyGroup" style="display: none;">
-            <label>Motivo de Anomalía</label>
-            <select id="anomalyReasonSelect" onchange="checkCustomReason()" style="margin-bottom: 5px;">
-              <option value="No pasó a recoger el primer día">No pasó a recoger el primer día</option>
-              <option value="Prometió pasar mañana">Prometió pasar mañana</option>
-              <option value="Fuera de la ciudad">Fuera de la ciudad</option>
-              <option value="No contesta llamadas / WhatsApp">No contesta llamadas / WhatsApp</option>
-              <option value="OTRO">Otro motivo (Escribir abajo)</option>
-            </select>
-            <input type="text" id="anomalyNote" placeholder="Escribe el motivo..." style="display: none;">
-          </div>
+            <div class="form-group" id="trackingGroup">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
+                <label style="margin-bottom: 0;">Número(s) de Guía <small style="color:#64748b; font-weight:normal;">(Solo JMX + 12 dígitos)</small></label>
+                <button type="button" class="btn-scan" onclick="handleScanButtonClick('register')">📷 Escanear Guía</button>
+              </div>
+              <textarea id="trackingNum" placeholder="Ej: JMX001009820094..." oninput="updateTrackingPreview()"></textarea>
+              <div id="trackingPreview" style="margin-top: 4px;"></div>
+            </div>
 
-          <div class="form-group"><label>Foto de Evidencia (Galería o Cámara)</label><input type="file" id="evidencePhoto" accept="image/*"></div>
-          <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
-          <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
-        </form>
+            <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="altPhone" placeholder="Segundo número"></div>
+            <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="phone3" placeholder="Tercer número"></div>
+            <div class="form-group" id="descGroup"><label>Descripción (Opcional)</label><input type="text" id="description"></div>
+
+            <div class="form-group" id="indefiniteResguardoGroup">
+              <label class="checkbox-container">
+                <input type="checkbox" id="isIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
+              </label>
+            </div>
+
+            <div class="form-group" id="anomalyGroup" style="display: none;">
+              <label>Motivo de Anomalía</label>
+              <select id="anomalyReasonSelect" onchange="checkCustomReason()" style="margin-bottom: 5px;">
+                <option value="No pasó a recoger el primer día">No pasó a recoger el primer día</option>
+                <option value="Prometió pasar mañana">Prometió pasar mañana</option>
+                <option value="Fuera de la ciudad">Fuera de la ciudad</option>
+                <option value="No contesta llamadas / WhatsApp">No contesta llamadas / WhatsApp</option>
+                <option value="OTRO">Otro motivo (Escribir abajo)</option>
+              </select>
+              <input type="text" id="anomalyNote" placeholder="Escribe el motivo..." style="display: none;">
+            </div>
+
+            <div class="form-group"><label>Foto de Evidencia (Galería o Cámara)</label><input type="file" id="evidencePhoto" accept="image/*"></div>
+            <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="entryDate" required></div>
+            <button type="submit" id="saveSubmitBtn">Guardar Registro</button>
+          </form>
+        </details>
       </div>
 
       <!-- 3. Cargar Respaldo (Plegable) -->
@@ -841,38 +610,38 @@
       <!-- 4. Control de Inventario / Auditoría Física -->
       <div class="card" style="border-left: 5px solid #0284c7;">
         <h2>🔍 Control de Inventario / Auditoría Física</h2>
-        <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
+        <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 8px;">
           Solo se toman guías con formato <strong>JMX + 12 dígitos</strong>. Si un paquete <strong>no está registrado</strong>, te alerta al instante para darlo de alta.
         </p>
 
         <div class="form-group" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
           <input type="text" id="inventoryScanInput" style="flex: 1 1 160px; min-width: 0;" placeholder="Escanea o escribe guía JMX..." onkeypress="if(event.key==='Enter'){addPhysicalItem(); event.preventDefault();}">
           <button type="button" class="btn-scan" onclick="handleScanButtonClick('inventory')">📷 Escanear</button>
-          <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 9px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.84rem; white-space: nowrap;">➕ Agregar</button>
+          <button type="button" onclick="addPhysicalItem()" style="width: auto; padding: 8px 12px; background-color: #0284c7; border-radius: 8px; font-size: 0.86rem; white-space: nowrap;">➕ Agregar</button>
         </div>
 
         <div id="unregisteredScanAlert" class="scan-alert-box"></div>
 
-        <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
-          <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
-          <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.8rem; padding: 7px 11px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
+        <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
+          <button type="button" onclick="copyInventoryBackup()" style="background-color: #0d9488; font-size: 0.84rem; padding: 7px 10px; width: auto; flex: 1 1 120px;">📋 Copiar Guías</button>
+          <button type="button" onclick="openPasteModal()" style="background-color: #7c3aed; font-size: 0.84rem; padding: 7px 10px; width: auto; flex: 1 1 120px;">📥 Pegar Bloque</button>
         </div>
 
-        <div id="scannedChipsContainer" style="margin-bottom: 10px; min-height: 36px; border: 1px dashed #cbd5e1; padding: 7px; border-radius: 8px; background: #f8fafc;">
+        <div id="scannedChipsContainer" style="margin-bottom: 8px; min-height: 34px; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 8px; background: #f8fafc;">
           <small style="color:#94a3b8;" id="emptyInventoryHint">Ninguna guía agregada a la revisión física aún.</small>
         </div>
 
-        <div style="display: flex; gap: 8px;">
+        <div style="display: flex; gap: 6px;">
           <button type="button" onclick="processInventoryAudit()" style="background-color: var(--primary); flex: 1;">📋 Comparar con Sistema</button>
-          <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 10px 14px;">Limpiar</button>
+          <button type="button" onclick="clearInventoryAudit()" style="background-color: #64748b; width: auto; padding: 9px 13px;">Limpiar</button>
         </div>
 
-        <div id="auditResults" style="display: none; margin-top: 12px;">
-          <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 8px; margin-bottom: 10px;">
-            <strong style="color: #166534; font-size: 0.9rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
+        <div id="auditResults" style="display: none; margin-top: 10px;">
+          <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px;">
+            <strong style="color: #166534; font-size: 0.92rem;">🟢 Coincidentes en Físico y Sistema: <span id="countMatched">0</span></strong>
           </div>
 
-          <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 12px;">
+          <div id="unregisteredAuditContainer" style="display: none; margin-bottom: 10px;">
             <div class="section-subtitle" style="border-left-color: #d97706; color: #b45309;">
               ❓ Escaneados en Físico pero NO Registrados en Sistema:
             </div>
@@ -887,7 +656,7 @@
           <div id="missingAuditContainer" style="display: none;">
             <div class="section-subtitle" style="border-left-color: #dc2626; color: #991b1b; display: flex; justify-content: space-between; align-items: center;">
               <span>⚠️ Paquetes Faltantes en Físico:</span>
-              <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">0</span>
+              <span id="missingCountBadge" style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.78rem;">0</span>
             </div>
             <div class="table-wrap-no-scroll" style="max-height: 200px; overflow-y: auto;">
               <table>
@@ -905,7 +674,7 @@
           <span>📋 Paquetes Activos en Resguardo</span>
           <div class="section-header-right">
             <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
-            <span style="background: #2563eb; color: white; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem;" id="activeResguardoCount">Total: 0</span>
+            <span style="background: #2563eb; color: white; padding: 3px 9px; border-radius: 999px; font-size: 0.84rem;" id="activeResguardoCount">Total: 0</span>
           </div>
         </h2>
         <div id="generalCardsContainer" class="pkg-cards-list"></div>
@@ -920,7 +689,7 @@
             <div><label>Fecha Inicio</label><input type="date" id="reportStartDate" onchange="generateClientReport()"></div>
             <div><label>Fecha Fin</label><input type="date" id="reportEndDate" onchange="generateClientReport()"></div>
           </div>
-          <div id="reportSummary" style="font-weight: 700; margin-bottom: 10px; color: #1e3a8a; font-size: 0.85rem; overflow-wrap: anywhere;"></div>
+          <div id="reportSummary" style="font-weight: 700; margin-bottom: 8px; color: #1e3a8a; font-size: 0.88rem; overflow-wrap: anywhere;"></div>
           <div class="table-wrap-no-scroll">
             <table>
               <thead><tr><th>Guía</th><th>Cliente</th><th>Fecha Entrega</th><th>Evidencia</th></tr></thead>
@@ -939,7 +708,6 @@
     <video id="scannerVideo" class="jt-scanner-video" playsinline muted></video>
     <canvas id="scannerWorkCanvas" style="display: none;"></canvas>
 
-    <!-- Barra Superior -->
     <div class="jt-top-bar">
       <div class="jt-top-left">
         <button type="button" class="jt-back-btn" onclick="closeBarcodeScanner()" aria-label="Volver">←</button>
@@ -948,7 +716,6 @@
       <button type="button" id="torchBtn" class="jt-flash-btn" onclick="toggleTorch()" aria-label="Linterna">⚡</button>
     </div>
 
-    <!-- Marco Rojo Central + Control de Zoom -->
     <div class="jt-scan-area-wrap">
       <div class="jt-viewfinder" id="jtViewfinder">
         <div class="jt-corner tl"></div>
@@ -965,7 +732,6 @@
       </div>
     </div>
 
-    <!-- Panel Inferior -->
     <div class="jt-bottom-panel">
       <div id="scannerStatus" class="jt-status-line">Enfocando código de barras / QR...</div>
 
@@ -986,10 +752,7 @@
     <div class="modal-content" tabindex="-1">
       <div class="modal-header">🚨 Paquete No Registrado — Registrar Ahora</div>
       <form id="quickRegisterForm" autocomplete="off">
-        <div class="form-group">
-          <label>Número de Guía Escaneado</label>
-          <input type="text" id="quickTracking" required readonly style="background:#f1f5f9; font-weight:bold;">
-        </div>
+        <div class="form-group"><label>Número de Guía Escaneado</label><input type="text" id="quickTracking" required readonly style="background:#f1f5f9; font-weight:bold;"></div>
         <div class="form-group">
           <label>Teléfono 1 (Principal)</label>
           <input type="tel" id="quickPhone" required placeholder="Ej: 6671234567" oninput="handleAutoComplete('phone', 'quick')">
@@ -1000,23 +763,10 @@
           <input type="text" id="quickPerson" required placeholder="Ej: Juan Pérez" oninput="handleAutoComplete('name', 'quick')">
           <div id="quickPersonSuggestions" class="autocomplete-list"></div>
         </div>
-        <div class="form-group">
-          <label>Teléfono 2 (Opcional)</label>
-          <input type="tel" id="quickPhone2" placeholder="Segundo número">
-        </div>
-        <div class="form-group">
-          <label>Teléfono 3 (Opcional)</label>
-          <input type="tel" id="quickPhone3" placeholder="Tercer número">
-        </div>
-        <div class="form-group">
-          <label>Descripción (Opcional)</label>
-          <input type="text" id="quickDesc" placeholder="Ej: Bolsa, caja chica...">
-        </div>
-        <div class="form-group">
-          <label class="checkbox-container">
-            <input type="checkbox" id="quickIsIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)
-          </label>
-        </div>
+        <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="quickPhone2" placeholder="Segundo número"></div>
+        <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="quickPhone3" placeholder="Tercer número"></div>
+        <div class="form-group"><label>Descripción (Opcional)</label><input type="text" id="quickDesc" placeholder="Ej: Bolsa, caja chica..."></div>
+        <div class="form-group"><label class="checkbox-container"><input type="checkbox" id="quickIsIndefinite"> ♾️ Resguardo Indefinido (Sin fecha límite)</label></div>
         <div class="form-group">
           <label>Estado inicial</label>
           <select id="quickStatus">
@@ -1046,21 +796,14 @@
           <option value="Entregado">Entregado</option>
         </select>
       </div>
-      <div class="form-group" id="editAnomalyGroup" style="display: none;">
-        <label>Motivo / Nota de Anomalía</label>
-        <input type="text" id="editAnomalyNote" placeholder="Motivo de anomalía...">
-      </div>
+      <div class="form-group" id="editAnomalyGroup" style="display: none;"><label>Motivo / Nota de Anomalía</label><input type="text" id="editAnomalyNote" placeholder="Motivo de anomalía..."></div>
       <div class="form-group"><label>Número de Guía (JMX + 12 dígitos)</label><input type="text" id="editTracking"></div>
       <div class="form-group"><label>Nombre del Propietario</label><input type="text" id="editPerson"></div>
       <div class="form-group"><label>Teléfono 1 (Principal)</label><input type="tel" id="editPhone"></div>
       <div class="form-group"><label>Teléfono 2 (Opcional)</label><input type="tel" id="editAltPhone"></div>
       <div class="form-group"><label>Teléfono 3 (Opcional)</label><input type="tel" id="editPhone3"></div>
       <div class="form-group"><label>Descripción</label><input type="text" id="editDescription"></div>
-      <div class="form-group">
-        <label class="checkbox-container">
-          <input type="checkbox" id="editIsIndefinite"> ♾️ Resguardo Indefinido
-        </label>
-      </div>
+      <div class="form-group"><label class="checkbox-container"><input type="checkbox" id="editIsIndefinite"> ♾️ Resguardo Indefinido</label></div>
       <div class="form-group"><label>Fecha de Registro</label><input type="datetime-local" id="editEntryDate"></div>
       <div class="modal-actions">
         <button type="button" onclick="savePackageEdit()">Guardar Cambios</button>
@@ -1084,7 +827,7 @@
         </div>
         <div id="deliverPhotoStatus" class="photo-selected-status"></div>
       </div>
-      <p style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">💡 <em>Tip: Toma o sube una foto, o presiona Enter para entregar de inmediato sin foto.</em></p>
+      <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">💡 <em>Tip: Toma o sube una foto, o presiona Enter para entregar de inmediato sin foto.</em></p>
       <div class="modal-actions">
         <button type="button" id="confirmDeliverBtn" onclick="confirmDeliveryWithPhoto()">Entregar</button>
         <button type="button" class="btn-cancel" onclick="closeDeliverModal()">Cancelar</button>
@@ -1096,10 +839,8 @@
   <div id="pasteModal" class="modal">
     <div class="modal-content" tabindex="-1">
       <div class="modal-header">📥 Pegar Bloque de Guías (Inventario)</div>
-      <p style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">Solo se agregarán las guías con formato <strong>JMX + 12 dígitos</strong>:</p>
-      <div class="form-group">
-        <textarea id="pasteTrackingsText" rows="6" placeholder="JMX001009820094, JMX601086349658..."></textarea>
-      </div>
+      <p style="font-size:0.84rem; color:#64748b; margin-bottom:8px;">Solo se agregarán las guías con formato <strong>JMX + 12 dígitos</strong>:</p>
+      <div class="form-group"><textarea id="pasteTrackingsText" rows="6" placeholder="JMX001009820094, JMX601086349658..."></textarea></div>
       <div class="modal-actions">
         <button type="button" onclick="processPastedTrackings()">Procesar y Agregar</button>
         <button type="button" class="btn-cancel" onclick="closePasteModal()">Cancelar</button>
@@ -1111,9 +852,9 @@
   <div id="viewPhotoModal" class="modal">
     <div class="modal-content" tabindex="-1" style="text-align: center;">
       <div class="modal-header">📷 Evidencia de Entrega / Resguardo</div>
-      <p style="font-size:0.75rem; color:#64748b; margin-bottom:5px;">💡 Toca la imagen para verla en pantalla completa</p>
+      <p style="font-size:0.8rem; color:#64748b; margin-bottom:5px;">💡 Toca la imagen para verla en pantalla completa</p>
       <img id="modalPreviewImage" class="preview-img" src="" alt="Evidencia" onclick="openLightbox(this.src)">
-      <div class="modal-actions" style="margin-top: 15px;">
+      <div class="modal-actions" style="margin-top: 12px;">
         <button type="button" class="btn-cancel" onclick="closeViewPhotoModal()">Cerrar</button>
       </div>
     </div>
@@ -1304,11 +1045,8 @@
         temp.select();
         const ok = document.execCommand('copy');
         document.body.removeChild(temp);
-        if (ok) {
-          onSuccess();
-        } else {
-          showToast('No se pudo copiar la guía', 'error');
-        }
+        if (ok) onSuccess();
+        else showToast('No se pudo copiar la guía', 'error');
       } catch (e) {
         showToast('No se pudo copiar la guía', 'error');
       }
@@ -1335,9 +1073,7 @@
 
     function playScanFeedback(isError = false) {
       try {
-        if (navigator.vibrate) {
-          navigator.vibrate(isError ? [90, 50, 90] : 55);
-        }
+        if (navigator.vibrate) navigator.vibrate(isError ? [90, 50, 90] : 55);
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         if (!audioCtx) audioCtx = new Ctx();
@@ -1355,7 +1091,9 @@
     }
 
     function jumpToRegisterForm() {
+      const detailsEl = document.getElementById('registerCollapse');
       const card = document.getElementById('registerPackageCard');
+      if (detailsEl) detailsEl.open = true;
       if (!card) return;
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const phoneInput = document.getElementById('phone');
@@ -1380,7 +1118,6 @@
       }, 2200);
     }
 
-    // Regla estricta: JMX + exactamente 12 dígitos
     function extractStrictJmxCode(rawText) {
       const text = String(rawText || '').trim().toUpperCase();
       if (!text) return null;
@@ -1422,19 +1159,12 @@
     function buildZxingHints() {
       const hints = new Map();
       hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      if (ZXing.DecodeHintType.ALSO_INVERTED) {
-        hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
-      }
+      if (ZXing.DecodeHintType.ALSO_INVERTED) hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
       if (ZXing.BarcodeFormat) {
         hints.set(ZXing.BarcodeFormat.POSSIBLE_FORMATS, [
-          ZXing.BarcodeFormat.CODE_128,
-          ZXing.BarcodeFormat.CODE_39,
-          ZXing.BarcodeFormat.CODE_93,
-          ZXing.BarcodeFormat.QR_CODE,
-          ZXing.BarcodeFormat.DATA_MATRIX,
-          ZXing.BarcodeFormat.EAN_13,
-          ZXing.BarcodeFormat.EAN_8,
-          ZXing.BarcodeFormat.ITF
+          ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.CODE_93,
+          ZXing.BarcodeFormat.QR_CODE, ZXing.BarcodeFormat.DATA_MATRIX, ZXing.BarcodeFormat.EAN_13,
+          ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.ITF
         ]);
       }
       return hints;
@@ -1447,16 +1177,7 @@
     async function initNativeDetectorIfAvailable() {
       if (!('BarcodeDetector' in window)) return null;
       try {
-        const formats = [
-          'code_128',
-          'code_39',
-          'code_93',
-          'qr_code',
-          'data_matrix',
-          'ean_13',
-          'ean_8',
-          'itf'
-        ];
+        const formats = ['code_128', 'code_39', 'code_93', 'qr_code', 'data_matrix', 'ean_13', 'ean_8', 'itf'];
         if (typeof BarcodeDetector.getSupportedFormats === 'function') {
           const supported = await BarcodeDetector.getSupportedFormats();
           const filtered = formats.filter(f => supported.includes(f));
@@ -1494,20 +1215,15 @@
       if (!cleanRaw) return;
 
       const now = Date.now();
-      if (cleanRaw === lastScannedValue && (now - lastScannedTime) < 1100) {
-        return;
-      }
+      if (cleanRaw === lastScannedValue && (now - lastScannedTime) < 1100) return;
       lastScannedValue = cleanRaw;
       lastScannedTime = now;
 
       const jmxCode = extractStrictJmxCode(cleanRaw);
-
       if (!jmxCode) {
         playScanFeedback(true);
         const statusEl = document.getElementById('scannerStatus');
-        if (statusEl) {
-          statusEl.textContent = '⛔ Solo se acepta JMX + 12 números (se ignoró el código leído)';
-        }
+        if (statusEl) statusEl.textContent = '⛔ Solo se acepta JMX + 12 números (se ignoró el código leído)';
         showToast('⛔ Lectura ignorada: no contiene JMX + 12 números', 'error');
         return;
       }
@@ -1525,11 +1241,7 @@
       if (scannerTarget === 'register') {
         const ta = document.getElementById('trackingNum');
         const current = ta.value.trim();
-        const existingLines = current
-          .split(/[\n,;\s]+/)
-          .map(x => extractStrictJmxCode(x))
-          .filter(Boolean);
-
+        const existingLines = current.split(/[\n,;\s]+/).map(x => extractStrictJmxCode(x)).filter(Boolean);
         if (!existingLines.includes(jmxCode)) {
           ta.value = current ? `${current}\n${jmxCode}` : jmxCode;
           updateTrackingPreview();
@@ -1622,9 +1334,7 @@
               const luminance = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
               const binaryBitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(luminance));
               const res = zxingCanvasReader.decodeBitmap(binaryBitmap);
-              if (res && res.getText()) {
-                handleDetectedBarcodeText(res.getText());
-              }
+              if (res && res.getText()) handleDetectedBarcodeText(res.getText());
             }
           }
         } catch (e) {
@@ -1643,16 +1353,10 @@
 
     async function toggleTorch() {
       const torchBtn = document.getElementById('torchBtn');
-      if (!activeVideoTrack) {
-        showToast('Cámara no activa', 'warn');
-        return;
-      }
+      if (!activeVideoTrack) { showToast('Cámara no activa', 'warn'); return; }
       try {
         const caps = activeVideoTrack.getCapabilities ? activeVideoTrack.getCapabilities() : {};
-        if (!caps.torch) {
-          showToast('Este lente no permite encender linterna desde el navegador', 'warn');
-          return;
-        }
+        if (!caps.torch) { showToast('Este lente no permite encender linterna desde el navegador', 'warn'); return; }
         torchEnabled = !torchEnabled;
         await activeVideoTrack.applyConstraints({ advanced: [{ torch: torchEnabled }] });
         torchBtn.classList.toggle('flash-on', torchEnabled);
@@ -1665,9 +1369,7 @@
 
     async function requestFullScreenView(el) {
       try {
-        if (el.requestFullscreen && !document.fullscreenElement) {
-          await el.requestFullscreen();
-        }
+        if (el.requestFullscreen && !document.fullscreenElement) await el.requestFullscreen();
       } catch (e) {}
     }
 
@@ -1689,22 +1391,13 @@
       torchBtn.classList.remove('flash-on');
       manualInput.value = '';
 
-      if (target === 'inventory') {
-        titleEl.textContent = 'Escaneo del número de guía';
-        setScannerBatchMode(true);
-      } else if (target === 'register') {
-        titleEl.textContent = 'Escaneo del número de guía';
-        setScannerBatchMode(false);
-      } else {
-        titleEl.textContent = 'Buscar guía por escáner';
-        setScannerBatchMode(false);
-      }
+      if (target === 'inventory') { titleEl.textContent = 'Escaneo del número de guía'; setScannerBatchMode(true); }
+      else if (target === 'register') { titleEl.textContent = 'Escaneo del número de guía'; setScannerBatchMode(false); }
+      else { titleEl.textContent = 'Buscar guía por escáner'; setScannerBatchMode(false); }
 
       modal.classList.toggle('browser-fullscreen', browserFullScreenMode);
       modal.classList.add('active');
-      if (browserFullScreenMode) {
-        await requestFullScreenView(modal);
-      }
+      if (browserFullScreenMode) await requestFullScreenView(modal);
       statusEl.textContent = 'Iniciando cámara de alta velocidad...';
 
       nativeBarcodeDetector = await initNativeDetectorIfAvailable();
@@ -1719,32 +1412,17 @@
       }
 
       try {
-        if (codeReader) {
-          try { codeReader.reset(); } catch (e) {}
-        }
-        if (typeof ZXing !== 'undefined') {
-          codeReader = createFastReader();
-        }
+        if (codeReader) { try { codeReader.reset(); } catch (e) {} }
+        if (typeof ZXing !== 'undefined') codeReader = createFastReader();
 
         const constraints = {
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 },
-            focusMode: { ideal: 'continuous' }
-          }
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: { ideal: 'continuous' } }
         };
 
         if (codeReader) {
-          await codeReader.decodeFromConstraints(
-            constraints,
-            'scannerVideo',
-            (result) => {
-              if (result && result.getText()) {
-                handleDetectedBarcodeText(result.getText());
-              }
-            }
-          );
+          await codeReader.decodeFromConstraints(constraints, 'scannerVideo', (result) => {
+            if (result && result.getText()) handleDetectedBarcodeText(result.getText());
+          });
         } else if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           const stream = await navigator.mediaDevices.getUserMedia(constraints);
           videoEl.srcObject = stream;
@@ -1768,14 +1446,10 @@
 
     function closeBarcodeScanner() {
       stopHighSensitivityLoop();
-      if (codeReader) {
-        try { codeReader.reset(); } catch (e) {}
-      }
+      if (codeReader) { try { codeReader.reset(); } catch (e) {} }
       const videoEl = document.getElementById('scannerVideo');
       if (videoEl && videoEl.srcObject) {
-        try {
-          videoEl.srcObject.getTracks().forEach(t => t.stop());
-        } catch (e) {}
+        try { videoEl.srcObject.getTracks().forEach(t => t.stop()); } catch (e) {}
         videoEl.srcObject = null;
       }
       activeVideoTrack = null;
@@ -1801,9 +1475,7 @@
 
       packages.forEach(p => {
         const tKey = String(p.tracking || '').trim().toUpperCase();
-        if (tKey && !packageByTrackingMap.has(tKey)) {
-          packageByTrackingMap.set(tKey, p);
-        }
+        if (tKey && !packageByTrackingMap.has(tKey)) packageByTrackingMap.set(tKey, p);
 
         const nameKey = (p.person || '').trim().toLowerCase();
         const phoneKey = (p.phone || '').trim();
@@ -1824,7 +1496,6 @@
           if (p.phone) phonesSet.add(String(p.phone).trim());
           if (p.altPhone) altPhonesSet.add(String(p.altPhone).trim());
           if (p.phone3) altPhonesSet.add(String(p.phone3).trim());
-
           if (p.status === 'Entregado') deliveredCount++;
           if (p.status === 'Anomalía' || p.anomalyDate) anomalyCount++;
           if (p.status === 'Resguardado') {
@@ -1838,9 +1509,7 @@
         const extraPhones = primaryPhonesArr.slice(1);
         const allSecondaryPhones = Array.from(altPhonesSet).filter(tp => tp && tp !== mainPhone);
         extraPhones.forEach(ep => {
-          if (ep && ep !== mainPhone && !allSecondaryPhones.includes(ep)) {
-            allSecondaryPhones.push(ep);
-          }
+          if (ep && ep !== mainPhone && !allSecondaryPhones.includes(ep)) allSecondaryPhones.push(ep);
         });
 
         clientMetricsMap.set(key, {
@@ -1861,10 +1530,7 @@
       return clientMetricsMap.get(key) || {
         mainPhone: pkg.phone || '---',
         secondaryPhones: [pkg.altPhone, pkg.phone3].filter(Boolean),
-        deliveredCount: 0,
-        anomalyCount: 0,
-        activeResguardoCount: 0,
-        resguardoDaysCount: 0
+        deliveredCount: 0, anomalyCount: 0, activeResguardoCount: 0, resguardoDaysCount: 0
       };
     }
 
@@ -1877,9 +1543,7 @@
 
         const nextList = [];
         if (data) {
-          Object.keys(data).forEach(key => {
-            nextList.push({ firebaseKey: key, ...data[key] });
-          });
+          Object.keys(data).forEach(key => nextList.push({ firebaseKey: key, ...data[key] }));
         }
         packages = nextList;
         savePackagesCache(packages);
@@ -1895,9 +1559,7 @@
         renderScannedChips();
         executeSearch();
         generateClientReport();
-        if (document.getElementById('auditResults').style.display === 'block') {
-          processInventoryAudit();
-        }
+        if (document.getElementById('auditResults').style.display === 'block') processInventoryAudit();
       }, 60);
     }
 
@@ -1918,10 +1580,7 @@
 
     function openQuickRegisterModal(code) {
       const jmxCode = normalizeJmxCode(code);
-      if (!jmxCode) {
-        showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error');
-        return;
-      }
+      if (!jmxCode) { showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error'); return; }
       document.getElementById('quickTracking').value = jmxCode;
       document.getElementById('quickPerson').value = '';
       document.getElementById('quickPhone').value = '';
@@ -1934,17 +1593,12 @@
       setTimeout(() => document.getElementById('quickPerson').focus(), 60);
     }
 
-    function closeQuickRegisterModal() {
-      document.getElementById('quickRegisterModal').style.display = 'none';
-    }
+    function closeQuickRegisterModal() { document.getElementById('quickRegisterModal').style.display = 'none'; }
 
     function handleQuickRegisterSubmit(e) {
       e.preventDefault();
       const tracking = normalizeJmxCode(document.getElementById('quickTracking').value);
-      if (!tracking) {
-        showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error');
-        return;
-      }
+      if (!tracking) { showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error'); return; }
       const person = document.getElementById('quickPerson').value.trim();
       const phone = document.getElementById('quickPhone').value.trim();
       const altPhone = document.getElementById('quickPhone2').value.trim();
@@ -1958,20 +1612,10 @@
       const nowStr = now.toISOString().slice(0, 16);
 
       const newPackage = {
-        id: Date.now(),
-        tracking,
-        person,
-        phone,
-        altPhone,
-        phone3,
-        description,
-        status,
-        isIndefinite,
+        id: Date.now(), tracking, person, phone, altPhone, phone3, description, status, isIndefinite,
         anomalyNote: status === 'Anomalía' ? 'Detectado sin registro en inventario' : '',
         anomalyDate: status === 'Anomalía' ? nowStr : null,
-        entryDate: nowStr,
-        signedDate: status === 'Entregado' ? nowStr : null,
-        evidencePhoto: null
+        entryDate: nowStr, signedDate: status === 'Entregado' ? nowStr : null, evidencePhoto: null
       };
 
       db.ref('packages').push(newPackage, (err) => {
@@ -1990,9 +1634,7 @@
 
     function searchPackages() {
       clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(() => {
-        executeSearch();
-      }, 160);
+      searchTimeout = setTimeout(() => executeSearch(), 160);
     }
 
     function executeSearch() {
@@ -2000,11 +1642,7 @@
       const resultsContainer = document.getElementById('searchResults');
       const riskBanner = document.getElementById('riskBanner');
 
-      if (!query) {
-        resultsContainer.style.display = 'none';
-        riskBanner.style.display = 'none';
-        return;
-      }
+      if (!query) { resultsContainer.style.display = 'none'; riskBanner.style.display = 'none'; return; }
 
       const filtered = packages.filter(p =>
         (p.person && p.person.toLowerCase().includes(query)) ||
@@ -2049,24 +1687,18 @@
 
       const listEl = document.getElementById('searchResultsBody');
       listEl.innerHTML = '';
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-message">No se encontraron coincidencias.</div>`;
-        return;
-      }
+      if (filtered.length === 0) { listEl.innerHTML = `<div class="empty-message">No se encontraron coincidencias.</div>`; return; }
 
-      const limitedFiltered = filtered.slice(0, 50);
-      limitedFiltered.forEach(pkg => {
+      filtered.slice(0, 50).forEach(pkg => {
         const badgeClass = pkg.status === 'Entregado' ? 'badge-entregado' : (pkg.status === 'Anomalía' ? 'badge-anomalia' : 'badge-resguardo');
         let actionBtn = '';
         let photoBtnHtml = '';
 
         if (pkg.status !== 'Entregado') {
           actionBtn = `<button type="button" class="btn-action" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}')">Entregar</button>`;
-          if (pkg.evidencePhoto) {
-            photoBtnHtml = `<button type="button" class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button>`;
-          }
+          if (pkg.evidencePhoto) photoBtnHtml = `<button type="button" class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button>`;
         } else {
-          actionBtn = `<span style="color:#16a34a; font-weight:bold; font-size:0.76rem;">✅ Entregado</span>`;
+          actionBtn = `<span style="color:#16a34a; font-weight:bold; font-size:0.82rem;">✅ Entregado</span>`;
           if (pkg.evidencePhoto) {
             photoBtnHtml = `<button type="button" class="btn-photo" onclick="event.stopPropagation(); showPhotoModal('${pkg.evidencePhoto}')">📷 Ver Foto</button> <button type="button" class="btn-upload-photo" onclick="event.stopPropagation(); markAsDelivered('${pkg.firebaseKey}', true)">✏️ Cambiar Foto</button>`;
           } else {
@@ -2075,13 +1707,10 @@
         }
 
         let datesHtml = `<span><strong>Ingreso:</strong> ${formatDate(pkg.entryDate)}</span>`;
-        if (pkg.status === 'Entregado') {
-          datesHtml += ` · <span style="color:#16a34a; font-weight:bold;"><strong>Entregado:</strong> ${formatDate(pkg.signedDate)}</span>`;
-        } else {
-          datesHtml += ` · <span style="color:#b45309;"><strong>Resguardo:</strong> ${calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite)}</span>`;
-        }
+        if (pkg.status === 'Entregado') datesHtml += ` · <span style="color:#16a34a; font-weight:bold;"><strong>Entregado:</strong> ${formatDate(pkg.signedDate)}</span>`;
+        else datesHtml += ` · <span style="color:#b45309;"><strong>Resguardo:</strong> ${calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite)}</span>`;
 
-        const anomalyText = pkg.anomalyNote ? `<div style="color:#991b1b; font-size:0.75rem; overflow-wrap:anywhere;">⚠️ ${pkg.anomalyNote}</div>` : '';
+        const anomalyText = pkg.anomalyNote ? `<div style="color:#991b1b; font-size:0.8rem; overflow-wrap:anywhere;">⚠️ ${pkg.anomalyNote}</div>` : '';
         const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
 
         listEl.innerHTML += `
@@ -2107,10 +1736,7 @@
     function getParsedTrackings() {
       const rawText = document.getElementById('trackingNum').value;
       if (!rawText) return [];
-      return rawText
-        .split(/[\n,;\s]+/)
-        .map(t => t.trim())
-        .filter(t => t.length > 0);
+      return rawText.split(/[\n,;\s]+/).map(t => t.trim()).filter(t => t.length > 0);
     }
 
     function updateTrackingPreview() {
@@ -2119,28 +1745,17 @@
       const previewDiv = document.getElementById('trackingPreview');
       const submitBtn = document.getElementById('saveSubmitBtn');
 
-      if (validJmx.length === 0) {
-        previewDiv.innerHTML = '';
-        submitBtn.textContent = "Guardar Registro";
-        return;
-      }
+      if (validJmx.length === 0) { previewDiv.innerHTML = ''; submitBtn.textContent = "Guardar Registro"; return; }
 
-      let chipsHtml = `<span style="font-size:0.75rem; color:#475569; display:block; margin-bottom:2px;">Guías JMX válidas (${validJmx.length}):</span>`;
-      validJmx.forEach(t => {
-        chipsHtml += `<span class="tracking-chip">📦 ${t}</span>`;
-      });
+      let chipsHtml = `<span style="font-size:0.8rem; color:#475569; display:block; margin-bottom:2px;">Guías JMX válidas (${validJmx.length}):</span>`;
+      validJmx.forEach(t => { chipsHtml += `<span class="tracking-chip">📦 ${t}</span>`; });
       previewDiv.innerHTML = chipsHtml;
-      submitBtn.textContent = validJmx.length > 1
-        ? `Guardar ${validJmx.length} Registros Independientes`
-        : "Guardar Registro";
+      submitBtn.textContent = validJmx.length > 1 ? `Guardar ${validJmx.length} Registros Independientes` : "Guardar Registro";
     }
 
     function addCodeToInventory(rawVal, silentToast = false) {
       const code = normalizeJmxCode(rawVal);
-      if (!code) {
-        if (!silentToast) showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error');
-        return;
-      }
+      if (!code) { if (!silentToast) showToast('⛔ Solo se permiten guías con formato JMX + 12 dígitos', 'error'); return; }
 
       const isNewToList = !scannedPhysicalTrackings.has(code);
       if (isNewToList) {
@@ -2151,7 +1766,6 @@
       } else if (!silentToast) {
         showToast(`⚠️ ${code} ya está en la lista`, 'warn');
       }
-
       checkUnregisteredAlert(code);
     }
 
@@ -2203,16 +1817,10 @@
     }
 
     function copyInventoryBackup() {
-      if (scannedPhysicalTrackings.size === 0) {
-        showToast('No hay guías escaneadas para copiar', 'warn');
-        return;
-      }
-      const textToCopy = Array.from(scannedPhysicalTrackings).join('\n');
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        showToast('📋 Guías copiadas al portapapeles', 'success');
-      }).catch(() => {
-        showToast('No se pudo copiar al portapapeles', 'error');
-      });
+      if (scannedPhysicalTrackings.size === 0) { showToast('No hay guías escaneadas para copiar', 'warn'); return; }
+      navigator.clipboard.writeText(Array.from(scannedPhysicalTrackings).join('\n'))
+        .then(() => showToast('📋 Guías copiadas al portapapeles', 'success'))
+        .catch(() => showToast('No se pudo copiar al portapapeles', 'error'));
     }
 
     function openPasteModal() {
@@ -2221,42 +1829,26 @@
       setTimeout(() => document.querySelector('#pasteModal .modal-content').focus(), 50);
     }
 
-    function closePasteModal() {
-      document.getElementById('pasteModal').style.display = 'none';
-    }
+    function closePasteModal() { document.getElementById('pasteModal').style.display = 'none'; }
 
     function processPastedTrackings() {
       const rawText = document.getElementById('pasteTrackingsText').value;
-      if (!rawText) {
-        closePasteModal();
-        return;
-      }
+      if (!rawText) { closePasteModal(); return; }
 
       const items = rawText.split(/[\n,;\s]+/).filter(t => t.trim().length > 0);
-      let addedCount = 0;
-      let rejectedCount = 0;
-      let unregisteredCount = 0;
+      let addedCount = 0, rejectedCount = 0, unregisteredCount = 0;
 
       items.forEach(raw => {
         const code = normalizeJmxCode(raw);
-        if (!code) {
-          rejectedCount++;
-          return;
-        }
+        if (!code) { rejectedCount++; return; }
         if (!packageByTrackingMap.has(code)) unregisteredCount++;
-        if (!scannedPhysicalTrackings.has(code)) {
-          scannedPhysicalTrackings.add(code);
-          addedCount++;
-        }
+        if (!scannedPhysicalTrackings.has(code)) { scannedPhysicalTrackings.add(code); addedCount++; }
       });
 
       saveInventoryToLocalStorage();
       renderScannedChips();
       closePasteModal();
-      showToast(
-        `📥 JMX agregadas: ${addedCount} | Rechazadas: ${rejectedCount} | Sin registrar: ${unregisteredCount}`,
-        (unregisteredCount > 0 || rejectedCount > 0) ? 'warn' : 'success'
-      );
+      showToast(`📥 JMX agregadas: ${addedCount} | Rechazadas: ${rejectedCount} | Sin registrar: ${unregisteredCount}`, (unregisteredCount > 0 || rejectedCount > 0) ? 'warn' : 'success');
     }
 
     function processInventoryAudit() {
@@ -2279,17 +1871,11 @@
 
       scannedPhysicalTrackings.forEach(scannedTrack => {
         if (!normalizeJmxCode(scannedTrack)) return;
-        if (systemTrackingsSet.has(scannedTrack)) {
-          matchedCount++;
-        } else if (!packageByTrackingMap.has(scannedTrack)) {
-          unregisteredTrackings.push(scannedTrack);
-        }
+        if (systemTrackingsSet.has(scannedTrack)) matchedCount++;
+        else if (!packageByTrackingMap.has(scannedTrack)) unregisteredTrackings.push(scannedTrack);
       });
 
-      const missingPhysical = activeResguardoInSystem.filter(p => {
-        const track = (p.tracking || '').toUpperCase();
-        return !scannedPhysicalTrackings.has(track);
-      });
+      const missingPhysical = activeResguardoInSystem.filter(p => !scannedPhysicalTrackings.has((p.tracking || '').toUpperCase()));
 
       resultsContainer.style.display = 'block';
       countMatchedEl.textContent = `${matchedCount} paquete(s)`;
@@ -2302,9 +1888,7 @@
             <tr>
               <td><strong>${track}</strong></td>
               <td><span class="badge badge-anomalia">No registrado</span></td>
-              <td>
-                <button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${track}')">➕ Registrar</button>
-              </td>
+              <td><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${track}')">➕ Registrar</button></td>
             </tr>
           `;
         });
@@ -2320,9 +1904,7 @@
               <td><strong>${pkg.tracking}</strong></td>
               <td>${pkg.person}</td>
               <td><small>${formatDate(pkg.entryDate)}</small></td>
-              <td>
-                <button type="button" class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">✅ Entregado</button>
-              </td>
+              <td><button type="button" class="btn-action" onclick="markAsDelivered('${pkg.firebaseKey}')">✅ Entregado</button></td>
             </tr>
           `;
         });
@@ -2355,13 +1937,8 @@
     function checkCustomReason() {
       const sel = document.getElementById('anomalyReasonSelect').value;
       const customInput = document.getElementById('anomalyNote');
-      if (sel === 'OTRO') {
-        customInput.style.display = 'block';
-        customInput.required = true;
-      } else {
-        customInput.style.display = 'none';
-        customInput.required = false;
-      }
+      customInput.style.display = sel === 'OTRO' ? 'block' : 'none';
+      customInput.required = sel === 'OTRO';
     }
 
     function getUniqueClientsList() {
@@ -2372,12 +1949,7 @@
         const k = `${(p.phone || '').trim()}|${(p.person || '').trim().toLowerCase()}`;
         if (!seen.has(k)) {
           seen.add(k);
-          uniqueClients.push({
-            phone: p.phone || '',
-            person: p.person || '',
-            altPhone: p.altPhone || '',
-            phone3: p.phone3 || ''
-          });
+          uniqueClients.push({ phone: p.phone || '', person: p.person || '', altPhone: p.altPhone || '', phone3: p.phone3 || '' });
         }
       });
       return uniqueClients;
@@ -2386,56 +1958,31 @@
     function handleAutoComplete(type, mode = 'main') {
       const uniqueClients = getUniqueClientsList();
       const isQuick = mode === 'quick';
+      const inputId = type === 'phone' ? (isQuick ? 'quickPhone' : 'phone') : (isQuick ? 'quickPerson' : 'personName');
+      const listId = type === 'phone' ? (isQuick ? 'quickPhoneSuggestions' : 'phoneSuggestions') : (isQuick ? 'quickPersonSuggestions' : 'nameSuggestions');
 
-      const phoneInputId = isQuick ? 'quickPhone' : 'phone';
-      const personInputId = isQuick ? 'quickPerson' : 'personName';
-      const phoneListId = isQuick ? 'quickPhoneSuggestions' : 'phoneSuggestions';
-      const personListId = isQuick ? 'quickPersonSuggestions' : 'nameSuggestions';
+      const query = document.getElementById(inputId).value.trim().toLowerCase();
+      const list = document.getElementById(listId);
+      list.innerHTML = '';
+      if (!query) { list.style.display = 'none'; return; }
 
-      if (type === 'phone') {
-        const query = document.getElementById(phoneInputId).value.trim().toLowerCase();
-        const list = document.getElementById(phoneListId);
-        list.innerHTML = '';
-        if (!query) { list.style.display = 'none'; return; }
-
-        const matches = uniqueClients.filter(c => c.phone.toLowerCase().includes(query));
-        if (matches.length > 0) {
-          list.style.display = 'block';
-          matches.slice(0, 12).forEach(m => {
-            const item = document.createElement('div');
-            item.className = 'autocomplete-item';
-            item.innerHTML = `<strong>${m.phone}</strong> - ${m.person}`;
-            item.onclick = () => selectClient(m, mode);
-            list.appendChild(item);
-          });
-        } else {
-          list.style.display = 'none';
-        }
-      } else if (type === 'name') {
-        const query = document.getElementById(personInputId).value.trim().toLowerCase();
-        const list = document.getElementById(personListId);
-        list.innerHTML = '';
-        if (!query) { list.style.display = 'none'; return; }
-
-        const matches = uniqueClients.filter(c => c.person.toLowerCase().includes(query));
-        if (matches.length > 0) {
-          list.style.display = 'block';
-          matches.slice(0, 12).forEach(m => {
-            const item = document.createElement('div');
-            item.className = 'autocomplete-item';
-            item.innerHTML = `<strong>${m.person}</strong> - ${m.phone}`;
-            item.onclick = () => selectClient(m, mode);
-            list.appendChild(item);
-          });
-        } else {
-          list.style.display = 'none';
-        }
+      const matches = uniqueClients.filter(c => (type === 'phone' ? c.phone : c.person).toLowerCase().includes(query));
+      if (matches.length > 0) {
+        list.style.display = 'block';
+        matches.slice(0, 12).forEach(m => {
+          const item = document.createElement('div');
+          item.className = 'autocomplete-item';
+          item.innerHTML = type === 'phone' ? `<strong>${m.phone}</strong> - ${m.person}` : `<strong>${m.person}</strong> - ${m.phone}`;
+          item.onclick = () => selectClient(m, mode);
+          list.appendChild(item);
+        });
+      } else {
+        list.style.display = 'none';
       }
     }
 
     function selectClient(client, mode = 'main') {
       const isQuick = mode === 'quick';
-
       document.getElementById(isQuick ? 'quickPhone' : 'phone').value = client.phone;
       document.getElementById(isQuick ? 'quickPerson' : 'personName').value = client.person;
       document.getElementById(isQuick ? 'quickPhone2' : 'altPhone').value = client.altPhone || '';
@@ -2447,11 +1994,9 @@
       });
 
       const hasIndefiniteHistory = packages.some(p =>
-        ((client.phone && p.phone === client.phone) ||
-         (client.person && p.person && p.person.toLowerCase() === client.person.toLowerCase())) &&
+        ((client.phone && p.phone === client.phone) || (client.person && p.person && p.person.toLowerCase() === client.person.toLowerCase())) &&
         p.isIndefinite === true
       );
-
       document.getElementById(isQuick ? 'quickIsIndefinite' : 'isIndefinite').checked = hasIndefiniteHistory;
     }
 
@@ -2486,10 +2031,7 @@
           clearTimeout(safetyTimer);
           resolve(result);
         };
-
-        const safetyTimer = setTimeout(() => {
-          finish(null);
-        }, 6000);
+        const safetyTimer = setTimeout(() => finish(null), 6000);
 
         const reader = new FileReader();
         reader.onerror = () => finish(null);
@@ -2502,14 +2044,10 @@
               const ctx = canvas.getContext('2d', { alpha: false });
               const srcW = img.naturalWidth || img.width || 480;
               const srcH = img.naturalHeight || img.height || 480;
-
               const steps = [
-                { maxW: 320, quality: 0.34 },
-                { maxW: 260, quality: 0.24 },
-                { maxW: 220, quality: 0.18 },
-                { maxW: 180, quality: 0.14 }
+                { maxW: 320, quality: 0.34 }, { maxW: 260, quality: 0.24 },
+                { maxW: 220, quality: 0.18 }, { maxW: 180, quality: 0.14 }
               ];
-
               for (const step of steps) {
                 const scale = srcW > step.maxW ? step.maxW / srcW : 1;
                 canvas.width = Math.max(1, Math.round(srcW * scale));
@@ -2517,18 +2055,14 @@
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
                 const dataUrl = canvas.toDataURL('image/jpeg', step.quality);
                 if (dataUrl && dataUrl.startsWith('data:image/jpeg') && dataUrl.length <= MAX_BASE64_CHARS) {
                   finish(dataUrl);
                   return;
                 }
               }
-
               finish(null);
-            } catch (err) {
-              finish(null);
-            }
+            } catch (err) { finish(null); }
           };
           img.src = e.target.result;
         };
@@ -2554,20 +2088,13 @@
         return;
       }
 
-      const existingTrackings = [];
-      cleanTrackings.forEach(t => {
-        if (t && packageByTrackingMap.has(t)) {
-          existingTrackings.push(t);
-        }
-      });
-
+      const existingTrackings = cleanTrackings.filter(t => t && packageByTrackingMap.has(t));
       if (existingTrackings.length > 0) {
         showToast(`⚠️ Guía(s) ya registrada(s): ${existingTrackings.join(', ')}`, 'warn');
         return;
       }
 
       const photoBase64 = await compressAndConvertImage(document.getElementById('evidencePhoto'));
-
       let note = '';
       if (status === 'Anomalía') {
         const selReason = document.getElementById('anomalyReasonSelect').value;
@@ -2580,27 +2107,16 @@
       const phone3 = document.getElementById('phone3').value.trim() || '';
       const description = document.getElementById('description').value.trim() || '---';
       const isIndefinite = status === 'Resguardado' ? document.getElementById('isIndefinite').checked : false;
-
       const itemsToRegister = cleanTrackings.length > 0 ? cleanTrackings : [''];
 
       itemsToRegister.forEach((t, idx) => {
-        const newPackage = {
+        db.ref('packages').push({
           id: Date.now() + idx,
           tracking: t || 'JMX-SN-' + Date.now().toString().slice(-4),
-          person,
-          phone,
-          altPhone,
-          phone3,
-          description,
-          status,
-          isIndefinite,
-          anomalyNote: note,
-          anomalyDate: status === 'Anomalía' ? entryDate : null,
-          entryDate,
-          signedDate: status === 'Entregado' ? entryDate : null,
-          evidencePhoto: photoBase64 || null
-        };
-        db.ref('packages').push(newPackage);
+          person, phone, altPhone, phone3, description, status, isIndefinite,
+          anomalyNote: note, anomalyDate: status === 'Anomalía' ? entryDate : null,
+          entryDate, signedDate: status === 'Entregado' ? entryDate : null, evidencePhoto: photoBase64 || null
+        });
       });
 
       document.getElementById('trackingNum').value = '';
@@ -2622,7 +2138,6 @@
     function importDataToFirebase(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
@@ -2631,16 +2146,11 @@
             let count = 0;
             importedPackages.forEach(pkg => {
               const jmx = normalizeJmxCode(pkg.tracking);
-              if (jmx) {
-                db.ref('packages').push({ ...pkg, tracking: jmx });
-                count++;
-              }
+              if (jmx) { db.ref('packages').push({ ...pkg, tracking: jmx }); count++; }
             });
             showToast(`✅ Respaldo cargado (${count} registros JMX)`, 'success');
           }
-        } catch (err) {
-          showToast('Error al leer el archivo .json', 'error');
-        }
+        } catch (err) { showToast('Error al leer el archivo .json', 'error'); }
       };
       reader.readAsText(file);
     }
@@ -2658,7 +2168,6 @@
       document.getElementById('editStatus').value = pkg.status || 'Resguardado';
       document.getElementById('editAnomalyNote').value = pkg.anomalyNote || '';
       toggleEditAnomalyField();
-
       document.getElementById('editTracking').value = pkg.tracking || '';
       document.getElementById('editPerson').value = pkg.person || '';
       document.getElementById('editPhone').value = pkg.phone || '';
@@ -2667,7 +2176,6 @@
       document.getElementById('editDescription').value = pkg.description !== '---' ? pkg.description : '';
       document.getElementById('editIsIndefinite').checked = pkg.isIndefinite || false;
       document.getElementById('editEntryDate').value = pkg.entryDate || '';
-
       document.getElementById('editModal').style.display = 'flex';
       setTimeout(() => document.querySelector('#editModal .modal-content').focus(), 50);
     }
@@ -2678,13 +2186,8 @@
       const key = document.getElementById('editKey').value;
       if (!key) return;
       const existingPkg = packages.find(p => p.firebaseKey === key);
-
-      const rawTracking = document.getElementById('editTracking').value.trim();
-      const trackingVal = normalizeJmxCode(rawTracking);
-      if (!trackingVal) {
-        showToast('⛔ La guía debe tener formato JMX + 12 dígitos', 'error');
-        return;
-      }
+      const trackingVal = normalizeJmxCode(document.getElementById('editTracking').value.trim());
+      if (!trackingVal) { showToast('⛔ La guía debe tener formato JMX + 12 dígitos', 'error'); return; }
 
       const newStatus = document.getElementById('editStatus').value;
       const anomalyNote = document.getElementById('editAnomalyNote').value.trim();
@@ -2703,11 +2206,8 @@
 
       if (newStatus === 'Anomalía') {
         updatedData.anomalyNote = anomalyNote || 'Marcado como anomalía';
-        if (!existingPkg || !existingPkg.anomalyDate) {
-          updatedData.anomalyDate = updatedData.entryDate || new Date().toISOString().slice(0, 16);
-        }
+        if (!existingPkg || !existingPkg.anomalyDate) updatedData.anomalyDate = updatedData.entryDate || new Date().toISOString().slice(0, 16);
       }
-
       if (newStatus === 'Entregado' && (!existingPkg || !existingPkg.signedDate)) {
         const now = new Date();
         now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
@@ -2715,22 +2215,15 @@
       }
 
       db.ref('packages/' + key).update(updatedData, (error) => {
-        if (!error) {
-          closeEditModal();
-          showToast('✅ Cambios guardados', 'success');
-        } else {
-          showToast('Error al actualizar los datos', 'error');
-        }
+        if (!error) { closeEditModal(); showToast('✅ Cambios guardados', 'success'); }
+        else showToast('Error al actualizar los datos', 'error');
       });
     }
 
     function markAsDelivered(key, isDeliveredUpdate = false) {
       isDeliveringInProgress = false;
       const btn = document.getElementById('confirmDeliverBtn');
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = 'Entregar';
-      }
+      if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
       document.getElementById('deliverKey').value = key;
       document.getElementById('deliverCameraInput').value = '';
       document.getElementById('deliverGalleryInput').value = '';
@@ -2738,9 +2231,7 @@
       const statusEl = document.getElementById('deliverPhotoStatus');
       statusEl.textContent = '';
       statusEl.style.display = 'none';
-      document.getElementById('deliverModalTitle').textContent = isDeliveredUpdate
-        ? "📷 Adjuntar / Actualizar Foto de Evidencia"
-        : "📦 Entregar Paquete";
+      document.getElementById('deliverModalTitle').textContent = isDeliveredUpdate ? "📷 Adjuntar / Actualizar Foto de Evidencia" : "📦 Entregar Paquete";
       document.getElementById('deliverModal').style.display = 'flex';
       setTimeout(() => document.querySelector('#deliverModal .modal-content').focus(), 50);
     }
@@ -2748,30 +2239,16 @@
     function closeDeliverModal() {
       isDeliveringInProgress = false;
       const btn = document.getElementById('confirmDeliverBtn');
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = 'Entregar';
-      }
+      if (btn) { btn.disabled = false; btn.textContent = 'Entregar'; }
       document.getElementById('deliverModal').style.display = 'none';
     }
 
     async function pushDeliveryToFirebase(key, payload, timeoutMs = 4000) {
       return new Promise((resolve) => {
         let done = false;
-        const finish = (ok) => {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          resolve(ok);
-        };
+        const finish = (ok) => { if (done) return; done = true; clearTimeout(timer); resolve(ok); };
         const timer = setTimeout(() => finish(false), timeoutMs);
-        try {
-          db.ref('packages/' + key).update(payload, (err) => {
-            finish(!err);
-          });
-        } catch (e) {
-          finish(false);
-        }
+        try { db.ref('packages/' + key).update(payload, (err) => finish(!err)); } catch (e) { finish(false); }
       });
     }
 
@@ -2782,10 +2259,7 @@
 
       isDeliveringInProgress = true;
       const btn = document.getElementById('confirmDeliverBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Entregando...';
-      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Entregando...'; }
 
       try {
         const selectedInput = activeDeliverPhotoInput
@@ -2804,38 +2278,27 @@
           basePayload.signedDate = now.toISOString().slice(0, 16);
         }
 
-        let savedOk = false;
-        let savedWithPhoto = false;
-
+        let savedOk = false, savedWithPhoto = false;
         if (photoBase64) {
           savedOk = await pushDeliveryToFirebase(key, { ...basePayload, evidencePhoto: photoBase64 }, 6500);
           savedWithPhoto = savedOk;
         }
-
         if (!savedOk) {
           savedOk = await pushDeliveryToFirebase(key, basePayload, 4500);
           savedWithPhoto = false;
         }
 
         const appliedPayload = savedWithPhoto ? { ...basePayload, evidencePhoto: photoBase64 } : basePayload;
-        packages = packages.map(item => {
-          if (item.firebaseKey !== key) return item;
-          return {
-            ...item,
-            ...appliedPayload,
-            evidencePhoto: savedWithPhoto ? photoBase64 : (item.evidencePhoto || null)
-          };
-        });
+        packages = packages.map(item => item.firebaseKey !== key ? item : ({
+          ...item, ...appliedPayload, evidencePhoto: savedWithPhoto ? photoBase64 : (item.evidencePhoto || null)
+        }));
         savePackagesCache(packages);
         rebuildIndexes();
         scheduleRenders();
 
         closeDeliverModal();
-        if (hadPhotoSelected && !savedWithPhoto) {
-          showToast('⚠️ Entregado, pero no se pudo subir la foto (revisa conexión o reglas de BD)', 'warn');
-        } else {
-          showToast(savedWithPhoto ? '✅ Entregado con foto' : '✅ Marcado como entregado', 'success');
-        }
+        if (hadPhotoSelected && !savedWithPhoto) showToast('⚠️ Entregado, pero no se pudo subir la foto (revisa conexión o reglas de BD)', 'warn');
+        else showToast(savedWithPhoto ? '✅ Entregado con foto' : '✅ Marcado como entregado', 'success');
       } catch (err) {
         closeDeliverModal();
         showToast('✅ Entrega procesada', 'success');
@@ -2849,12 +2312,7 @@
     }
 
     function closeViewPhotoModal() { document.getElementById('viewPhotoModal').style.display = 'none'; }
-
-    function openLightbox(imgSrc) {
-      document.getElementById('lightboxImage').src = imgSrc;
-      document.getElementById('lightboxModal').style.display = 'flex';
-    }
-
+    function openLightbox(imgSrc) { document.getElementById('lightboxImage').src = imgSrc; document.getElementById('lightboxModal').style.display = 'flex'; }
     function closeLightbox() { document.getElementById('lightboxModal').style.display = 'none'; }
 
     function deleteRecord(key) {
@@ -2868,17 +2326,13 @@
 
     function formatDate(dateStr) {
       if (!dateStr) return '---';
-      return new Date(dateStr).toLocaleString('es-ES', {
-        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
-      });
+      return new Date(dateStr).toLocaleString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
     }
 
     function formatPhoneDisplay(pkg) {
       const m = getMetricsForPkg(pkg);
       let html = `📱 Tel 1: ${m.mainPhone}`;
-      if (m.secondaryPhones.length > 0) {
-        html += ` · 📞 Extra: ${m.secondaryPhones.join(', ')}`;
-      }
+      if (m.secondaryPhones.length > 0) html += ` · 📞 Extra: ${m.secondaryPhones.join(', ')}`;
       html += `<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) · ✅ ${m.deliveredCount} ent. · 🚨 ${m.anomalyCount} anom.</span>`;
       return html;
     }
@@ -2891,10 +2345,7 @@
       const totalCount = activePackages.length;
       document.getElementById('activeResguardoCount').textContent = `Total: ${totalCount}`;
 
-      if (totalCount === 0) {
-        container.innerHTML = `<div class="empty-message">No hay paquetes activos en resguardo.</div>`;
-        return;
-      }
+      if (totalCount === 0) { container.innerHTML = `<div class="empty-message">No hay paquetes activos en resguardo.</div>`; return; }
 
       activePackages.sort((a, b) => new Date(b.entryDate || b.id) - new Date(a.entryDate || a.id));
 
@@ -2906,7 +2357,6 @@
 
         const diffDays = getStorageDaysCount(pkg.entryDate, pkg.isIndefinite);
         let colorKey = '';
-
         if (!pkg.isIndefinite) {
           if (diffDays >= 10) { card.classList.add('status-red'); colorKey = 'red'; }
           else if (diffDays >= 7) { card.classList.add('status-orange'); colorKey = 'orange'; }
@@ -2915,9 +2365,7 @@
         }
 
         const daysText = calculateDaysInStorage(pkg.entryDate, pkg.isIndefinite);
-        const daysDisplay = colorKey
-          ? `<span class="day-badge ${colorKey}">${daysText}</span>`
-          : `<span class="badge badge-resguardo">${daysText}</span>`;
+        const daysDisplay = colorKey ? `<span class="day-badge ${colorKey}">${daysText}</span>` : `<span class="badge badge-resguardo">${daysText}</span>`;
         const badgeIndefinite = pkg.isIndefinite ? `<span class="badge-indefinido">♾️ Indefinido</span>` : '';
         const descText = (pkg.description && pkg.description !== '---') ? ` · 📝 ${pkg.description}` : '';
         const safeTracking = String(pkg.tracking || '').replace(/'/g, "\\'");
@@ -2981,8 +2429,8 @@
       });
 
       summaryDiv.textContent = `📊 Entregados a "${document.getElementById('reportClientInput').value}": ${clientDeliveredPackages.length} paquete(s).`;
-
       tbody.innerHTML = '';
+
       if (clientDeliveredPackages.length === 0) {
         tbody.innerHTML = `<tr><td colspan="4" class="empty-message">No hay paquetes entregados a este cliente en el rango seleccionado.</td></tr>`;
         return;
