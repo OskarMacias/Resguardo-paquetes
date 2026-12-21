@@ -1212,8 +1212,7 @@
           alertBox.innerHTML = `<div>🚨 No registrada: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`;
         } else {
           playScanBeep(false);
-          speakPhrase('guía escaneada', 1200);
-          setScannerStatusLine(`✅ Guía escaneada: ${code}`, 'ok');
+          setScannerStatusLine(`✅ Escaneada: ${code}`, 'ok');
           showToast(`📦 Escaneada: ${code}`, 'success');
         }
       }
@@ -1271,7 +1270,6 @@
         alertBox.innerHTML = `<div>🚨 No registrado: <strong>${code}</strong></div><button type="button" class="btn-quick-register" onclick="openQuickRegisterModal('${code}')">➕ Registrar</button>`;
       } else {
         playScanBeep(false);
-        speakPhrase('guía escaneada', 1200);
         alertBox.className = 'scan-alert-box';
       }
     }
