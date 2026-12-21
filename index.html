@@ -17,6 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --primary: #2563eb;
@@ -88,6 +89,11 @@
 
     .btn-jump-register {
       background-color: #16a34a; color: #ffffff; width: auto;
+      padding: 6px 12px; font-size: 0.9rem; border-radius: 5px;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .btn-export-excel {
+      background-color: #0f766e; color: #ffffff; width: auto;
       padding: 6px 12px; font-size: 0.9rem; border-radius: 5px;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
@@ -485,6 +491,7 @@
             <h2>
               <span>📋 Paquetes Activos en Resguardo</span>
               <div class="section-header-right">
+                <button type="button" class="btn-export-excel" onclick="exportResguardoToExcel()">📥 Descargar Excel</button>
                 <button type="button" class="btn-jump-register" onclick="jumpToRegisterForm()">➕ Registrar</button>
                 <span style="background:#2563eb; color:#fff; padding:4px 10px; border-radius:5px; font-size:0.9rem;" id="activeResguardoCount">Total: 0</span>
               </div>
@@ -664,6 +671,80 @@
         if (!e.target.closest('#personName') && !e.target.closest('#nameSuggestions')) hideSuggestions('nameSuggestions');
       });
     });
+
+    function getDaysInResguardoNumber(p) {
+      if (p.isIndefinite) return null;
+      if (!p.entryDate) return 0;
+      const start = new Date(p.entryDate);
+      if (Number.isNaN(start.getTime())) return 0;
+      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+      const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
+      const diff = Math.round((todayStart - entryStart) / 86400000);
+      return diff < 0 ? 0 : diff;
+    }
+
+    function exportResguardoToExcel() {
+      const active = packages.filter(p => p.status === 'Resguardado');
+      if (!active.length) {
+        showToast('No hay paquetes en resguardo para exportar', 'warn');
+        return;
+      }
+
+      // Ordenar de MENOS días (arriba) a MÁS días (abajo). Indefinidos al final.
+      const sorted = active.slice().sort((a, b) => {
+        const da = getDaysInResguardoNumber(a);
+        const db = getDaysInResguardoNumber(b);
+        if (da === null && db === null) return 0;
+        if (da === null) return 1;
+        if (db === null) return -1;
+        if (da !== db) return da - db;
+        return new Date(b.entryDate || 0) - new Date(a.entryDate || 0);
+      });
+
+      const rows = sorted.map(p => {
+        const days = getDaysInResguardoNumber(p);
+        return {
+          'Nombre': p.person || '',
+          'Número de Guía': p.tracking || '',
+          'Teléfono': p.phone || '',
+          'Fecha de Ingreso': formatDate(p.entryDate),
+          'Días en Resguardo': days === null ? 'Indefinido' : days
+        };
+      });
+
+      const today = new Date().toISOString().slice(0, 10);
+      const filename = `Resguardo_Paquetes_${today}.xlsx`;
+
+      if (typeof XLSX !== 'undefined') {
+        const ws = XLSX.utils.json_to_sheet(rows);
+        ws['!cols'] = [
+          { wch: 28 },
+          { wch: 20 },
+          { wch: 16 },
+          { wch: 20 },
+          { wch: 18 }
+        ];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Resguardo');
+        XLSX.writeFile(wb, filename);
+        showToast(`✅ Excel descargado (${rows.length} paquetes)`, 'success');
+      } else {
+        const header = ['Nombre', 'Número de Guía', 'Teléfono', 'Fecha de Ingreso', 'Días en Resguardo'];
+        const csvLines = [header.join(',')].concat(
+          rows.map(r => header.map(h => `"${String(r[h]).replace(/"/g, '""')}"`).join(','))
+        );
+        const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Resguardo_Paquetes_${today}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('⚠️ Se descargó en CSV (sin conexión a XLSX)', 'warn');
+      }
+    }
 
     function loadDismissedAuditKeys() {
       try {
