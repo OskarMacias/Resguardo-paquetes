@@ -148,7 +148,21 @@
     .pkg-tracking-pill:active { background: #dbeafe; border-color: #2563eb; }
     .pkg-client-name { font-size: 1.18rem; font-weight: 800; color: #0f172a; line-height: 1.24; overflow-wrap: anywhere; }
     .pkg-meta-line { font-size: 0.98rem; color: #334155; line-height: 1.3; overflow-wrap: anywhere; }
-    .client-stats { font-size: 0.92rem; font-weight: 700; color: #1e293b; display: block; margin-top: 3px; }
+    .client-stats {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 5px;
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      border-radius: 6px;
+      width: 100%;
+    }
+    .client-stats span { white-space: nowrap; }
 
     .pkg-card-bottom {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -179,13 +193,16 @@
     .risk-medium { background: #fef3c7; color: #92400e; }
     .risk-high { background: #fee2e2; color: #991b1b; }
 
-    .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 460px; overflow-y: auto; }
-    .search-item-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .search-results-list { display: flex; flex-direction: column; gap: 6px; max-height: 980px; overflow-y: auto; }
+    .search-count-note { font-size: 0.88rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .search-item-card { position: relative; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .search-item-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
     .search-item-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
     .search-item-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
     .search-item-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fca5a5; }
     .search-item-card.status-delivered { background-color: #f8fafc; border-left-color: #16a34a; }
+    .search-guide-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .search-corner-counter { display: inline-flex; align-items: center; font-weight: 900; font-size: 0.86rem; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.02em; }
     .search-item-meta { font-size: 0.92rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
     .search-item-badges { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .search-item-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
@@ -1310,14 +1327,14 @@
 
     function getResguardoDaysInfo(p) {
       if (p.isIndefinite) {
-        return { cls: '', badge: '<span class="badge-indefinido">♾️ Indefinido</span>' };
+        return { cls: '', badge: '<span class="badge-indefinido">♾️ Indefinido</span>', compactCode: '♾️', tone: 'info' };
       }
       if (!p.entryDate) {
-        return { cls: '', badge: '' };
+        return { cls: '', badge: '', compactCode: '', tone: '' };
       }
       const start = new Date(p.entryDate);
       if (Number.isNaN(start.getTime())) {
-        return { cls: '', badge: '' };
+        return { cls: '', badge: '', compactCode: '', tone: '' };
       }
       const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
       const entryStart = new Date(start); entryStart.setHours(0, 0, 0, 0);
@@ -1325,7 +1342,8 @@
       const cls = diff >= 10 ? 'status-red' : (diff >= 7 ? 'status-orange' : (diff >= 2 ? 'status-yellow' : (diff === 1 ? 'status-green' : '')));
       const tone = diff >= 10 ? 'red' : (diff >= 7 ? 'orange' : (diff >= 2 ? 'yellow' : 'green'));
       const label = diff <= 0 ? 'Hoy' : `${diff} d`;
-      return { cls, badge: `<span class="day-badge ${tone}">${label}</span>` };
+      const compactCode = diff <= 0 ? 'Hoy' : `${diff}D`;
+      return { cls, badge: `<span class="day-badge ${tone}">${label}</span>`, compactCode, tone };
     }
 
     function getStatusPriority(status) {
@@ -1359,15 +1377,23 @@
       rb.className = 'risk-banner ' + (anom >= 3 ? 'risk-high' : (anom >= 1 ? 'risk-medium' : 'risk-low'));
       rb.textContent = anom >= 3 ? '🚨 Reincidencia alta' : (anom >= 1 ? '⚠️ Anomalía previa' : '🟢 Dentro de límites');
 
-      document.getElementById('searchResultsBody').innerHTML = list.slice(0, 40).map(p => {
+      const visibleList = list.slice(0, 5);
+      const countNote = list.length > 5
+        ? `<div class="search-count-note">Mostrando 5 de ${list.length} coincidencias</div>`
+        : `<div class="search-count-note">Coincidencias: ${list.length}</div>`;
+
+      document.getElementById('searchResultsBody').innerHTML = countNote + visibleList.map(p => {
         const isDelivered = p.status === 'Entregado';
         const isAnomaly = p.status === 'Anomalía';
         const dayInfo = getResguardoDaysInfo(p);
         const cardCls = isDelivered ? 'status-delivered' : dayInfo.cls;
         const statusBadge = `<span class="badge badge-${isDelivered ? 'entregado' : (isAnomaly ? 'anomalia' : 'resguardo')}">${p.status}</span>`;
-        const rightBadges = isDelivered
-          ? statusBadge
-          : `${dayInfo.badge} ${statusBadge}`;
+        const rightBadges = isDelivered ? statusBadge : `${dayInfo.badge} ${statusBadge}`;
+        const phoneLine = `📱 Tel 1: ${p.phone || '---'}${p.altPhone ? ` · Tel 2: ${p.altPhone}` : ''}${p.phone3 ? ` · Tel 3: ${p.phone3}` : ''}`;
+
+        const cornerCounter = dayInfo.compactCode
+          ? `<span class="search-corner-counter ${dayInfo.tone === 'info' ? 'badge-indefinido' : `day-badge ${dayInfo.tone}`}">${dayInfo.compactCode}</span>`
+          : '';
 
         const datesLine = isDelivered
           ? `✅ Entregado: ${formatDate(p.signedDate)}${p.entryDate ? ` · 🕒 Resguardado: ${formatDate(p.entryDate)}` : ''}`
@@ -1379,8 +1405,11 @@
               <strong>${p.person}</strong>
               <div class="search-item-badges">${rightBadges}</div>
             </div>
-            <div><span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${p.tracking}</span></div>
-            <div class="search-item-meta"><span>${datesLine}</span></div>
+            <div class="search-guide-row">
+              <span class="pkg-tracking-pill" onclick="copyTrackingCode('${String(p.tracking || '').replace(/'/g, '')}')" title="Toca para copiar guía">${p.tracking}</span>
+              ${cornerCounter}
+            </div>
+            <div class="search-item-meta"><span>${phoneLine}</span><span>${datesLine}</span></div>
             <div class="search-item-actions">
               <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}')">✏️ Editar</button>
               ${isDelivered ? `<button type="button" class="btn-upload-photo" onclick="markAsDelivered('${p.firebaseKey}', true)">✏️ ${p.evidencePhoto ? 'Cambiar Foto' : 'Subir Foto'}</button>` : `<button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}')">✅ Entregar</button>`}
@@ -1407,7 +1436,7 @@
               ${dayInfo.badge}
             </div>
             <div class="pkg-client-name">${p.person}</div>
-            <div class="pkg-meta-line">📱 Tel 1: ${m.mainPhone}<span class="client-stats">📦 ${m.activeResguardoCount} resg. (${m.resguardoDaysCount} d) · ✅ ${m.deliveredCount} ent. · 🚨 ${m.anomalyCount} anom.</span></div>
+            <div class="pkg-meta-line">📱 Tel 1: ${m.mainPhone}<div class="client-stats"><span>📦 ${m.activeResguardoCount} resguardo (${m.resguardoDaysCount} días)</span><span>✅ ${m.deliveredCount} entregados</span><span>🚨 ${m.anomalyCount} anomalías</span></div></div>
             <div class="pkg-card-bottom">
               <span class="pkg-meta-line">🕒 ${formatDate(p.entryDate)}</span>
               <div class="pkg-card-actions">
