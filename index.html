@@ -150,9 +150,9 @@
     .day-badge.orange { background-color: #ea580c; color: white; }
     .day-badge.red { background-color: #dc2626; color: white; }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
-    .badge-resguardo { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+    .badge-resguardo { background: #dc2626; color: #ffffff; border: 1px solid #991b1b; }
     .badge-entregado { background: #15803d; color: #ffffff; border: 1px solid #14532d; }
-    .badge-anomalia { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+    .badge-anomalia { background: #7f1d1d; color: #ffffff; border: 1px solid #450a0a; }
     .badge-indefinido { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
     .badge-purged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
 
@@ -176,36 +176,45 @@
     .search-results-list { display: flex; flex-direction: column; gap: 7px; max-height: 980px; overflow-y: auto; }
     .search-count-note { font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
     .search-item-card {
-      position: relative; background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 7px solid #d97706;
+      position: relative; background: #fee2e2; border: 2px solid #f87171; border-left: 8px solid #b91c1c;
       border-radius: 7px; padding: 10px; display: flex; flex-direction: column; gap: 5px;
       user-select: none; -webkit-user-select: none;
     }
     .search-item-card.has-photo { cursor: pointer; }
-    .search-item-card.status-green { background-color: #f0fdf4; border-left-color: #16a34a; border-color: #86efac; }
-    .search-item-card.status-yellow { background-color: #fefce8; border-left-color: #ca8a04; border-color: #fde047; }
-    .search-item-card.status-orange { background-color: #fff7ed; border-left-color: #ea580c; border-color: #fdba74; }
-    .search-item-card.status-red { background-color: #fef2f2; border-left-color: #dc2626; border-color: #fca5a5; }
-    .search-item-card.status-anomaly { background-color: #fef2f2; border-left: 7px solid #dc2626; border-color: #f87171; }
+    .search-item-card.status-pending,
+    .search-item-card.status-green,
+    .search-item-card.status-yellow,
+    .search-item-card.status-orange,
+    .search-item-card.status-red {
+      background-color: #fee2e2;
+      border: 2px solid #f87171;
+      border-left: 8px solid #b91c1c;
+    }
+    .search-item-card.status-anomaly {
+      background-color: #fecaca;
+      border: 2px solid #dc2626;
+      border-left: 8px solid #7f1d1d;
+    }
     .search-item-card.status-delivered {
       background-color: #dcfce7;
       border: 2px solid #22c55e;
       border-left: 8px solid #15803d;
-      opacity: 0.92;
+      opacity: 0.96;
     }
     .search-delivered-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       background: #15803d; color: #ffffff; font-size: 0.78rem; font-weight: 900;
-      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 5px; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 4px 9px; border-radius: 5px; text-transform: uppercase;
     }
     .search-pending-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: #b45309; color: #ffffff; font-size: 0.76rem; font-weight: 900;
-      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 5px; text-transform: uppercase;
+      background: #dc2626; color: #ffffff; font-size: 0.78rem; font-weight: 900;
+      letter-spacing: 0.04em; padding: 4px 9px; border-radius: 5px; text-transform: uppercase;
     }
     .search-anomaly-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: #b91c1c; color: #ffffff; font-size: 0.76rem; font-weight: 900;
-      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 5px; text-transform: uppercase;
+      background: #7f1d1d; color: #ffffff; font-size: 0.78rem; font-weight: 900;
+      letter-spacing: 0.04em; padding: 4px 9px; border-radius: 5px; text-transform: uppercase;
     }
 
     .search-guide-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -214,7 +223,7 @@
     .search-item-badges { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .search-item-actions { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 5px; border-top: 1px dashed rgba(15, 23, 42, 0.2); }
 
-    .history-box { background: rgba(255,255,255,0.7); border-radius: 5px; padding: 5px 7px; font-size: 0.76rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
+    .history-box { background: rgba(255,255,255,0.75); border-radius: 5px; padding: 5px 7px; font-size: 0.76rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
     .inventory-chip { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; margin: 2px; word-break: break-all; }
     .inventory-chip.chip-unregistered { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .tracking-chip { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; margin: 2px; word-break: break-all; }
@@ -588,7 +597,7 @@
     const PACKAGES_CACHE_KEY = 'cachedPackagesV1';
     const AUDIT_DISMISSED_KEY = 'auditDismissedMissingKeysV1';
     const AUDIT_SESSION_KEY = 'auditSessionMetaV1';
-    const MAX_PHOTO_BASE64_LENGTH = 550000;
+    const MAX_PHOTO_BASE64_LENGTH = 1450000;
     const PHOTO_RETENTION_DAYS = 60;
     const PHOTO_RETENTION_MS = PHOTO_RETENTION_DAYS * 24 * 60 * 60 * 1000;
     const ACTOR_LABEL = 'Oskar Macías';
@@ -1033,18 +1042,28 @@
     function withTimeout(promise, ms, label) { return new Promise((resolve, reject) => { const timer = setTimeout(() => reject(new Error(label || 'Timeout')), ms); promise.then(v => { clearTimeout(timer); resolve(v); }, e => { clearTimeout(timer); reject(e); }); }); }
     function readFileAsDataUrl(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('Error')); r.readAsDataURL(file); }); }
     function loadImageElement(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error('Error')); img.src = src; }); }
+
     async function compressAndConvertImage(input) {
       const file = input && input.files && input.files[0]; if (!file) return null;
-      const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 8000, 'Lectura lenta');
+      const rawDataUrl = await withTimeout(readFileAsDataUrl(file), 10000, 'Lectura lenta');
       let source = null, shouldCloseBitmap = false;
-      if (typeof createImageBitmap === 'function') { try { source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 4000, 'Bitmap timeout'); shouldCloseBitmap = true; } catch (e) { source = null; } }
-      if (!source) source = await withTimeout(loadImageElement(rawDataUrl), 6000, 'Imagen timeout');
-      const w = source.width || source.naturalWidth || 800, h = source.height || source.naturalHeight || 800;
+      if (typeof createImageBitmap === 'function') { try { source = await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 5000, 'Bitmap timeout'); shouldCloseBitmap = true; } catch (e) { source = null; } }
+      if (!source) source = await withTimeout(loadImageElement(rawDataUrl), 7000, 'Imagen timeout');
+      const w = source.width || source.naturalWidth || 1200, h = source.height || source.naturalHeight || 1200;
       let out = null;
-      for (const opt of [{ s: 900, q: 0.72 }, { s: 700, q: 0.58 }, { s: 480, q: 0.45 }]) {
+      const tiers = [
+        { s: 1400, q: 0.84, filter: 'contrast(1.06)' },
+        { s: 1150, q: 0.74, filter: 'contrast(1.04)' },
+        { s: 900,  q: 0.65, filter: 'none' }
+      ];
+      for (const opt of tiers) {
         const sc = Math.min(1, opt.s / Math.max(w, h)), cv = document.createElement('canvas');
         cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
-        const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(source, 0, 0, cv.width, cv.height);
+        const ctx = cv.getContext('2d');
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        if (opt.filter !== 'none') ctx.filter = opt.filter;
+        ctx.drawImage(source, 0, 0, cv.width, cv.height);
         out = cv.toDataURL('image/jpeg', opt.q); if (out.length <= MAX_PHOTO_BASE64_LENGTH) break;
       }
       if (shouldCloseBitmap && source.close) { try { source.close(); } catch (e) {} }
@@ -1194,7 +1213,7 @@
         const isDelivered = p.status === 'Entregado', isAnomaly = p.status === 'Anomalía';
         const dayInfo = getResguardoDaysInfo(p);
         const hasPhoto = isDelivered ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto);
-        const cardCls = isDelivered ? 'status-delivered' : (isAnomaly ? 'status-anomaly' : dayInfo.cls);
+        const cardCls = isDelivered ? 'status-delivered' : (isAnomaly ? 'status-anomaly' : 'status-pending');
         const purgedBadge = (isDelivered && !p.evidencePhoto && p.photoPurgedAt) ? '<span class="badge-purged">🧹 Foto purgada (60d)</span>' : '';
         const statusBadge = `<span class="badge badge-${isDelivered ? 'entregado' : (isAnomaly ? 'anomalia' : 'resguardo')}">${p.status}</span>`;
         const bannerHtml = isDelivered
