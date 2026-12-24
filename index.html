@@ -289,22 +289,22 @@
     .jt-mode-tab.active { color: #ffffff; }
     .jt-mode-tab.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 34px; height: 4px; background: #ef4444; }
 
-    #toastBanner { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-180px); background: #0f172a; color: #ffffff; padding: 12px 18px; border-radius: 8px; font-size: 1rem; font-weight: 800; z-index: 5200; transition: transform 0.25s ease; max-width: 94vw; text-align: center; pointer-events: none; }
+    #toastBanner { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-180px); background: #0f172a; color: #ffffff; padding: 12px 18px; border-radius: 8px; font-size: 1rem; font-weight: 800; z-index: 6200; transition: transform 0.25s ease; max-width: 94vw; text-align: center; pointer-events: none; }
     #toastBanner.show { transform: translateX(-50%) translateY(0); }
     #toastBanner.toast-success { background: #15803d; }
     #toastBanner.toast-warn { background: #b45309; }
     #toastBanner.toast-error { background: #b91c1c; }
 
     .lightbox-modal {
-      display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 5000;
-      background: #000000; justify-content: center; align-items: center;
-      padding: env(safe-area-inset-top, 12px) 8px env(safe-area-inset-bottom, 12px);
+      display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 6000;
+      background: rgba(0, 0, 0, 0.94); justify-content: center; align-items: center;
+      padding: 56px 16px 24px;
       overflow: auto; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: manipulation;
     }
     .lightbox-modal.active { display: flex; }
-    .lightbox-close-btn { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 10px); right: 12px; z-index: 5010; width: auto; padding: 8px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 0.92rem; }
-    .lightbox-caption { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 12px); left: 12px; z-index: 5010; max-width: calc(100vw - 125px); padding: 6px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lightbox-modal img { width: 100%; height: 100%; max-width: 100vw; max-height: 100dvh; object-fit: contain; cursor: pointer; background: #000000; mix-blend-mode: normal; filter: none; opacity: 1; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+    .lightbox-close-btn { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 10px); right: 12px; z-index: 6010; width: auto; padding: 8px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 0.92rem; }
+    .lightbox-caption { position: fixed; top: calc(env(safe-area-inset-top, 12px) + 12px); left: 12px; z-index: 6010; max-width: calc(100vw - 125px); padding: 6px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lightbox-modal img { width: auto; height: auto; max-width: 96vw; max-height: 88vh; object-fit: contain; cursor: pointer; background: #000000; border-radius: 6px; mix-blend-mode: normal; filter: none; opacity: 1; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
   </style>
 </head>
 <body>
@@ -901,7 +901,15 @@
         } catch (e) {} finally { busy = false; }
       }, 50);
     }
-    async function discoverBackCameras() { try { const devs = await navigator.mediaDevices.enumerateDevices(); const vids = devs.filter(d => d.kind === 'videoinput'); const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label)); backCameras = rear.length ? rear : vids; } catch (e) { backCameras = []; } }
+    async function discoverBackCameras() {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { backCameras = []; return; }
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        const vids = devs.filter(d => d.kind === 'videoinput');
+        const rear = vids.filter(d => /back|rear|environment|trasera/i.test(d.label));
+        backCameras = rear.length ? rear : vids;
+      } catch (e) { backCameras = []; }
+    }
 
     async function openBarcodeScanner(target) {
       scannerTarget = target; torchEnabled = false; lastScannedValue = ''; lastScannedTime = 0;
@@ -909,20 +917,58 @@
       document.getElementById('scannerModalTitle').textContent = target === 'search' ? 'Buscar guía para entregar (no suma a inventario)' : 'Escaneo del número de guía';
       setScannerBatchMode(target === 'inventory'); updateScannerCounterBadge();
       document.getElementById('scannerModal').classList.add('active');
+      setScannerStatusLine('Solicitando cámara...');
       nativeBarcodeDetector = await initNativeDetector();
       if (typeof ZXing !== 'undefined') { zxingCanvasReader = new ZXing.MultiFormatReader(); zxingCanvasReader.setHints(buildZxingHints()); }
-      await discoverBackCameras(); await startCameraStream();
+      await startCameraStream();
+      await discoverBackCameras();
+      const lensBtn = document.getElementById('lensSwitchBtn');
+      if (lensBtn) lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
     }
 
     async function startCameraStream() {
       stopCameraStreamOnly();
       const videoEl = document.getElementById('scannerVideo'), lensBtn = document.getElementById('lensSwitchBtn'), chosen = backCameras[currentCameraIndex] || null;
-      lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
+      if (lensBtn) lensBtn.textContent = backCameras.length > 1 ? `Lente ${currentCameraIndex + 1}/${backCameras.length}` : 'Lente 1';
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setScannerStatusLine('Este navegador no soporta cámara (usa HTTPS o Chrome/PWA)', 'warn');
+        return;
+      }
+      const attempts = [
+        chosen && chosen.deviceId
+          ? { audio: false, video: { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } } }
+          : { audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } },
+        { audio: false, video: { facingMode: { ideal: 'environment' } } },
+        { audio: false, video: true }
+      ];
+      let lastErr = null;
+      for (const constraints of attempts) {
+        try {
+          activeStream = await navigator.mediaDevices.getUserMedia(constraints);
+          break;
+        } catch (e) {
+          lastErr = e;
+          activeStream = null;
+        }
+      }
+      if (!activeStream) {
+        const name = (lastErr && lastErr.name) || '';
+        let msg = 'No se pudo abrir la cámara';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') msg = 'Permiso de cámara denegado. Actívalo en Ajustes del sitio';
+        else if (name === 'NotReadableError' || name === 'TrackStartError') msg = 'Cámara en uso por otra app. Cierra otras apps y reintenta';
+        else if (name === 'OverconstrainedError') msg = 'El lente seleccionado no admite este modo; prueba cambiar de lente';
+        setScannerStatusLine(msg, 'warn');
+        return;
+      }
       try {
-        activeStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: chosen && chosen.deviceId ? { deviceId: { exact: chosen.deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } } : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
-        videoEl.srcObject = activeStream; await videoEl.play(); activeVideoTrack = activeStream.getVideoTracks()[0] || null;
-        startHighSensitivityLoop(videoEl); setScannerStatusLine('Apunta al QR o código de barras');
-      } catch (e) { setScannerStatusLine('No se pudo abrir la cámara', 'warn'); }
+        videoEl.srcObject = activeStream;
+        await videoEl.play();
+        activeVideoTrack = activeStream.getVideoTracks()[0] || null;
+        startHighSensitivityLoop(videoEl);
+        setScannerStatusLine('Apunta al QR o código de barras');
+      } catch (e) {
+        setScannerStatusLine('La cámara abrió pero no inició el video', 'warn');
+      }
     }
     async function switchCameraLens() { if (backCameras.length <= 1) return; currentCameraIndex = (currentCameraIndex + 1) % backCameras.length; await startCameraStream(); }
     async function toggleTorch() {
@@ -1155,15 +1201,20 @@
     }
 
     function openPackagePhoto(k, type = 'auto', ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation(); if (Date.now() - lightboxClosedAt < 350) return;
-      const p = packages.find(x => x.firebaseKey === k); if (!p) return;
+      if (ev && ev.stopPropagation) ev.stopPropagation(); if (Date.now() - lightboxClosedAt < 250) return;
+      const p = packages.find(x => x.firebaseKey === k);
+      if (!p) { showToast('No se encontró el registro del paquete', 'warn'); return; }
       let resolvedType = type, src = null;
-      if (type === 'package') src = p.packagePhoto; else if (type === 'evidence') src = p.evidencePhoto;
-      else { if (p.status === 'Entregado') { src = p.evidencePhoto; resolvedType = 'evidence'; } else { src = p.packagePhoto || p.evidencePhoto; resolvedType = p.packagePhoto ? 'package' : 'evidence'; } }
-      if (!src) return;
+      if (type === 'package') src = p.packagePhoto || p.evidencePhoto;
+      else if (type === 'evidence') src = p.evidencePhoto || p.packagePhoto;
+      else {
+        if (p.status === 'Entregado') { src = p.evidencePhoto || p.packagePhoto; resolvedType = p.evidencePhoto ? 'evidence' : 'package'; }
+        else { src = p.packagePhoto || p.evidencePhoto; resolvedType = p.packagePhoto ? 'package' : 'evidence'; }
+      }
+      if (!src) { showToast('Este paquete no tiene foto guardada', 'warn'); return; }
       openLightbox(src, resolvedType === 'package' ? `📦 Paquete · ${p.tracking || ''}` : `📷 Entrega · ${p.tracking || ''}`);
     }
-    function openCardPhoto(k, ev) { if (Date.now() - lightboxClosedAt < 350) return; const p = packages.find(x => x.firebaseKey === k); if (!p) return; const hasPhoto = p.status === 'Entregado' ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto); if (hasPhoto) openPackagePhoto(k, 'auto', ev); }
+    function openCardPhoto(k, ev) { if (Date.now() - lightboxClosedAt < 250) return; const p = packages.find(x => x.firebaseKey === k); if (!p) return; const hasPhoto = p.status === 'Entregado' ? !!p.evidencePhoto : !!(p.packagePhoto || p.evidencePhoto); if (hasPhoto) openPackagePhoto(k, 'auto', ev); }
     function openLightbox(src, caption = '') { clearSelectionNow(); const m = document.getElementById('lightboxModal'), img = document.getElementById('lightboxImage'); img.style.filter = 'none'; img.style.mixBlendMode = 'normal'; img.style.opacity = '1'; img.src = src; document.getElementById('lightboxCaption').textContent = caption || 'Vista completa'; m.classList.add('active'); m.style.display = 'flex'; }
     function handleLightboxTouchEnd(ev) { if (ev && ev.cancelable) ev.preventDefault(); if (ev && ev.stopPropagation) ev.stopPropagation(); closeLightbox(ev); }
     function handleLightboxImageClick(ev) { if (ev && ev.preventDefault) ev.preventDefault(); if (ev && ev.stopPropagation) ev.stopPropagation(); closeLightbox(ev); }
@@ -1271,7 +1322,7 @@
             <div class="pkg-card-bottom">
               <span class="pkg-meta-line">🕒 ${formatDate(p.entryDate)}</span>
               <div class="pkg-card-actions">
-                ${p.packagePhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'package', event)">📦 Foto</button>` : ''}
+                ${hasPhoto ? `<button type="button" class="btn-pkg-photo" onclick="openPackagePhoto('${p.firebaseKey}', 'auto', event)">📦 Ver Foto</button>` : `<button type="button" class="btn-edit" style="background:#64748b;" onclick="openEditModal('${p.firebaseKey}', event)">Sin foto</button>`}
                 <button type="button" class="btn-edit" onclick="openEditModal('${p.firebaseKey}', event)">✏️ Editar</button>
                 <button type="button" class="btn-action" onclick="markAsDelivered('${p.firebaseKey}', false, event)">Entregar</button>
               </div>
